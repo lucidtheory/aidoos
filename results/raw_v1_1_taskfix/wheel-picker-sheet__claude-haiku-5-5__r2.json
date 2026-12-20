@@ -1,0 +1,26 @@
+{
+  "task_id": "wheel-picker-sheet",
+  "difficulty": "hard",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 4400,
+  "usage": {
+    "billed_in": 4,
+    "out": 945,
+    "cached": 25888,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00073178,
+  "provider_response_id": "msg_011CiCZAMueYi4LYz6fYQfPv",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Ticket asks for Cancel/Done toolbar copy; no LONG_COPY key for Cancel/Done exists in grounding (BUTTON_TEXT and ACTION_SHEET_HEADER are referenced in the skeleton but their shape/keys are not shown), so copy cannot be sourced reliably.\",\"LanguagePickerHandle type is referenced in the skeleton but its import path is not given as a module; the definition is only shown as a comment, so it cannot be imported safely.\",\"Native wheel props (items, selectedIndex, onItemSelected) come from specs/WheelPickerViewNativeComponent; importing it requires a module path from src/components that is not demonstrated in the grounding.\",\"Haptic options object pattern exists in EXEMPLAR_B but its module-level constant is not shared; reusing the same shape is an assumption.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"Text (ui/Text wrapper)\",\"LanguageContext\",\"getButtonStyleForLanguage\"],\"imports_used\":[],\"needs_clarification\":[\"Source of LanguagePickerHandle type: the grounding shows it only as a commented interface; confirm the module path to import it from (e.g. '../utils/language').\",\"Copy for Cancel and Done buttons: no LONG_COPY key or BUTTON_TEXT entry exists in the grounding that provides these labels; confirm the key (e.g. BUTTON_TEXT.Cancel/Done) and its shape.\",\"Import path for the native wheel component: the spec is at specs/WheelPickerViewNativeComponent.ts; confirm the module path used from src/components (e.g. '../../specs/WheelPickerViewNativeComponent') and that it is the default export named WheelPickerView.\",\"Confirm the value of the ticket's 'existing haptic options pattern' location to reuse rather than redefine the hapticOptions object.\"],\"source_references\":[{\"claim\":\"Button exemplar triggers ReactNativeHapticFeedback with enableVibrateFallback and ignoreAndroidSystemSettings options\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Text must be imported from '../ui/Text' wrapper for rendered text\",\"source\":\"UI_TEXT\"},{\"claim\":\"Language index is read from LanguageContext\",\"source\":\"EXEMPLAR_B_OffsetButtons\"},{\"claim\":\"LanguagePickerHandle contract is defined as focus and togglePicker in the language API skeleton\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Copy for Cancel/Done not present in LONG_COPY_keys list\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"src/components/WheelPickerSheet.tsx\"}",
+  "wall_time_ms": 4400
+}

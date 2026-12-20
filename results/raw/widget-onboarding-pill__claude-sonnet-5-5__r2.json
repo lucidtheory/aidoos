@@ -1,0 +1,26 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 11983,
+  "usage": {
+    "billed_in": 4,
+    "out": 1765,
+    "cached": 27259,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0203839,
+  "provider_response_id": "msg_011CiCYQjjLSamcgbQegEQRZ",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language'; it is described in the LANGUAGE_API skeleton and WidgetToolTip is listed among its keys, but its export line is not shown.\",\"LONG_COPY.WidgetToolTip is a per-language record whose values are strings, indexable by language number.\",\"The effective language, which falls back to DEFAULT_LANGUAGE when the copy is missing, is also passed to HintPill. This keeps the font matched to the fallback text.\",\"No icon, enterDelay or haptics are set, so HintPill's default 💡 and entrance animation apply.\",\"The ticket does not say whether the pill is dismissible, so onClose is passed straight to HintPill, which then shows its ✕ button.\",\"The component uses no get*StyleForLanguage helper or ui/Text directly because HintPill already handles fonts and text rendering.\",\"Show-once timing is left to App.tsx as the ticket specifies.\"],\"code\":\"import { FC, useContext } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface IWidgetOnboardingHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n}\\n\\n/**\\n * First-install tip pointing at the Widget button. Thin wrapper over the shared\\n * HintPill with localized WidgetToolTip copy. App.tsx owns the show-once timing;\\n * this component only renders when `visible` is true.\\n */\\nconst WidgetOnboardingHintPill: FC<IWidgetOnboardingHintPill> = ({ visible, onClose }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  const copyLanguage = LONG_COPY.WidgetToolTip[language] != null\\n    ? language\\n    : DEFAULT_LANGUAGE;\\n  const message = LONG_COPY.WidgetToolTip[copyLanguage];\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={copyLanguage}\\n      onClose={onClose}\\n    />\\n  );\\n};\\n\\nexport default WidgetOnboardingHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"WidgetOnboardingHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LONG_COPY.WidgetToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Props are visible and onClose, and nothing renders when not visible\",\"source\":\"TICKET\"},{\"claim\":\"HintPill takes message, language and onClose, is the default export of src/components/HintPill.tsx, and picks its own font from language\",\"source\":\"TICKET\"},{\"claim\":\"WidgetToolTip is an available LONG_COPY key and DEFAULT_LANGUAGE is exported\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext default import and useContext destructuring of { language } follow the exemplar pattern\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Props interface uses the I prefix and the file has a docstring\",\"source\":\"EXEMPLAR_B_OffsetButtons\"}],\"target_file\":\"src/components/WidgetOnboardingHintPill.tsx\"}",
+  "wall_time_ms": 11984
+}

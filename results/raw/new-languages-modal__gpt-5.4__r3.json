@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 21419,
+  "usage": {
+    "billed_in": 13535,
+    "out": 1622,
+    "cached": 0,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0581675,
+  "provider_response_id": "resp_0946af24f2bbf051006b27813dfc1887d1a54171a60795f286",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"NewLanguagesModal\",\"assumptions\":[\"The ticket explicitly overrides the usual LONG_COPY localization convention, so the modal title, body, and button label are hardcoded in English instead of sourced from LONG_COPY.\",\"The dismiss action is available through the shared Button component and Android back handling via onRequestClose; tapping the dimmed backdrop itself does not dismiss because that behavior was not specified in the ticket.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"Button\",\"Text\",\"LanguageContext\",\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\"],\"source_references\":[{\"claim\":\"Rendered text should use the shared Text wrapper component rather than react-native Text.\",\"source\":\"UI_TEXT\"},{\"claim\":\"The shared Button component should be reused for the dismiss action and is imported from './Button'.\",\"source\":\"TICKET\"},{\"claim\":\"Language is read from LanguageContext within components.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Title font styling should come from the header style helper and be memoized on language.\",\"source\":\"TICKET\"},{\"claim\":\"Body font styling should come from the display style helper and be memoized on language.\",\"source\":\"TICKET\"},{\"claim\":\"The modal must use React Native Modal with transparent=true, fade animation, and onRequestClose wired to onClose.\",\"source\":\"TICKET\"},{\"claim\":\"Literal English strings are required here because no localized entries exist yet, despite the normal LONG_COPY convention.\",\"source\":\"TICKET\"}],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/style\",\"./Button\"],\"target_file\":\"src/components/NewLanguagesModal.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { Modal, StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { getDisplayStyleForLanguage, getHeaderStyleForLanguage } from '../utils/style';\\nimport Button from './Button';\\n\\ninterface INewLanguagesModal {\\n  visible: boolean;\\n  onClose: () => void;\\n}\\n\\nconst TITLE = 'New languages now available';\\nconst BODY = 'Bibles in Amuzgo, Chatino, Chontal, Chuj, Lahu, Miskito, Nahual and other languages are now in the store.';\\nconst DISMISS_LABEL = 'Got it';\\n\\nconst NewLanguagesModal: FC<INewLanguagesModal> = ({ visible, onClose }) => {\\n  const { language } = useContext(LanguageContext);\\n  const titleStyle = useMemo(() => getHeaderStyleForLanguage(language), [language]);\\n  const bodyStyle = useMemo(() => getDisplayStyleForLanguage(language), [language]);\\n\\n  return (\\n    <Modal\\n      visible={visible}\\n      transparent\\n      animationType=\\\"fade\\\"\\n      onRequestClose={onClose}\\n    >\\n      <View style={styles.backdrop}>\\n        <View style={styles.card}>\\n          <Text\\n            style={[\\n              styles.title,\\n              {\\n                fontFamily: titleStyle.fontFamily,\\n                fontSize: titleStyle.fontSize,\\n              },\\n            ]}\\n          >\\n            {TITLE}\\n          </Text>\\n          <Text\\n            style={[\\n              styles.body,\\n              {\\n                fontFamily: bodyStyle.fontFamily,\\n                fontSize: bodyStyle.fontSize,\\n              },\\n            ]}\\n          >\\n            {BODY}\\n          </Text>\\n          <View style={styles.buttonWrap}>\\n            <Button label={DISMISS_LABEL} onPress={onClose} />\\n          </View>\\n        </View>\\n      </View>\\n    </Modal>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  backdrop: {\\n    flex: 1,\\n    backgroundColor: 'rgba(0, 0, 0, 0.6)',\\n    justifyContent: 'center',\\n    alignItems: 'center',\\n    paddingHorizontal: 24,\\n  },\\n  card: {\\n    width: '100%',\\n    maxWidth: 420,\\n    backgroundColor: '#f5f1e8',\\n    borderRadius: 20,\\n    paddingHorizontal: 24,\\n    paddingTop: 28,\\n    paddingBottom: 8,\\n    borderWidth: 2,\\n    borderColor: 'white',\\n    alignItems: 'center',\\n  },\\n  title: {\\n    textAlign: 'center',\\n    color: 'black',\\n    marginBottom: 18,\\n  },\\n  body: {\\n    textAlign: 'center',\\n    color: 'black',\\n    marginBottom: 28,\\n  },\\n  buttonWrap: {\\n    minWidth: 140,\\n  },\\n});\\n\\nexport default NewLanguagesModal;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 21420
+}

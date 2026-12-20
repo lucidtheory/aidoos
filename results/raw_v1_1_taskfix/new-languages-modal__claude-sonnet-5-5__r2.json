@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8190,
+  "usage": {
+    "billed_in": 4,
+    "out": 885,
+    "cached": 25207,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0113787,
+  "provider_response_id": "msg_011CiCZ3LnUsMtr6RSDPckni",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket asks for localized title and body copy via LONG_COPY, but the LONG_COPY_keys list has no key for a new-languages announcement (SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage, ShareToast). Using an unrelated key would be a guess, so no code is returned.\",\"The ticket says 'dismiss button built on the shared Button component'. Button appears in EXEMPLAR_A_Button with props label, onPress and badge, but its label is a plain string prop and the dismiss label also needs localized copy. BUTTON_TEXT is an ITextStruct whose shape is not shown, so I cannot tell whether it has a suitable dismiss/OK entry.\",\"Nothing is shipped until the copy keys are confirmed, so no import-path or LanguageContext usage is asserted beyond what the exemplars already show.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"Missing LONG_COPY key: no table exists for the new-languages modal title or body (e.g. LONG_COPY.NewLanguages / NewLanguagesTitle / NewLanguagesBody). Please add the key(s) with per-language strings, or name an existing key to reuse.\",\"Missing dismiss button label: confirm which localized string to use for the dismiss button. BUTTON_TEXT is exported as ITextStruct but its fields are not shown, so I need its shape or a new LONG_COPY key.\",\"Confirm that the body copy is a single localized string per language rather than a list, since the ticket says it lists what is new and the available LONG_COPY tables are string records keyed by language index.\",\"Confirm that the import path for Button is '../components/Button' or './Button' (the exemplar shows only the component file, not its location). Both candidates are in src/components, so './Button' is likely, but I did not want to assume.\"],\"source_references\":[{\"claim\":\"LONG_COPY has only the listed keys, none for a new-languages announcement\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Button takes label: string, onPress and optional badge\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Ticket requires localized title and body via LONG_COPY with DEFAULT_LANGUAGE fallback\",\"source\":\"TICKET\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 8190
+}

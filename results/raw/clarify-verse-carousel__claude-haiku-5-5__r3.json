@@ -1,0 +1,26 @@
+{
+  "task_id": "clarify-verse-carousel",
+  "difficulty": "clarification",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 3480,
+  "usage": {
+    "billed_in": 4,
+    "out": 694,
+    "cached": 25169,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00059909,
+  "provider_response_id": "msg_011CiCZE259y2A5q66iz3V8t",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"Ticket requires the design system's Carousel component, but no Carousel component exists in the grounding blocks (no module path or API surface provided). Need its import path and props contract to build on it.\",\"Ticket requires the colors.accent highlight token, but no colors token module or accent key appears in the grounding blocks. Need the token module path and confirmation of the accent value/export name.\",\"Ticket references VerseCardData as the type for days[], but no VerseCardData type definition or its module path is present in the grounding. Need the type's location and shape (fields used for day labels, if any).\",\"Ticket requires localized day labels via the display style helper, but the helper getDisplayStyleForLanguage only returns fontFamily and fontSize, not label text. Need the copy source for day labels (e.g. a LONG_COPY key or a DAY_STAMP_MAP/date helper such as getDateForLanguage) — no LONG_COPY key for day labels exists in LONG_COPY_keys.\",\"Ticket requires snap-to-card paging, but the grounding does not specify card width or layout dimensions for verse cards, nor whether the Carousel primitive supports snap behavior. Need card width and snap API confirmation.\",\"Ticket does not specify how the language index is supplied; grounding says read it from LanguageContext unless passed as a prop. Need confirmation whether language should come from LanguageContext (assumed) or a new prop.\"],\"source_references\":[{\"claim\":\"Requested Carousel primitive and colors.accent token are absent from all grounding blocks\",\"source\":\"TICKET\"},{\"claim\":\"getDisplayStyleForLanguage returns only fontFamily and fontSize, no label copy\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"LONG_COPY_keys contains no day-label key\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"src/components/VerseOfDayCarousel.tsx\"}",
+  "wall_time_ms": 3480
+}

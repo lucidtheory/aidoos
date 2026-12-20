@@ -1,0 +1,26 @@
+{
+  "task_id": "wheel-picker-sheet",
+  "difficulty": "hard",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 10375,
+  "usage": {
+    "billed_in": 4,
+    "out": 1087,
+    "cached": 25888,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0134668,
+  "provider_response_id": "msg_011CiCZ8U5AsvNyFixNbqjEz",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"Cancel / Done toolbar labels: the ticket requires Cancel and Done buttons, but LONG_COPY_keys (SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage, ShareToast) contains no Cancel/Done key. BUTTON_TEXT (ITextStruct) is exported but its shape is not shown, so I cannot tell whether it has cancel/done entries. Need the correct localized copy table and keys, or confirmation that hardcoded English labels are acceptable.\",\"Import path for the native wheel spec: the ticket says '../../specs/WheelPickerViewNativeComponent', but the file is at specs/WheelPickerViewNativeComponent.ts and the component lives in src/components/, so the correct relative path would be '../../specs/WheelPickerViewNativeComponent'. Please confirm this path. Also confirm the default export is the host component to use, as the spec file shows.\",\"LanguagePickerHandle type: the grounding says it is exported from src/utils/language ('../utils/language') as { focus?: () => void; togglePicker?: (open?: boolean) => void }. The ticket describes togglePicker(show?), and the grounding names the parameter 'open'. Please confirm that the grounding definition (optional members, 'open' param) should be used.\",\"Sheet text and wheel typography: no helper exists for picker item typeface. The native view takes typefaceAsset (an asset file name like 'serif.ttf'), but there is no mapping from Fonts enum values or language to asset file names. Need the font-file name mapping, or confirmation that typefaceAsset may be omitted and toolbar text may use getButtonStyleForLanguage.\",\"Colors: only the cream background (#F7F4EE) is specified. Please provide or confirm the backdrop dim color, toolbar text colors, and wheel itemTextColor / selectedItemTextColor / indicatorColor / curtainColor values, since no color tokens exist in the grounding.\",\"Safe-area handling: react-native-safe-area-context is allowed, but should the bottom card pad for the bottom inset (useSafeAreaInsets)? Please confirm.\"],\"source_references\":[{\"claim\":\"The ticket's Cancel/Done labels have no LONG_COPY key in the listed tables\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"The native wheel's props (items, selectedIndex, onItemSelected with position, itemTextSize, visibleItemCount, typefaceAsset) come from the spec file\",\"source\":\"TICKET\"},{\"claim\":\"Haptic pattern is ReactNativeHapticFeedback.trigger('impactMedium', { enableVibrateFallback: true, ignoreAndroidSystemSettings: false })\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 10375
+}

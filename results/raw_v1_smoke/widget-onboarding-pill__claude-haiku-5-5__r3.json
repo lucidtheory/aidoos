@@ -1,0 +1,25 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 7741,
+  "usage": {
+    "billed_in": 4,
+    "out": 1732,
+    "cached": 24809,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00111449,
+  "provider_response_id": "msg_011CiCXKoCgeLab6YFdW9LXE",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LanguageContext exposes a `language` field, as the exemplars show, and is imported from '../context/language/LanguageContext' relative to src/components/.\",\"The LONG_COPY fallback pattern (LONG_COPY.<Key>[language] != null ? language : DEFAULT_LANGUAGE) applies to WidgetToolTip as described in the LANGUAGE_API block.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is required by the ticket ('Reuse the shared HintPill component') but no HintPill source, file path, or props interface appears in the grounding blocks. Needed: its module path (e.g. '../components/HintPill' or '../ui/HintPill'), its exported name and default/named export form, its props interface (text/copy prop name, onClose or dismiss prop name, any visibility prop, any positioning or arrow prop), and whether it renders nothing itself or expects the caller to gate rendering.\",\"LONG_COPY is not shown as an exported symbol in the LANGUAGE_API skeleton; only LONG_COPY_keys (a string array) is listed. Needed: confirmation that LONG_COPY is exported from '../utils/language' (or the correct path), its exact type (expected Record<number, string> per key, e.g. LONG_COPY.WidgetToolTip[language]), and confirmation that WidgetToolTip is a populated key.\",\"DEFAULT_LANGUAGE is referenced in the ticket and the LANGUAGE_API comment block lists it as exported with value 31, but the skeleton does not show its import path explicitly. Confirm it is importable from '../utils/language' alongside LONG_COPY.\",\"Ticket asks for a pointer at the Widget button, but the grounding has no positioning or anchor props on HintPill and no widget-button reference. Needed: how the pointer/anchor is expressed (a prop on HintPill, or a style offset owned by this component) so the component can be written without guessing layout.\",\"The ticket says the show-once timing lives in App.tsx and this component only renders on `visible`. Confirm whether HintPill itself must render null when visible is false, or whether this component must guard rendering so HintPill is never mounted when hidden.\"],\"source_references\":[{\"claim\":\"Language index is read from LanguageContext via useContext(LanguageContext).language, per exemplars.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"LONG_COPY_keys includes 'WidgetToolTip', so the copy key exists in the language table.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is documented as 31 in the language API comment block.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"HintPill is named in the ticket and in the project conventions as a reusable component, but no source for it is present in grounding.\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/WidgetOnboardingHintPill.tsx\"}",
+  "wall_time_ms": 7741
+}

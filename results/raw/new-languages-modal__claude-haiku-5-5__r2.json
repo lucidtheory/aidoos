@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8838,
+  "usage": {
+    "billed_in": 4,
+    "out": 1810,
+    "cached": 25560,
+    "cache_write": 0
+  },
+  "cost_usd": 0.001161,
+  "provider_response_id": "msg_011CiCa7psAKNEAPU7WTepFR",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket's deliberate exception to the LONG_COPY convention conflicts with the project's non-negotiable copy rule. Per the grounding-wins rule this was not implemented without sign-off.\",\"The ticket does not say how the 'one-time' behaviour is persisted. The component is assumed to be purely controlled by the visible prop, with the caller owning the seen-flag.\",\"No code was produced, so the fade animation, Modal wiring, and style-helper memoisation remain unverified against the grounding.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"The ticket asks for hardcoded English copy for the title and body, which contradicts the mandatory LONG_COPY convention. Confirm that a literal-string exception is approved. If it is not, add LONG_COPY keys (e.g. NewLanguagesTitle, NewLanguagesBody, GotIt) with entries for the supported languages, or confirm which DEFAULT_LANGUAGE fallback should be used.\",\"The 'Got it' button label has the same problem. It would need a LONG_COPY key or an approved literal exception.\",\"The 'one-time' requirement has no persistence mechanism in the grounding. Confirm whether the caller should gate `visible` via an existing seen-key pattern (e.g. a new *_SEEN_KEY in language.ts plus a claim helper), or whether a new helper must be added.\"],\"source_references\":[{\"claim\":\"Title font comes from getHeaderStyleForLanguage, which returns fontFamily and fontSize.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Body font comes from getDisplayStyleForLanguage, which returns fontFamily and fontSize.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Copy must come from LONG_COPY with a DEFAULT_LANGUAGE fallback; no matching key exists for the new strings.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Button takes label, onPress, and optional badge props and is a default export.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Rendered text must use the ui/Text wrapper.\",\"source\":\"UI_TEXT\"}],\"target_file\":\"src/components/NewLanguagesModal.tsx\"}",
+  "wall_time_ms": 8838
+}

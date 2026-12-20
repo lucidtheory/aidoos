@@ -1,0 +1,26 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5920,
+  "usage": {
+    "billed_in": 4,
+    "out": 1278,
+    "cached": 27259,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00091199,
+  "provider_response_id": "msg_011CiCYTSTbc84iXS3BEqDmf",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY.WidgetToolTip is listed in LONG_COPY_keys and is assumed to be a per-language record indexed by language number, consistent with the LANGUAGE_API usage note.\",\"DEFAULT_LANGUAGE is exported from '../utils/language' per the LANGUAGE_API skeleton.\",\"LanguageContext is imported from '../context/language/LanguageContext' with a default export, matching the exemplars.\",\"HintPill is assumed to be a default export from './HintPill' in the same components directory, as shown in EXTRA_CONTEXT.\",\"The ticket's Widget-button pointing is handled by the parent via placement; this component renders only the pill, so no positioning is added.\",\"Ticket requires the shared HintPill; HintPill has no visibility prop, so visibility is enforced by returning null in this wrapper.\",\"No onClose-driven dismissal is wired beyond passing onClose through to HintPill, which shows the ✕ when onClose is provided.\"],\"code\":\"import { FC, useContext } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface IWidgetOnboardingHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n}\\n\\n/**\\n * Onboarding tip pointing at the Widget button, shown on first install.\\n * Timing is owned by the parent (App.tsx); this component only renders.\\n */\\nconst WidgetOnboardingHintPill: FC<IWidgetOnboardingHintPill> = ({ visible, onClose }) => {\\n  const { language } = useContext(LanguageContext);\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  const copyLanguage = LONG_COPY.WidgetToolTip[language] != null ? language : DEFAULT_LANGUAGE;\\n  const message = LONG_COPY.WidgetToolTip[copyLanguage];\\n\\n  return <HintPill message={message} language={copyLanguage} onClose={onClose} />;\\n};\\n\\nexport default WidgetOnboardingHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"WidgetOnboardingHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LONG_COPY.WidgetToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"LONG_COPY.WidgetToolTip is a key in the LONG_COPY tables with per-language lookup and DEFAULT_LANGUAGE fallback\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is exported as 31\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"HintPill accepts message, language, and onClose props and renders the ✕ when onClose is provided\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"Language index is read from LanguageContext via useContext\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Button-style components import LanguageContext from '../context/language/LanguageContext'\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Ticket requires copy from LONG_COPY.WidgetToolTip with DEFAULT_LANGUAGE fallback and render-nothing when not visible\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/WidgetOnboardingHintPill.tsx\"}",
+  "wall_time_ms": 5920
+}

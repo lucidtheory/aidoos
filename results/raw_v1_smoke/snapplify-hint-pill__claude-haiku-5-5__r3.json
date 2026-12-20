@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6317,
+  "usage": {
+    "billed_in": 4,
+    "out": 1426,
+    "cached": 24832,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00096172,
+  "provider_response_id": "msg_011CiCXSWS4uzCakDhGrj9xQ",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY.SnapplifyHint is present because it appears in LONG_COPY_keys, so the presence check passes.\",\"LanguageContext default export at '../context/language/LanguageContext' is assumed from the exemplar imports, but was not needed to resolve the blocking gaps below.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"composeSnapplifyHintMessage\",\"DEFAULT_LANGUAGE\",\"LONG_COPY.SnapplifyHint\"],\"imports_used\":[],\"needs_clarification\":[\"HintPill is required by the ticket but does not appear in any grounding block. I need its module path (e.g. '../components/HintPill' or '../ui/HintPill'), its default or named export shape, and its prop contract (message/text, visible, onClose, enterDelay, language or not) before I can compose it.\",\"The ticket says the DEFAULT_LANGUAGE fallback is applied to the language passed to HintPill, but HintPill's language prop, if any, is undocumented. Confirm whether HintPill takes a language prop or a pre-resolved message string.\",\"composeSnapplifyHintMessage is listed in LANGUAGE_API as taking (language: number): string. The ticket says it handles store-name templating. I need to confirm whether the DEFAULT_LANGUAGE fallback lives inside composeSnapplifyHintMessage or must be applied by the caller, since the caller-side fallback would require checking LONG_COPY.SnapplifyHint[language] != null, which I cannot verify from the skeleton alone.\",\"Confirm the path and default export of LanguageContext (exemplars suggest '../context/language/LanguageContext'), since the ticket says language comes from LanguageContext but the component lives in src/components and the path is inferred from exemplars only.\"],\"source_references\":[{\"claim\":\"LONG_COPY.SnapplifyHint key exists in the LONG_COPY keys list\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"composeSnapplifyHintMessage(language: number): string is exported from language utilities\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"HintPill is referenced by the ticket for composition but has no grounding block, so its API is unknown\",\"source\":\"TICKET\"},{\"claim\":\"Language is read from LanguageContext via useContext in exemplars\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"single_line_placeholder_removed\"}",
+  "wall_time_ms": 6317
+}

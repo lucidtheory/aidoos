@@ -1,0 +1,26 @@
+{
+  "task_id": "wheel-picker-sheet",
+  "difficulty": "hard",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 13060,
+  "usage": {
+    "billed_in": 95,
+    "out": 741,
+    "cached": 13568,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0147445,
+  "provider_response_id": "resp_075c46f24888731c006b277e67c87087d18c073f9312335304",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The toolbar must render localized text and project convention requires localized copy to come from LONG_COPY tables in ../utils/language with DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"Available LONG_COPY tables do not include keys for 'Cancel' or 'Done'.\",\"source\":\"LANGUAGE_API\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The ticket requires toolbar labels 'Cancel' and 'Done', but the grounded LANGUAGE_API only exposes LONG_COPY keys ['SnapplifyHint','Africa','ArrowToolTip','WidgetToolTip','NavArrowsHint','WelcomeHint','BlessingCloser','WelcomeGreeting','LanguageChangeHint','PrivacyPolicy','Unavailable','Version','BookTitle','ShareMessage','ShareToast']. Please provide the correct existing localized copy source (preferred LONG_COPY keys, or another grounded export) for 'Cancel' and 'Done' so the component can follow project localization conventions.\"]}",
+  "wall_time_ms": 13060
+}

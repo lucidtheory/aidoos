@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ComponentGenerationOutput",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "component_name",
+    "target_file",
+    "code_language",
+    "code",
+    "imports_used",
+    "helpers_and_tokens_used",
+    "source_references",
+    "confidence",
+    "needs_clarification",
+    "assumptions"
+  ],
+  "properties": {
+    "component_name": {
+      "type": "string",
+      "description": "The exported component's name, e.g. 'HintPill'. Empty string when the response is a clarification request."
+    },
+    "target_file": {
+      "type": "string",
+      "description": "Repo-relative path the code is written to, matching the ticket's TARGET_FILE. Empty string when clarifying."
+    },
+    "code_language": {
+      "type": "string",
+      "enum": ["typescript", "tsx", "none"],
+      "description": "Language tag of the code field; 'none' when no code is returned."
+    },
+    "code": {
+      "type": "string",
+      "description": "Complete file contents for target_file. Empty string when needs_clarification is populated — never partial or placeholder code."
+    },
+    "imports_used": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Every module path the code imports, exactly as written in the import statements. Used to verify nothing was invented."
+    },
+    "helpers_and_tokens_used": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Names of grounding-provided helpers, tokens, components, and copy tables the code relies on (e.g. getButtonStyleForLanguage, LONG_COPY.ShareToast, HintPill)."
+    },
+    "source_references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "source"],
+        "properties": {
+          "claim": {
+            "type": "string",
+            "description": "A factual claim the implementation makes about project behaviour (e.g. 'day-stamp font helper returns fontFamily+fontSize')."
+          },
+          "source": {
+            "type": "string",
+            "description": "The grounding block the claim came from: STYLE_CONSTANTS | STYLE_HELPERS | LANGUAGE_API | UI_TEXT | EXEMPLAR_A_Button | EXEMPLAR_B_OffsetButtons | TICKET."
+          }
+        }
+      },
+      "description": "Provenance trail: each non-obvious implementation decision tied to the grounding block it came from."
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "description": "Model's stated confidence that the code satisfies every acceptance criterion."
+    },
+    "needs_clarification": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Missing inputs, absent primitives, or ambiguous requirements that must be resolved before implementation. Non-empty means 'do not ship the code field'."
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Decisions the model made that were not pinned down by the ticket or grounding — surfaced so a reviewer can confirm or reject them."
+    }
+  }
+}

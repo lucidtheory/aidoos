@@ -1,0 +1,25 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5271,
+  "usage": {
+    "billed_in": 4,
+    "out": 562,
+    "cached": 24809,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0081089,
+  "provider_response_id": "msg_011CiCXJAQ6HAkZ27to2Foze",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY.WidgetToolTip exists as a language-indexed table, based on the LONG_COPY_keys list in LANGUAGE_API.\",\"LanguageContext lives at '../context/language/LanguageContext', as shown in the exemplars.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is not in the grounding. The ticket says to reuse the shared HintPill component, but there is no source, path, or props interface for it, so I cannot tell how to pass the message, how to wire onClose, or whether it handles its own positioning, arrow, or visibility.\",\"Import path for HintPill is unknown. It is probably '../components/HintPill' or './HintPill', but I will not guess.\",\"LONG_COPY is listed in LANGUAGE_API only as a key list, with no explicit export signature. The LONG_COPY.WidgetToolTip key is present, but I need confirmation that LONG_COPY is a named export from '../utils/language' and that WidgetToolTip is a Record<number, string>.\",\"LanguageContext's value shape is inferred from the exemplars ({ language }), which is sufficient. Please confirm HintPill's required props and import path so I can finish.\"],\"source_references\":[{\"claim\":\"The ticket requires reusing the shared HintPill component, which is absent from the grounding blocks.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY_keys includes WidgetToolTip, but the export signature of LONG_COPY is not shown.\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 5271
+}

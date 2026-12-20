@@ -1,0 +1,25 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5793,
+  "usage": {
+    "billed_in": 4,
+    "out": 852,
+    "cached": 0,
+    "cache_write": 24809
+  },
+  "cost_usd": 0.003527525,
+  "provider_response_id": "msg_011CiCXK5cPAxGXCuyqrXYnR",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"The shared HintPill component is required by the ticket ('Reuse the shared HintPill component') but its source, module path, and props interface are not present in any grounding block (no HintPill file, no import path, no prop shape). Need the file path (e.g. '../ui/HintPill' or similar) and its props (text/children, onClose/dismiss, positioning or anchor props) before implementing.\",\"LONG_COPY.WidgetToolTip is listed in LONG_COPY_keys, but the grounding does not show its value shape or whether it is a Record<number, string> keyed by language index as the other tables are. Need confirmation of its shape and the exact lookup pattern, plus the DEFAULT_LANGUAGE import path (grounding states DEFAULT_LANGUAGE = 31 exported from '../utils/language' but the exported-signature list is a skeleton; confirm the import).\",\"LanguageContext import path and shape: exemplars import LanguageContext from '../context/language/LanguageContext' and read { language } via useContext; this is consistent with the exemplars, so it is acceptable, but the ticket's pill is in src/components and the context path relative to components should be confirmed to match the exemplars' usage.\",\"Dismissal semantics for onClose are unspecified: the ticket says the component just renders and App.tsx owns timing, but it does not state whether HintPill's own dismiss control should call onClose, or whether onClose should also be triggered by any other interaction. Confirm expected wiring to HintPill's dismiss API once HintPill's props are known.\"],\"source_references\":[{\"claim\":\"LONG_COPY.WidgetToolTip is a copy key available in LONG_COPY_keys; DEFAULT_LANGUAGE = 31 is exported from language utils\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Button exemplar reads language via useContext(LanguageContext) from '../context/language/LanguageContext'\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Shared Text wrapper must be used for rendered text, imported from '../ui/Text'\",\"source\":\"UI_TEXT\"},{\"claim\":\"Ticket requires reuse of HintPill, visible/onClose props, and render-nothing-when-hidden behavior\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/WidgetOnboardingHintPill.tsx\"}",
+  "wall_time_ms": 5793
+}

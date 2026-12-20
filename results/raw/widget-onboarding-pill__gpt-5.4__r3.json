@@ -1,0 +1,26 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 13249,
+  "usage": {
+    "billed_in": 220,
+    "out": 1086,
+    "cached": 14336,
+    "cache_write": 0
+  },
+  "cost_usd": 0.020424,
+  "provider_response_id": "resp_0f12c9ad16eeccfb006b277c3148e087d1972775e30433c21e",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"WidgetOnboardingHintPill\",\"assumptions\":[\"HintPill's existing implementation satisfies the font-styling requirement for the rendered localized text because it already uses getActionSheetStylesForLanguage internally.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"HintPill\",\"LONG_COPY.WidgetToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"source_references\":[{\"claim\":\"The component accepts props visible: boolean and onClose: () => void.\",\"source\":\"TICKET\"},{\"claim\":\"The component should reuse the shared HintPill component instead of reimplementing the pill UI.\",\"source\":\"TICKET\"},{\"claim\":\"The hint message comes from LONG_COPY.WidgetToolTip with a DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"The current language is read from LanguageContext.\",\"source\":\"TICKET\"},{\"claim\":\"The component renders nothing when visible is false.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY tables are indexed by language and should use DEFAULT_LANGUAGE when the requested language entry is missing.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"HintPill is an existing shared component at src/components/HintPill.tsx and already renders the hint text with project font helpers.\",\"source\":\"EXTRA_CONTEXT\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"./HintPill\",\"../utils/language\"],\"target_file\":\"src/components/WidgetOnboardingHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport HintPill from './HintPill';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\n\\ninterface IWidgetOnboardingHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n}\\n\\nconst WidgetOnboardingHintPill: FC<IWidgetOnboardingHintPill> = ({\\n  visible,\\n  onClose,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const message = useMemo(() => {\\n    const languageToUse = LONG_COPY.WidgetToolTip[language] != null\\n      ? language\\n      : DEFAULT_LANGUAGE;\\n\\n    return LONG_COPY.WidgetToolTip[languageToUse];\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={language}\\n      onClose={onClose}\\n    />\\n  );\\n};\\n\\nexport default WidgetOnboardingHintPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 13249
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5160,
+  "usage": {
+    "billed_in": 4,
+    "out": 1047,
+    "cached": 0,
+    "cache_write": 24837
+  },
+  "cost_usd": 0.003628525,
+  "provider_response_id": "msg_011CiCXG6T9objpifjLVmnu9",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill shared component is required by the ticket ('Compose on top of the shared HintPill component') but its module path, props interface, and API are not present in any grounding block. Need the file path (e.g. src/components/HintPill.tsx) and its prop signature (children/text, onClose/dismiss handling, any entrance-delay or visibility props) before composing on top of it.\",\"LONG_COPY.NavArrowsHint is listed in LONG_COPY_keys, but its value shape (per-language record of strings), and the exact import path of LONG_COPY and DEFAULT_LANGUAGE from '../utils/language' is only implied by the skeleton; confirm LONG_COPY is exported from '../utils/language' and that DEFAULT_LANGUAGE (exported as 31 in the skeleton) is importable from the same module.\",\"Ticket requires 'entrance stagger' via enterDelay?: number, but no animation primitive, Animated usage example, or existing entrance-delay convention is in the grounding. Need to know whether HintPill already accepts an entrance delay prop (and its name) or whether the component should use react-native's Animated API directly (no existing exemplar for this).\",\"Ticket says 'a one-time tip shown until dismissed' but the persistence mechanism is not specified: the grounding has a NAV_ARROWS_HINT_SEEN_KEY constant and shouldShowNavArrowsHint/markNavArrowsHintSeen helpers in the language API skeleton, but the ticket's props (visible, onClose) suggest the parent owns visibility. Confirm whether this component should call markNavArrowsHintSeen itself or leave persistence to the parent.\",\"Language source: ticket says 'Language from LanguageContext', and exemplars import LanguageContext from '../context/language/LanguageContext' with default export and a { language } shape; this is consistent, but confirm the component should read language via useContext(LanguageContext) rather than a prop, since the ticket does not pass it as a prop.\"],\"source_references\":[{\"claim\":\"Ticket requires composition on the shared HintPill component; HintPill source and API not provided in grounding.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY.NavArrowsHint key exists in LONG_COPY_keys; per-language value shape not shown.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE = 31 exported from language module.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is imported as default from '../context/language/LanguageContext' and consumed via useContext returning { language }.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Text wrapper from '../ui/Text' must be used for rendered text; not needed here since HintPill owns rendering, but any direct text must use it.\",\"source\":\"UI_TEXT\"}],\"target_file\":\"src/components/NavArrowsHintPill.tsx\"}",
+  "wall_time_ms": 5160
+}

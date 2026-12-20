@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 40213,
+  "usage": {
+    "billed_in": 2102,
+    "out": 671,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.018072,
+  "provider_response_id": "resp_0a3fd9521fcf1d35006b27792d633887d1b9373bf7fdcc8e5f",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LanguageContext\",\"LONG_COPY.SnapplifyHint\",\"composeSnapplifyHintMessage\",\"DEFAULT_LANGUAGE\"],\"source_references\":[{\"claim\":\"The new component must reuse an existing HintPill rather than recreating its UI/behavior.\",\"source\":\"TICKET\"},{\"claim\":\"Localized copy availability for fallback should be checked via LONG_COPY.SnapplifyHint, and composeSnapplifyHintMessage provides the rendered message.\",\"source\":\"TICKET\"},{\"claim\":\"DEFAULT_LANGUAGE and LONG_COPY are available from the language utilities API surface.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is imported from ../context/language/LanguageContext elsewhere in this codebase.\",\"source\":\"EXEMPLAR_A_Button\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The grounding does not include the HintPill component’s module path. I need the exact import path for HintPill.\",\"needs clarification on HintPill’s public props/API. The ticket says to pass the fallback-adjusted language to HintPill, but the grounding does not show whether HintPill accepts props like `language`, `visible`, `message`, `text`, `onClose`, `enterDelay`, or `children`. Please provide HintPill’s interface or an exemplar usage so I can implement SnapplifyHintPill correctly.\"]}",
+  "wall_time_ms": 40213
+}

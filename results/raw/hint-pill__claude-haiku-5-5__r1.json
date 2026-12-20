@@ -1,0 +1,26 @@
+{
+  "task_id": "hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 15887,
+  "usage": {
+    "billed_in": 4,
+    "out": 3958,
+    "cached": 0,
+    "cache_write": 25297
+  },
+  "cost_usd": 0.005141524999999999,
+  "provider_response_id": "msg_011CiCY4pUHEAwNrQJAiSfhE",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Minimum font size of 12 and minimum line height of 16 are chosen values; the ticket says 'sensible minimum' without a number.\",\"The 80% scale is applied to both fontSize and lineHeight from the copy style so the text block stays proportional.\",\"The close glyph is rendered with the shared ui/Text wrapper, not react-native Text, to keep one text path.\",\"Pill placement (absolute or flex position within the overlay) is left to the parent; the component only sizes and styles itself.\",\"No haptic is triggered on close because the ticket does not ask for one.\",\"The message is rendered as-is from the message prop; the ticket supplies the text, so no LONG_COPY lookup or DEFAULT_LANGUAGE fallback is added here.\",\"Touch pass-through is achieved with pointerEvents box-none on the container and pill, so only the optional close TouchableOpacity receives touches.\"],\"code\":\"import { FC, useMemo } from 'react';\\nimport { StyleSheet, TouchableOpacity, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { getActionSheetStylesForLanguage } from '../utils/style';\\n\\ninterface IHintPill {\\n  message: string;\\n  language: number;\\n  onClose?: () => void;\\n}\\n\\nconst MESSAGE_SCALE = 0.8;\\nconst MIN_MESSAGE_FONT_SIZE = 12;\\nconst MIN_MESSAGE_LINE_HEIGHT = 16;\\nconst closeHitSlop = { top: 12, bottom: 12, left: 12, right: 12 };\\n\\n/** One-time overlay tip. Touch pass-through except the optional close button. */\\nconst HintPill: FC<IHintPill> = ({ message, language, onClose }) => {\\n  const copy = useMemo(\\n    () => getActionSheetStylesForLanguage(language, message).copy,\\n    [language, message],\\n  );\\n  const fontSize = Math.max(MIN_MESSAGE_FONT_SIZE, Math.round(copy.fontSize * MESSAGE_SCALE));\\n  const lineHeight = Math.max(MIN_MESSAGE_LINE_HEIGHT, Math.round(copy.lineHeight * MESSAGE_SCALE));\\n\\n  return (\\n    <View pointerEvents={'box-none'} style={styles.container}>\\n      <View pointerEvents={'box-none'} style={styles.pill}>\\n        <Text style={styles.icon}>💡</Text>\\n        <Text\\n          style={[\\n            styles.message,\\n            {\\n              fontFamily: copy.fontFamily,\\n              fontSize,\\n              lineHeight,\\n            },\\n          ]}\\n        >\\n          {message}\\n        </Text>\\n        {onClose ? (\\n          <TouchableOpacity\\n            style={styles.closeButton}\\n            onPress={onClose}\\n            hitSlop={closeHitSlop}\\n          >\\n            <Text style={styles.closeText}>✕</Text>\\n          </TouchableOpacity>\\n        ) : null}\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    alignSelf: 'center',\\n  },\\n  pill: {\\n    flexDirection: 'row',\\n    alignItems: 'center',\\n    backgroundColor: 'rgba(0,0,0,0.72)',\\n    borderRadius: 9999,\\n    paddingVertical: 8,\\n    paddingHorizontal: 14,\\n  },\\n  icon: {\\n    fontSize: 16,\\n    marginRight: 8,\\n  },\\n  message: {\\n    color: 'white',\\n    flexShrink: 1,\\n    textAlign: 'center',\\n  },\\n  closeButton: {\\n    marginLeft: 10,\\n    paddingHorizontal: 4,\\n  },\\n  closeText: {\\n    color: 'white',\\n    fontSize: 16,\\n  },\\n});\\n\\nexport default HintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"HintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getActionSheetStylesForLanguage\",\"Text (ui/Text wrapper)\",\"StyleSheet.create\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"getActionSheetStylesForLanguage(language, text) returns copy {fontFamily, fontSize, lineHeight} used for the message font\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Shared Text wrapper is imported from '../ui/Text' and used for all rendered text\",\"source\":\"UI_TEXT\"},{\"claim\":\"Helpers are imported from '../utils/style' as in the exemplars\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Touch pass-through is required and the close button is the only touchable element\",\"source\":\"TICKET\"},{\"claim\":\"Dark translucent pill, rounded corners, light-bulb icon, message prop, language prop, optional onClose with generous hitSlop\",\"source\":\"TICKET\"},{\"claim\":\"Message font is scaled to about 80% with a sensible minimum\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/HintPill.tsx\"}",
+  "wall_time_ms": 15887
+}

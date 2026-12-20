@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "response_id": "resp_0f691e07841b2a03006b2778a1dca087d1823b740211f07e64",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:41:38.072Z",
+  "ok": true,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The tip copy should come from LONG_COPY.NavArrowsHint with a DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY includes a NavArrowsHint table and DEFAULT_LANGUAGE is exported from the language module.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"The component must compose on top of an existing shared HintPill component rather than rebuilding pill styling.\",\"source\":\"TICKET\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The shared HintPill component is required by the ticket, but its module path is not provided in the grounding. Please provide the exact import path.\",\"needs_clarification: The HintPill component's public props/API are not provided in the grounding. I need its accepted props (for example: text/message prop name, close handler prop name, visibility prop if any, and whether it supports enterDelay directly) to compose this wrapper without inventing behavior.\"]}",
+  "usage": {
+    "billed_in": 174,
+    "out": 487,
+    "cached": 12928,
+    "cache_write": 0
+  },
+  "note": "recovered after stop"
+}

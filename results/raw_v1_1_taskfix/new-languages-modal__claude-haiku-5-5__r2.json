@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 10304,
+  "usage": {
+    "billed_in": 4,
+    "out": 2072,
+    "cached": 25207,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0012884700000000001,
+  "provider_response_id": "msg_011CiCZ5FrdBJWw9QGBDG7k2",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"No LONG_COPY key exists for the new-languages modal title or body. LONG_COPY_keys contains only SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage and ShareToast. Needed: two new keys (e.g. NewLanguagesTitle and NewLanguagesBody) added to src/utils/language.ts with localized strings per language, a DEFAULT_LANGUAGE (31) entry, and body copy that names languages 36-43.\",\"The shared Button component's file path is not in the grounding. EXEMPLAR_A_Button shows a default export named Button but not its module path. Needed: confirmation of the import path (e.g. '../components/Button' or './Button') relative to src/components/NewLanguagesModal.tsx.\",\"The dismiss button label has no confirmed source. BUTTON_TEXT: ITextStruct is listed as an export of language.ts, but its shape and keys are not shown. Needed: the key that yields a localized dismiss label, or a new LONG_COPY key for it.\",\"The body copy listing the new languages needs a source for language names 36-43. LANGUAGE_NAME_MAP is listed as an export but its entries for 36-43 are not shown. Needed: confirmation that those names exist, or the copy text itself.\"],\"source_references\":[{\"claim\":\"getHeaderStyleForLanguage(language) returns fontFamily and fontSize for the title and is available for the title font requirement.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"getDisplayStyleForLanguage(language) returns fontFamily and fontSize for the body text.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"All rendered text must use the ui/Text wrapper, which disables font scaling.\",\"source\":\"UI_TEXT\"},{\"claim\":\"Button is a shared component that takes label and onPress and is used as the dismiss control.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"The ticket requires localized title and body copy, but no matching LONG_COPY key is grounded.\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/NewLanguagesModal.tsx\"}",
+  "wall_time_ms": 10304
+}

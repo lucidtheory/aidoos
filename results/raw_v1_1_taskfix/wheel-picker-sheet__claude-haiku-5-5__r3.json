@@ -1,0 +1,26 @@
+{
+  "task_id": "wheel-picker-sheet",
+  "difficulty": "hard",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 3755,
+  "usage": {
+    "billed_in": 4,
+    "out": 785,
+    "cached": 25888,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00065178,
+  "provider_response_id": "msg_011CiCZAgXaEfmDFgynbSB73",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"The ticket requires a Modal bottom sheet with localized Cancel/Done toolbar labels, but no LONG_COPY key or BUTTON_TEXT entry for 'Cancel' or 'Done' is present in the LANGUAGE_API grounding (LONG_COPY_keys lists SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage, ShareToast). Need the copy key or an exported BUTTON_TEXT/ACTION_SHEET_HEADER shape confirming Cancel/Done strings per language.\",\"The ticket specifies the native wheel is hosted from '../../specs/WheelPickerViewNativeComponent', but the grounding provides it at specs/WheelPickerViewNativeComponent.ts relative to the repo root. Need confirmation of the import path from src/components/ (expected '../../specs/WheelPickerViewNativeComponent') and that the default export is the HostComponent used directly.\",\"The LanguagePickerHandle type is referenced only as a commented contract in LANGUAGE_API; its exact export location (module path to import the type from) is not shown as a real import. Need the module path to import LanguagePickerHandle from.\",\"No grounding exists for a Modal/backdrop/bottom-sheet primitive or a selection pill style convention; needs confirmation whether to use React Native's Modal directly (not covered by exemplars) and the project's existing sheet/backdrop styling tokens (dim color, card radius) so the cream #F7F4EE sheet can match house conventions.\",\"Language index for localized Cancel/Done copy: the ticket does not state whether the component reads LanguageContext or receives language as a prop, and the grounding does not confirm which LanguageContext import path is used for a component in src/components/ (exemplars use '../context/language/LanguageContext').\"],\"source_references\":[],\"target_file\":\"src/components/WheelPickerSheet.tsx\"}",
+  "wall_time_ms": 3756
+}

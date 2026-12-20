@@ -1,0 +1,25 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 106920,
+  "usage": {
+    "billed_in": 2133,
+    "out": 2778,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0497545,
+  "provider_response_id": "resp_0da661cb66f1daeb006b277837037487d1bfbaf814ab0dbbb7",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"assumptions\":[\"The localized LONG_COPY.ArrowToolTip strings do not already include the light-bulb glyph, so the component prefixes the message with \\\"💡 \\\".\",\"A simple dark translucent pill treatment and small top offset are acceptable because the ticket specifies placement/behavior but not exact colors or spacing tokens.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"Text\",\"LanguageContext\",\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"getDayStampStyleForLanguage\"],\"source_references\":[{\"claim\":\"The component reads the current language from LanguageContext when language is not passed as a prop.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Localized long-form copy should come from LONG_COPY tables with a DEFAULT_LANGUAGE fallback.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Day-stamp typography should come from getDayStampStyleForLanguage, which provides fontFamily and fontSize.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"All rendered text should use the shared Text wrapper so font scaling is disabled app-wide.\",\"source\":\"UI_TEXT\"},{\"claim\":\"The hint must be fully non-blocking with pointerEvents=\\\"none\\\", render nothing when not visible, and be absolutely positioned near the top center.\",\"source\":\"TICKET\"}],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  visible: boolean;\\n}\\n\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const { fontFamily, fontSize } = useMemo(\\n    () => getDayStampStyleForLanguage(language),\\n    [language],\\n  );\\n\\n  const copy = useMemo(() => {\\n    const languageToUse = LONG_COPY.ArrowToolTip[language] != null\\n      ? language\\n      : DEFAULT_LANGUAGE;\\n\\n    return LONG_COPY.ArrowToolTip[languageToUse];\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.container}>\\n      <View style={styles.pill}>\\n        <Text\\n          style={[\\n            styles.copy,\\n            {\\n              fontFamily,\\n              fontSize,\\n              lineHeight: Math.round(fontSize * 1.4),\\n            },\\n          ]}\\n        >\\n          {`💡 ${copy}`}\\n        </Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    position: 'absolute',\\n    top: 10,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n    zIndex: 1,\\n  },\\n  pill: {\\n    maxWidth: '88%',\\n    borderRadius: 9999,\\n    backgroundColor: 'rgba(0, 0, 0, 0.72)',\\n    paddingHorizontal: 12,\\n    paddingVertical: 6,\\n  },\\n  copy: {\\n    color: 'white',\\n    textAlign: 'center',\\n    includeFontPadding: false,\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 106920
+}

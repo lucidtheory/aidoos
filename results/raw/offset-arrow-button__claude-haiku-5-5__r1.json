@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-arrow-button",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5862,
+  "usage": {
+    "billed_in": 4,
+    "out": 1335,
+    "cached": 0,
+    "cache_write": 26851
+  },
+  "cost_usd": 0.004024275,
+  "provider_response_id": "msg_011CiCYzvxiTske9DDZsGr86",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"usePressRepeat is located at src/hooks/usePressRepeat.ts, so the import from a component in src/components would be '../hooks/usePressRepeat'.\",\"The flip transform is applied as a rotation/scaleX on an inner View wrapping the glyph, since the exemplars do not show a flip helper.\",\"The textStyle prop is typed as StyleProp<TextStyle> to accept the array form used in OffsetButtons.\",\"Disabled state is forwarded to usePressRepeat and to the Pressable's disabled prop, so the arrow is non-interactive when disabled.\",\"Glyph rendering uses the ui/Text wrapper per project conventions, since the arrow glyphs are text characters rather than bare icons.\",\"hitSlop of 30 on all sides is applied via the Pressable hitSlop prop.\"],\"code\":\"import { FC, ReactNode } from 'react';\\nimport { Pressable, StyleProp, StyleSheet, TextStyle, View, ViewStyle } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { usePressRepeat } from '../hooks/usePressRepeat';\\n\\ninterface IOffsetArrowButton {\\n  disabled: boolean;\\n  onTrigger: () => void;\\n  /** Fired only for a completed short tap (not after a hold-repeat session). */\\n  onShortTap?: () => void;\\n  /** Mirrors the arrow glyph horizontally. */\\n  flip?: boolean;\\n  textStyle?: StyleProp<TextStyle>;\\n  containerStyle?: StyleProp<ViewStyle>;\\n  children: ReactNode;\\n}\\n\\nconst hitSlop = { top: 30, bottom: 30, left: 30, right: 30 };\\n\\nconst OffsetArrowButton: FC<IOffsetArrowButton> = ({\\n  disabled,\\n  onTrigger,\\n  onShortTap,\\n  flip = false,\\n  textStyle,\\n  containerStyle,\\n  children,\\n}) => {\\n  const pressHandlers = usePressRepeat({\\n    onTrigger,\\n    disabled,\\n    onShortTap,\\n  });\\n\\n  return (\\n    <Pressable\\n      disabled={disabled}\\n      hitSlop={hitSlop}\\n      onPress={pressHandlers.onPress}\\n      onPressIn={pressHandlers.onPressIn}\\n      onPressOut={pressHandlers.onPressOut}\\n      style={containerStyle}\\n    >\\n      <View style={flip ? styles.flipped : undefined}>\\n        <Text style={textStyle}>{children}</Text>\\n      </View>\\n    </Pressable>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  flipped: {\\n    transform: [{ scaleX: -1 }],\\n  },\\n});\\n\\nexport default OffsetArrowButton;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetArrowButton\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"usePressRepeat\",\"Text\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../hooks/usePressRepeat\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Text wrapper from ui/Text is used for rendered glyph text\",\"source\":\"UI_TEXT\"},{\"claim\":\"usePressRepeat supplies onPress, onPressIn and onPressOut handlers; timer logic is not reimplemented\",\"source\":\"TICKET\"},{\"claim\":\"Component follows the I-prefixed props interface and FC/default-export convention\",\"source\":\"EXEMPLAR_B_OffsetButtons\"},{\"claim\":\"hitSlop is defined as a module-level constant, following the Button exemplar\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"src/components/OffsetArrowButton.tsx\"}",
+  "wall_time_ms": 5862
+}

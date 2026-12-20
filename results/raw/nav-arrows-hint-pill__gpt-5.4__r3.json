@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "response_id": "resp_0e69b51754d632ed006b277be8ca4887d191cbcc8bff3e8284",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:55:36.891Z",
+  "ok": true,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"NavArrowsHintPill\",\"assumptions\":[\"Assumed `LONG_COPY` is exported from `../utils/language` and includes the `NavArrowsHint` table described in the grounding API summary.\",\"Assumed `LanguageContext` provides a `language` number, as shown by the exemplars.\",\"Fonts are satisfied indirectly by composing `HintPill`, which already applies `getActionSheetStylesForLanguage` based on the current language.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"HintPill\",\"LONG_COPY.NavArrowsHint\",\"DEFAULT_LANGUAGE\",\"LanguageContext\",\"getActionSheetStylesForLanguage\"],\"source_references\":[{\"claim\":\"The component should render nothing when `visible` is false.\",\"source\":\"TICKET\"},{\"claim\":\"The component must accept props `visible`, `onClose`, and optional `enterDelay`.\",\"source\":\"TICKET\"},{\"claim\":\"The implementation should compose the shared `HintPill` instead of rebuilding pill UI.\",\"source\":\"TICKET\"},{\"claim\":\"Localized copy comes from `LONG_COPY.NavArrowsHint` with a `DEFAULT_LANGUAGE` fallback.\",\"source\":\"TICKET\"},{\"claim\":\"Language is read from `LanguageContext`.\",\"source\":\"TICKET\"},{\"claim\":\"`HintPill` already accepts `message`, `language`, `onClose`, and `enterDelay` props and applies language-specific font styling internally.\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"`DEFAULT_LANGUAGE` is 31 and LONG_COPY tables are the project source for localized long-form copy.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Exemplar components import `LanguageContext` from `../context/language/LanguageContext`.\",\"source\":\"EXEMPLAR_A_Button\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"./HintPill\",\"../utils/language\"],\"target_file\":\"src/components/NavArrowsHintPill.tsx\",\"code\":\"import { FC, useContext } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport HintPill from './HintPill';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\n\\ninterface INavArrowsHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  enterDelay?: number;\\n}\\n\\nconst NavArrowsHintPill: FC<INavArrowsHintPill> = ({\\n  visible,\\n  onClose,\\n  enterDelay = 0,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  const copyLanguage = LONG_COPY.NavArrowsHint[language] != null\\n    ? language\\n    : DEFAULT_LANGUAGE;\\n  const message = LONG_COPY.NavArrowsHint[copyLanguage]\\n    ?? LONG_COPY.NavArrowsHint[DEFAULT_LANGUAGE];\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={language}\\n      onClose={onClose}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default NavArrowsHintPill;\\n\",\"needs_clarification\":[]}",
+  "usage": {
+    "billed_in": 3563,
+    "out": 1379,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "note": "recovered after poll timeout",
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "run": 3,
+  "model_version": "gpt-5.4-2026-03-05",
+  "provider": "openai",
+  "prompt_version": "v1.1",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "cost_usd": 0.0323445
+}

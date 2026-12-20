@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-arrow-button",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 4006,
+  "usage": {
+    "billed_in": 4,
+    "out": 834,
+    "cached": 26851,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00068591,
+  "provider_response_id": "msg_011CiCZ1n4xGFKWFtb84sFG6",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"usePressRepeat is grounded only via EXTRA_CONTEXT at src/hooks/usePressRepeat.ts; import path assumed to be '../hooks/usePressRepeat' relative to src/components.\",\"Ticket asks for textStyle and children; rendering uses ui/Text wrapper for the glyph children only if they are strings; children typed as React.ReactNode and rendered inside Text wrapper.\",\"Flip implemented as a transform rotateY of 180deg applied to the glyph's wrapping View, since the ticket says mirror the arrow and no existing flip token is grounded.\",\"hitSlop value of 30 on all sides applied to the pressable; the ticket says approximately 30, so exact value chosen as 30.\",\"disabled state passed through to the Pressable handlers via the hook's disabled option; the hook itself guards onPressIn and onPress when disabled.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"usePressRepeat\"],\"imports_used\":[],\"needs_clarification\":[\"usePressRepeat hook is only shown in EXTRA_CONTEXT, not in the grounding blocks of STYLE/EXEMPLAR; confirm its exact import path from src/components (expected '../hooks/usePressRepeat') and that it returns onPress, onPressIn, onPressOut as Pressable handlers.\",\"Confirm the rotation/mirroring convention for flip (e.g. scaleX -1 vs rotateY 180deg) used elsewhere in the project, since no grounded flip helper or token exists.\",\"Confirm whether textStyle should be a StyleProp<TextStyle> that is applied to the ui/Text wrapper, and whether children are always string glyphs (e.g. ➺, ➻, ❂) or arbitrary nodes.\"],\"source_references\":[{\"claim\":\"Ticket requires use of usePressRepeat hook for short-tap and hold-repeat behaviour; hook is grounded in EXTRA_CONTEXT only.\",\"source\":\"TICKET\"},{\"claim\":\"Text rendering must use the shared ui/Text wrapper per project conventions.\",\"source\":\"UI_TEXT\"},{\"claim\":\"Glyph arrow rendering in OffsetButtons passes textStyle as an array of styles to the arrow button.\",\"source\":\"EXEMPLAR_B_OffsetButtons\"}],\"target_file\":\"src/components/OffsetArrowButton.tsx\"}",
+  "wall_time_ms": 4006
+}

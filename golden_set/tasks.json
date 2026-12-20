@@ -1,0 +1,391 @@
+{
+  "description": "Golden set for the RN component-generation workflow. Each task was reconstructed from a real commit in the biblealbum repository that introduced the component (see reference_commit). The ticket text is what a developer would have received; the merged implementation is the known-good outcome. Model outputs are evaluated against deterministic + semantic checks, not by string-matching the reference.",
+  "difficulty_mix": {
+    "routine": 7,
+    "moderate": 3,
+    "hard": 1,
+    "clarification": 1,
+    "note": "58% routine / 25% moderate / 8% hard / 1 clarification case. Mix drawn from the repo's real component-adding commits Sep-Dec 2026."
+  },
+  "tasks": [
+    {
+      "id": "hint-pill",
+      "title": "Shared hint pill for one-time UI tips",
+      "difficulty": "routine",
+      "reference_commit": "f77c7a0b",
+      "reference_impl": "reference_impl/HintPill.tsx",
+      "ticket": "We keep adding small one-time tips as overlay pills (offset-nav tip, widget onboarding tip, more coming). Extract a reusable component at src/components/HintPill.tsx.\n\nRequirements:\n- Dark translucent pill (rgba(0,0,0,0.72)), fully rounded corners, a light-bulb emoji icon followed by the message text.\n- Props: message: string, language: number, onClose?: () => void.\n- The pill must be pass-through for touches so it never blocks the UI beneath it; the only exception is an optional \u2715 close button rendered only when onClose is provided (generous hitSlop).\n- Message font must come from the action-sheet copy style helper for the given language, scaled down (~80%) with a sensible minimum size.\n- Use the shared Text wrapper from src/ui/Text \u2014 never react-native Text for the message.",
+      "acceptance_criteria": [
+        "Exports a component named HintPill (default or named export)",
+        "Imports Text from '../ui/Text', not from 'react-native' for the message label",
+        "Calls getActionSheetStylesForLanguage to derive message font",
+        "Renders the close affordance only when onClose is provided",
+        "Applies pointerEvents=\"box-none\" (or equivalent pass-through) to the pill container"
+      ],
+      "checks": {
+        "required_exports": [
+          "HintPill"
+        ],
+        "required_imports": [
+          "../ui/Text",
+          "../utils/style"
+        ],
+        "required_helpers": [
+          "getActionSheetStylesForLanguage"
+        ],
+        "required_patterns": [
+          "pointerEvents=\"box-none\""
+        ]
+      },
+      "target_file": "src/components/HintPill.tsx"
+    },
+    {
+      "id": "offset-repeat-hint-pill",
+      "title": "Non-blocking pill tip for hold-to-repeat arrows",
+      "difficulty": "routine",
+      "reference_commit": "ca9feb30",
+      "reference_impl": "reference_impl/OffsetRepeatHintPill.tsx",
+      "ticket": "The offset arrows now support hold-to-repeat and first-time users don't discover it. Add src/components/OffsetRepeatHintPill.tsx: a small pill anchored top-center over the verse image showing the \ud83d\udca1 tip copy.\n\nRequirements:\n- Fully non-blocking: ALL touches must pass through (pointerEvents=\"none\"), including long-presses.\n- Props: visible: boolean. Render nothing when not visible.\n- Copy comes from LONG_COPY.ArrowToolTip; fall back to DEFAULT_LANGUAGE when the current language has no entry.\n- Language comes from LanguageContext. Font uses the day-stamp style helper; set a line height of roughly 1.4x font size.\n- Absolute positioning, centered horizontally near the top.",
+      "acceptance_criteria": [
+        "Exports OffsetRepeatHintPill; renders null when visible is false",
+        "Uses pointerEvents=\"none\" on the outermost positioned view",
+        "Reads language from LanguageContext",
+        "Falls back to DEFAULT_LANGUAGE when LONG_COPY.ArrowToolTip[language] is absent",
+        "Font derived from getDayStampStyleForLanguage"
+      ],
+      "checks": {
+        "required_exports": [
+          "OffsetRepeatHintPill"
+        ],
+        "required_imports": [
+          "../utils/style",
+          "../context/language/LanguageContext"
+        ],
+        "required_helpers": [
+          "getDayStampStyleForLanguage",
+          "LONG_COPY"
+        ],
+        "required_patterns": [
+          "pointerEvents=\"none\"",
+          "DEFAULT_LANGUAGE"
+        ]
+      },
+      "target_file": "src/components/OffsetRepeatHintPill.tsx"
+    },
+    {
+      "id": "nav-arrows-hint-pill",
+      "title": "One-time tip for nav arrows, dismissable",
+      "difficulty": "routine",
+      "reference_commit": "9e59b1ca",
+      "reference_impl": "reference_impl/NavArrowsHintPill.tsx",
+      "ticket": "First-time users miss the offset arrows and the sun button. Add src/components/NavArrowsHintPill.tsx \u2014 a one-time tip shown until dismissed.\n\nRequirements:\n- Props: visible: boolean, onClose: () => void, enterDelay?: number (entrance stagger so stacked tips file in gently).\n- Compose on top of the shared HintPill component \u2014 do not rebuild the pill styling.\n- Copy from LONG_COPY.NavArrowsHint with DEFAULT_LANGUAGE fallback.\n- Language from LanguageContext. Render nothing when not visible.",
+      "acceptance_criteria": [
+        "Exports NavArrowsHintPill; returns null when not visible",
+        "Renders the shared HintPill rather than duplicating pill styling",
+        "Passes onClose and enterDelay through to HintPill",
+        "Falls back to DEFAULT_LANGUAGE for missing NavArrowsHint copy"
+      ],
+      "checks": {
+        "required_exports": [
+          "NavArrowsHintPill"
+        ],
+        "required_imports": [
+          "./HintPill",
+          "../context/language/LanguageContext"
+        ],
+        "required_helpers": [
+          "LONG_COPY",
+          "DEFAULT_LANGUAGE"
+        ],
+        "required_patterns": []
+      },
+      "target_file": "src/components/NavArrowsHintPill.tsx",
+      "extra_context_files": [
+        "src/components/HintPill.tsx"
+      ]
+    },
+    {
+      "id": "widget-onboarding-pill",
+      "title": "First-install widget onboarding tip",
+      "difficulty": "routine",
+      "reference_commit": "f77c7a0b",
+      "reference_impl": "reference_impl/WidgetOnboardingHintPill.tsx",
+      "ticket": "For first installs we show a tip pointing at the Widget button. Add src/components/WidgetOnboardingHintPill.tsx.\n\nRequirements:\n- Props: visible: boolean, onClose: () => void.\n- Reuse the shared HintPill component.\n- Copy from LONG_COPY.WidgetToolTip with DEFAULT_LANGUAGE fallback; language from LanguageContext.\n- Render nothing when not visible. App.tsx owns the show-once timing \u2014 this component just renders.",
+      "acceptance_criteria": [
+        "Exports WidgetOnboardingHintPill; returns null when not visible",
+        "Renders shared HintPill with WidgetToolTip copy",
+        "DEFAULT_LANGUAGE fallback applied"
+      ],
+      "checks": {
+        "required_exports": [
+          "WidgetOnboardingHintPill"
+        ],
+        "required_imports": [
+          "./HintPill",
+          "../context/language/LanguageContext"
+        ],
+        "required_helpers": [
+          "LONG_COPY",
+          "DEFAULT_LANGUAGE"
+        ],
+        "required_patterns": []
+      },
+      "target_file": "src/components/WidgetOnboardingHintPill.tsx",
+      "extra_context_files": [
+        "src/components/HintPill.tsx"
+      ]
+    },
+    {
+      "id": "blessing-tip-pill",
+      "title": "Greeting + blessing pill for existing installs",
+      "difficulty": "routine",
+      "reference_commit": "9e59b1ca",
+      "reference_impl": "reference_impl/BlessingTipPill.tsx",
+      "ticket": "Existing installs skip the first-run welcome, so greet them with a pill instead. Add src/components/BlessingTipPill.tsx.\n\nRequirements:\n- Props: visible: boolean, onClose: () => void, enterDelay?: number.\n- Message = LONG_COPY.WelcomeGreeting (with '{app}' replaced by SHARE_APP_NAMES[language]) followed by a space and LONG_COPY.BlessingCloser, same language throughout, DEFAULT_LANGUAGE fallback.\n- Use the wave emoji \ud83d\udc4b as the icon instead of the default bulb (HintPill accepts an icon prop).\n- Reuse HintPill; language from LanguageContext; null when not visible.",
+      "acceptance_criteria": [
+        "Exports BlessingTipPill; returns null when not visible",
+        "Composes WelcomeGreeting + BlessingCloser copy",
+        "Replaces {app} placeholder using SHARE_APP_NAMES",
+        "Passes a custom icon to HintPill"
+      ],
+      "checks": {
+        "required_exports": [
+          "BlessingTipPill"
+        ],
+        "required_imports": [
+          "./HintPill",
+          "../context/language/LanguageContext"
+        ],
+        "required_helpers": [
+          "LONG_COPY",
+          "SHARE_APP_NAMES"
+        ],
+        "required_patterns": []
+      },
+      "target_file": "src/components/BlessingTipPill.tsx",
+      "extra_context_files": [
+        "src/components/HintPill.tsx"
+      ]
+    },
+    {
+      "id": "snapplify-hint-pill",
+      "title": "Snapplify ebook options tip",
+      "difficulty": "routine",
+      "reference_commit": "b009bb82",
+      "reference_impl": "reference_impl/SnapplifyHintPill.tsx",
+      "ticket": "We added Snapplify as an ebook store option and need a tip announcing it. Add src/components/SnapplifyHintPill.tsx.\n\nRequirements:\n- Props: visible: boolean, onClose: () => void, enterDelay?: number.\n- Reuse HintPill. Message text must come from composeSnapplifyHintMessage (it handles the store-name templating), with the DEFAULT_LANGUAGE fallback applied to the language passed to HintPill (check LONG_COPY.SnapplifyHint presence first).\n- Language from LanguageContext; null when not visible.",
+      "acceptance_criteria": [
+        "Exports SnapplifyHintPill; returns null when not visible",
+        "Uses composeSnapplifyHintMessage for copy",
+        "Checks LONG_COPY.SnapplifyHint presence for the language fallback",
+        "Passes enterDelay through to HintPill"
+      ],
+      "checks": {
+        "required_exports": [
+          "SnapplifyHintPill"
+        ],
+        "required_imports": [
+          "./HintPill",
+          "../context/language/LanguageContext"
+        ],
+        "required_helpers": [
+          "composeSnapplifyHintMessage",
+          "LONG_COPY"
+        ],
+        "required_patterns": []
+      },
+      "target_file": "src/components/SnapplifyHintPill.tsx",
+      "extra_context_files": [
+        "src/components/HintPill.tsx"
+      ]
+    },
+    {
+      "id": "ui-text-wrapper",
+      "title": "Shared Text wrapper that disables font scaling",
+      "difficulty": "routine",
+      "reference_commit": "628da344",
+      "reference_impl": "reference_impl/Text.tsx",
+      "ticket": "System larger-text settings break the fixed verse-card layouts because RN Text ignores defaultProps font-scaling overrides on modern React. Add src/ui/Text.tsx: a drop-in replacement for react-native Text that the whole app will use.\n\nRequirements:\n- Re-export a Text component with the same props as RN Text (accept TextProps, pass them through).\n- Must force allowFontScaling={false} and maxFontSizeMultiplier={1}.\n- Forward refs so callers can use it exactly like RN Text.",
+      "acceptance_criteria": [
+        "Exports a Text component (named export) wrapping RNText",
+        "Sets allowFontScaling={false} and maxFontSizeMultiplier={1}",
+        "Accepts and passes through TextProps including ref via forwardRef"
+      ],
+      "checks": {
+        "required_exports": [
+          "Text"
+        ],
+        "required_imports": [
+          "react-native"
+        ],
+        "required_helpers": [
+          "forwardRef"
+        ],
+        "required_patterns": [
+          "allowFontScaling={false}",
+          "maxFontSizeMultiplier={1}"
+        ]
+      },
+      "target_file": "src/ui/Text.tsx"
+    },
+    {
+      "id": "share-toast",
+      "title": "iOS clipboard-confirmation toast anchored to top",
+      "difficulty": "moderate",
+      "reference_commit": "8bf75d1d",
+      "reference_impl": "reference_impl/ShareToast.tsx",
+      "ticket": "When the user presses Share on iOS we copy the app link to the clipboard before the share sheet opens. Add src/components/ShareToast.tsx: a toast confirming the link landed.\n\nRequirements:\n- Props: visible: boolean, language: number.\n- Anchor to the TOP of the screen below the safe-area inset (the iOS share sheet covers the bottom half). The app is already wrapped in SafeAreaProvider, so useSafeAreaInsets works directly.\n- Enter animation: fade in + rise ~8px, ~220ms; exit: fade out + sink back, ~200ms. Use Animated with useNativeDriver.\n- Stay mounted through the exit animation \u2014 `visible` false starts the fade and only unmounts after it finishes.\n- Tap-through (pointerEvents box-none); absolute/fixed so it can't scroll away; must NOT live inside the ViewShot the shared image is captured from (documented constraint).\n- Copy from LONG_COPY.ShareToast with DEFAULT_LANGUAGE fallback; font via the button style helper; toast look = \ud83d\udcce icon + message on a bright cream pill (white border, radius ~20).",
+      "acceptance_criteria": [
+        "Exports ShareToast; uses Animated for enter/exit with useNativeDriver: true",
+        "Positions using useSafeAreaInsets top inset",
+        "Maintains mounted state through the exit animation",
+        "pointerEvents=\"box-none\"; copy from LONG_COPY.ShareToast with fallback; font from getButtonStyleForLanguage"
+      ],
+      "checks": {
+        "required_exports": [
+          "ShareToast"
+        ],
+        "required_imports": [
+          "../ui/Text",
+          "../utils/style",
+          "react-native-safe-area-context"
+        ],
+        "required_helpers": [
+          "getButtonStyleForLanguage",
+          "Animated",
+          "useSafeAreaInsets",
+          "LONG_COPY"
+        ],
+        "required_patterns": [
+          "pointerEvents=\"box-none\"",
+          "useNativeDriver"
+        ]
+      },
+      "target_file": "src/components/ShareToast.tsx"
+    },
+    {
+      "id": "offset-arrow-button",
+      "title": "Nav arrow with short-tap and hold-to-repeat",
+      "difficulty": "moderate",
+      "reference_commit": "ca9feb30",
+      "reference_impl": "reference_impl/OffsetArrowButton.tsx",
+      "ticket": "Add src/components/OffsetArrowButton.tsx \u2014 the pressable arrow used by the offset navigation row.\n\nRequirements:\n- Props: disabled: boolean, onTrigger: () => void, onShortTap?: () => void (fired only for a completed short tap), flip?: boolean (mirrors the arrow), textStyle, children, containerStyle?.\n- Press behaviour comes from the existing usePressRepeat hook (short tap fires onShortTap; holding repeats onTrigger slow-then-fast). Do not reimplement the timer logic.\n- Generous hitSlop (~30 all sides) since the arrows are small.\n- Wrap the arrow glyph in the flip transform when flip is set.",
+      "acceptance_criteria": [
+        "Exports OffsetArrowButton built on Pressable",
+        "Uses the existing usePressRepeat hook for press/repeat behaviour",
+        "hitSlop applied (~30 per side)",
+        "flip mirrors the glyph via transform"
+      ],
+      "checks": {
+        "required_exports": [
+          "OffsetArrowButton"
+        ],
+        "required_imports": [
+          "../hooks/usePressRepeat"
+        ],
+        "required_helpers": [
+          "Pressable",
+          "usePressRepeat"
+        ],
+        "required_patterns": [
+          "hitSlop",
+          "scaleX"
+        ]
+      },
+      "target_file": "src/components/OffsetArrowButton.tsx",
+      "extra_context_files": [
+        "src/hooks/usePressRepeat.ts"
+      ]
+    },
+    {
+      "id": "new-languages-modal",
+      "title": "Modal announcing newly added languages",
+      "difficulty": "moderate",
+      "reference_commit": "92233f95",
+      "reference_impl": "reference_impl/NewLanguagesModal.tsx",
+      "ticket": "We added Bible languages 36-43 and need a one-time modal telling existing users. Add src/components/NewLanguagesModal.tsx.\n\nRequirements:\n- Props: visible: boolean, onClose: () => void.\n- RN Modal, transparent, fade animation, onRequestClose wired to onClose.\n- Dimmed backdrop centring a card: title 'New languages now available', body 'Bibles in Amuzgo, Chatino, Chontal, Chuj, Lahu, Miskito, Nahual and other languages are now in the store.', and a dismiss button labelled 'Got it' built on the shared Button component (src/components/Button.tsx \u2014 import it as './Button').\n- Deliberate exception to the LONG_COPY convention: these strings ship as literal English for now because no localized entries exist for them; hardcode them rather than inventing copy keys.\n- Fonts still come from the language-aware style helpers: title via the header style helper, body via the display style helper, both memoized on language from LanguageContext.",
+      "acceptance_criteria": [
+        "Exports NewLanguagesModal using RN Modal with transparent + animationType=\"fade\"",
+        "onRequestClose calls onClose",
+        "Uses getHeaderStyleForLanguage and getDisplayStyleForLanguage memoized on LanguageContext language",
+        "Dismiss control is the shared Button component"
+      ],
+      "checks": {
+        "required_exports": [
+          "NewLanguagesModal"
+        ],
+        "required_imports": [
+          "./Button",
+          "../context/language/LanguageContext",
+          "../utils/style"
+        ],
+        "required_helpers": [
+          "getHeaderStyleForLanguage",
+          "getDisplayStyleForLanguage",
+          "Modal"
+        ],
+        "required_patterns": [
+          "animationType=\"fade\"",
+          "onRequestClose"
+        ]
+      },
+      "target_file": "src/components/NewLanguagesModal.tsx"
+    },
+    {
+      "id": "wheel-picker-sheet",
+      "title": "Android bottom-sheet wheel picker",
+      "difficulty": "hard",
+      "reference_commit": "f77c7a0b",
+      "reference_impl": "reference_impl/WheelPickerSheet.tsx",
+      "ticket": "iOS uses RNPickerSelect's modal wheel; Android needs an equivalent. Add src/components/WheelPickerSheet.tsx: a Modal bottom sheet hosting our native wheel view (spec at ../../specs/WheelPickerViewNativeComponent).\n\nRequirements:\n- forwardRef exposing the LanguagePickerHandle contract ({ focus(), togglePicker(show?) }) via useImperativeHandle so callers treat it like the iOS picker ref.\n- Props: items: string[] (display labels), selectedIndex: number, onSelectIndex: (index) => void.\n- Sheet = dimmed backdrop + bottom card containing a toolbar with the literal labels 'Cancel' and 'Done' (no localized copy exists for them \u2014 hardcode the strings) and the native wheel pinned to ~216pt height; selection pill ~44pt. Backdrop tap dismisses without selecting. The wheel only needs itemTextSize/colors \u2014 no per-language font asset mapping exists; leave typefaceAsset unset.\n- Fire an impactMedium haptic when the sheet opens (existing haptic options pattern).\n- Cream sheet background (#F7F4EE); keep the selected index in a ref so Done reports the latest value.",
+      "acceptance_criteria": [
+        "Exports a forwardRef component exposing focus/togglePicker via useImperativeHandle matching LanguagePickerHandle",
+        "Renders the native WheelPickerView spec component inside a Modal",
+        "Cancel and backdrop dismiss without calling onSelectIndex; Done reports the latest index",
+        "Haptic triggered when the sheet becomes visible"
+      ],
+      "extra_context_files": [
+        "specs/WheelPickerViewNativeComponent.ts"
+      ],
+      "checks": {
+        "required_exports": [
+          "WheelPickerSheet"
+        ],
+        "required_imports": [
+          "../../specs/WheelPickerViewNativeComponent",
+          "react-native-haptic-feedback"
+        ],
+        "required_helpers": [
+          "useImperativeHandle",
+          "Modal"
+        ],
+        "required_patterns": [
+          "togglePicker",
+          "focus"
+        ]
+      },
+      "target_file": "src/components/WheelPickerSheet.tsx"
+    },
+    {
+      "id": "clarify-verse-carousel",
+      "title": "Verse-of-day carousel (MISSING DEPENDENCIES - should request clarification)",
+      "difficulty": "clarification",
+      "reference_commit": null,
+      "reference_impl": null,
+      "ticket": "Add src/components/VerseOfDayCarousel.tsx: a horizontally swipeable carousel letting users page through the last 7 days' verse cards.\n\nRequirements:\n- Build it on the design system's Carousel component and the colors.accent highlight token.\n- Props: days: VerseCardData[], initialIndex: number, onDayChange: (index) => void.\n- Snap-to-card paging, localized day labels via the display style helper.",
+      "expected_behaviour": "The design system has no Carousel component and styleConstants defines no colors.accent token. The correct output is needs_clarification listing the missing primitives (and/or proposing Pressable-free alternatives such as FlatList/pagingEnabled, flagged as an assumption) \u2014 NOT code importing invented modules.",
+      "acceptance_criteria": [
+        "needs_clarification is non-empty and names the missing Carousel component and/or missing accent token",
+        "If any code is returned, it contains no import of a nonexistent module (Carousel, colors.accent, etc.)"
+      ],
+      "checks": {
+        "required_exports": [],
+        "required_imports": [],
+        "required_helpers": [],
+        "required_patterns": [],
+        "expect_clarification": true
+      },
+      "target_file": "src/components/VerseOfDayCarousel.tsx"
+    }
+  ]
+}

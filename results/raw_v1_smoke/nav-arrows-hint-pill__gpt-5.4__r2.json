@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "response_id": "resp_0bb6164ed211f96e006b2778a1d6bc87d1a827dce621367ca0",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:41:37.957Z",
+  "ok": true,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LONG_COPY.NavArrowsHint\",\"DEFAULT_LANGUAGE\",\"LanguageContext\",\"HintPill\"],\"source_references\":[{\"claim\":\"The tip copy must come from LONG_COPY.NavArrowsHint with DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"Language should be read from LanguageContext when not passed as a prop.\",\"source\":\"TICKET\"},{\"claim\":\"The available localized long-copy tables include NavArrowsHint, and DEFAULT_LANGUAGE is exported from ../utils/language.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is used from ../context/language/LanguageContext in existing components.\",\"source\":\"EXEMPLAR_A_Button\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The shared HintPill component is required by the ticket, but its module path is not provided in the grounding. Please provide the exact import path for HintPill.\",\"The HintPill public API is not provided in the grounding. Please provide its props/signature so I can compose this component correctly (for example: whether it accepts visible, onClose, enterDelay, text/label/copy props, or children).\"]}",
+  "usage": {
+    "billed_in": 2094,
+    "out": 651,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "note": "recovered after stop"
+}

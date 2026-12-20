@@ -1,0 +1,25 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6549,
+  "usage": {
+    "billed_in": 4,
+    "out": 1274,
+    "cached": 24879,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00088619,
+  "provider_response_id": "msg_011CiCXP7RtBVz5bwQhCiPMJ",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is not present in the grounding blocks. Its module path, export shape, and props (including the icon prop and how it handles enterDelay, visible, and onClose) are undocumented, so the component cannot be composed on it without guessing. Needed: the HintPill source or its props interface and import path.\",\"The LONG_COPY table is not exported by the LANGUAGE_API skeleton. Only LONG_COPY_keys is listed, so the import path and shape of LONG_COPY (indexed by language, with a null check against DEFAULT_LANGUAGE) cannot be confirmed. Needed: the export signature of LONG_COPY and its import path.\",\"The placeholder syntax for '{app}' in LONG_COPY.WelcomeGreeting is assumed to be a literal '{app}' string that can be replaced with String.replace. SHARE_APP_NAMES is listed as an export, but its value type (Record<number, string>) is inferred from the skeleton. Needed: confirmation of both.\",\"The ticket does not say whether the message uses a language-specific join or whether a space is correct for every language (for example, CJK or RTL copy). It only says 'followed by a space'. Needed: confirmation that a plain space is the intended separator for all languages.\",\"The ticket does not define the semantics of enterDelay (a HintPill prop, or a component-level setTimeout before visibility). Needed: the intended behaviour and whether HintPill already supports it.\"],\"source_references\":[{\"claim\":\"LONG_COPY_keys includes WelcomeGreeting and BlessingCloser; DEFAULT_LANGUAGE is exported as 31.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"SHARE_APP_NAMES is exported from the language module and is keyed by language index.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is imported from '../context/language/LanguageContext' in exemplars; components in src/components use this relative path.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"No HintPill definition or prop contract appears in any grounding block; the ticket alone names it.\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/BlessingTipPill.tsx\"}",
+  "wall_time_ms": 6549
+}

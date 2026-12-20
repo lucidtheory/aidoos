@@ -1,0 +1,25 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 16829,
+  "usage": {
+    "billed_in": 4,
+    "out": 4418,
+    "cached": 24900,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0024584,
+  "provider_response_id": "msg_011CiCXBTYmpE7HR3HeCyFXG",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' as a per-key table. The grounding lists LONG_COPY_keys and states the convention, but the LONG_COPY export line itself is not shown.\",\"LONG_COPY.ArrowToolTip already contains the 💡 emoji, so the component renders the copy as-is without prepending an icon.\",\"Top offset of 8px, the pill background color, and corner/padding values are design choices because the ticket gives no exact numbers.\",\"The day-stamp helper is used for font family and size as the ticket requests, even though it is not a body-copy style.\",\"Line height is Math.round(fontSize * 1.4), matching the ticket's 'roughly 1.4x' guidance.\",\"The hook runs before the visibility early return, so hook order stays stable across renders.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  visible: boolean;\\n}\\n\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n  const { fontFamily, fontSize } = useMemo(() => getDayStampStyleForLanguage(language), [language]);\\n  if (!visible) {\\n    return null;\\n  }\\n  const copyLanguage = LONG_COPY.ArrowToolTip[language] != null ? language : DEFAULT_LANGUAGE;\\n  const copy = LONG_COPY.ArrowToolTip[copyLanguage];\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.container}>\\n      <View style={styles.pill}>\\n        <Text style={[styles.text, { fontFamily, fontSize, lineHeight: Math.round(fontSize * 1.4) }]}>{copy}</Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: { position: 'absolute', top: 8, left: 0, right: 0, alignItems: 'center', zIndex: 2 },\\n  pill: { backgroundColor: 'rgba(0,0,0,0.6)', borderRadius: 9999, paddingHorizontal: 12, paddingVertical: 4 },\\n  text: { color: 'white', textAlign: 'center', includeFontPadding: false },\\n});\\n\\nexport default OffsetRepeatHintPill;\",\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"getDayStampStyleForLanguage\",\"Text (ui wrapper)\",\"LanguageContext\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Copy key ArrowToolTip exists in the LONG_COPY keys and is indexed by language with DEFAULT_LANGUAGE fallback.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is exported as 31.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"getDayStampStyleForLanguage returns fontFamily and fontSize for the current language.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Text wrapper is imported from '../ui/Text' and disables font scaling.\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext is a default export from '../context/language/LanguageContext', used as in the exemplars.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Non-blocking requirement is met by pointerEvents='none' on the outer View, with absolute positioning and top-center alignment.\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\"}",
+  "wall_time_ms": 16829
+}

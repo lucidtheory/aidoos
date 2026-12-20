@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "response_id": "resp_0d6dbe1081f14de0006b277ce7f9b487d1bf3d920446bdda75",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:59:52.276Z",
+  "ok": true,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"SnapplifyHintPill\",\"assumptions\":[\"Assumed `LONG_COPY` is exported from `../utils/language` because the grounding describes it as the shared per-language copy table and the ticket explicitly requires checking `LONG_COPY.SnapplifyHint` before applying the fallback.\",\"Font selection is satisfied indirectly by reusing `HintPill`, which already applies `getActionSheetStylesForLanguage` for localized typography.\"],\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"composeSnapplifyHintMessage\",\"LONG_COPY.SnapplifyHint\",\"DEFAULT_LANGUAGE\"],\"source_references\":[{\"claim\":\"The component accepts `visible`, `onClose`, and optional `enterDelay` props, and returns `null` when not visible.\",\"source\":\"TICKET\"},{\"claim\":\"The message text comes from `composeSnapplifyHintMessage`.\",\"source\":\"TICKET\"},{\"claim\":\"The language is read from `LanguageContext`.\",\"source\":\"TICKET\"},{\"claim\":\"A `DEFAULT_LANGUAGE` fallback should be applied after checking whether `LONG_COPY.SnapplifyHint` has copy for the current language.\",\"source\":\"TICKET\"},{\"claim\":\"`DEFAULT_LANGUAGE` and `composeSnapplifyHintMessage` are part of the language utility API surface.\",\"source\":\"LANGUAGE_API\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"./HintPill\",\"../utils/language\"],\"target_file\":\"src/components/SnapplifyHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport HintPill from './HintPill';\\nimport {\\n  composeSnapplifyHintMessage,\\n  DEFAULT_LANGUAGE,\\n  LONG_COPY,\\n} from '../utils/language';\\n\\ninterface ISnapplifyHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  enterDelay?: number;\\n}\\n\\n/**\\n * Thin wrapper around the shared hint pill for the Snapplify store announcement.\\n * Copy fallback is resolved here so the shared pill receives a language/font pair\\n * that matches available localized text.\\n */\\nconst SnapplifyHintPill: FC<ISnapplifyHintPill> = ({\\n  visible,\\n  onClose,\\n  enterDelay,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const hintLanguage = useMemo(\\n    () =>\\n      LONG_COPY.SnapplifyHint[language] != null\\n        ? language\\n        : DEFAULT_LANGUAGE,\\n    [language],\\n  );\\n\\n  const message = useMemo(\\n    () => composeSnapplifyHintMessage(hintLanguage),\\n    [hintLanguage],\\n  );\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={hintLanguage}\\n      onClose={onClose}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default SnapplifyHintPill;\\n\",\"needs_clarification\":[]}",
+  "usage": {
+    "billed_in": 1523,
+    "out": 2140,
+    "cached": 13056,
+    "cache_write": 0
+  },
+  "note": "recovered after poll timeout",
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "run": 1,
+  "model_version": "gpt-5.4-2026-03-05",
+  "provider": "openai",
+  "prompt_version": "v1.1",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "cost_usd": 0.0391715
+}

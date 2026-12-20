@@ -1,0 +1,25 @@
+{
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 7277,
+  "usage": {
+    "billed_in": 4,
+    "out": 709,
+    "cached": 24837,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0095817,
+  "provider_response_id": "msg_011CiCXEs1zNmukvCQw3ogb9",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY.NavArrowsHint exists (listed in LONG_COPY_keys) and is indexed by language, but its value shape is not shown, so it is assumed to be a plain string per language.\",\"The ticket requires composing on HintPill, but that component's source, path, and props are not in the grounding.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill component is absent from the grounding. The ticket and system prompt say to compose on it and not to rebuild its styling, but its file path (e.g. './HintPill'), export style (default or named), and props interface are not provided. Without them I cannot write the import or pass props correctly. Please provide its source or signature.\",\"Unknown whether HintPill handles its own entrance animation and enterDelay, visibility, dismissal and close button, haptics, and font styling, or whether NavArrowsHintPill must supply them. Please confirm which props map to visible, onClose, enterDelay and the text content.\",\"LONG_COPY is listed as a table with key NavArrowsHint, but the exact import form (named export 'LONG_COPY' from '../utils/language') and the value type are not shown in the exported API skeleton. Please confirm that LONG_COPY.NavArrowsHint is Record<number, string>.\",\"LanguageContext default export path '../context/language/LanguageContext' is visible in the exemplars, but the context value shape is only inferred as { language: number }. This is probably fine, but please confirm.\"],\"source_references\":[{\"claim\":\"Ticket requires composing on the shared HintPill, but no HintPill source or props appear in any grounding block.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY keys include NavArrowsHint, but the export skeleton does not show LONG_COPY itself or its value type.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is imported from '../context/language/LanguageContext' and exposes { language }.\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 7278
+}

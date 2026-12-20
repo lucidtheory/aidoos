@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 16810,
+  "usage": {
+    "billed_in": 4,
+    "out": 2277,
+    "cached": 0,
+    "cache_write": 25285
+  },
+  "cost_usd": 0.0859905,
+  "provider_response_id": "msg_011CiCYAHwAany1MsJQ9a6HX",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' (system conventions name it; the LANGUAGE_API skeleton lists the ArrowToolTip key but does not show the export line), and LONG_COPY.ArrowToolTip is a Record<number, string>.\",\"The ArrowToolTip copy is rendered as-is. I assumed the 💡 glyph is already part of the localized string and did not prepend it.\",\"HintPill is mentioned only as an example in the conventions and is not in the grounding, so the pill styling is built locally with StyleSheet.\",\"The pill is positioned with absolute top: 12 and full-width centering. The parent verse image container must be position-relative and sized so the pill appears over it.\",\"Colors (semi-transparent black background, white text) are my choice because the grounding gives no hint-pill tokens.\",\"The default export follows the exemplar convention. No haptics are used because the pill is non-interactive.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  /** When false, nothing is rendered. */\\n  visible: boolean;\\n}\\n\\nconst LINE_HEIGHT_MULTIPLIER = 1.4;\\n\\n/**\\n * Non-blocking pill anchored top-center over the verse image that tells\\n * first-time users the offset arrows support hold-to-repeat.\\n */\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const text = useMemo(() => {\\n    const table = LONG_COPY.ArrowToolTip;\\n    return table[language] != null ? table[language] : table[DEFAULT_LANGUAGE];\\n  }, [language]);\\n\\n  const { fontFamily, fontSize } = useMemo(\\n    () => getDayStampStyleForLanguage(language),\\n    [language],\\n  );\\n  const lineHeight = Math.round(fontSize * LINE_HEIGHT_MULTIPLIER);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.container}>\\n      <View style={styles.pill}>\\n        <Text\\n          style={[\\n            styles.text,\\n            {\\n              fontFamily,\\n              fontSize,\\n              lineHeight,\\n            },\\n          ]}\\n        >\\n          {text}\\n        </Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    position: 'absolute',\\n    top: 12,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n  },\\n  pill: {\\n    maxWidth: '90%',\\n    backgroundColor: 'rgba(0, 0, 0, 0.7)',\\n    borderRadius: 9999,\\n    paddingHorizontal: 14,\\n    paddingVertical: 6,\\n  },\\n  text: {\\n    color: 'white',\\n    textAlign: 'center',\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getDayStampStyleForLanguage\",\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\",\"Text\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Day-stamp helper returns fontFamily and fontSize for a language index\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"LONG_COPY has an ArrowToolTip table and DEFAULT_LANGUAGE is exported (31)\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Text wrapper disables font scaling and is imported from ../ui/Text\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext path and the language destructuring pattern\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"All touches pass through via pointerEvents none; props are visible only; top-center absolute layout\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\"}",
+  "wall_time_ms": 16811
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "wheel-picker-sheet",
+  "difficulty": "hard",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 9209,
+  "usage": {
+    "billed_in": 4,
+    "out": 966,
+    "cached": 25888,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0122568,
+  "provider_response_id": "msg_011CiCZ9EPgNYE2wKj1R8Hfu",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"Cancel / Done toolbar labels: the ticket requires localized Cancel and Done buttons, but LONG_COPY_keys has no table for them (the keys are SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage, ShareToast). BUTTON_TEXT is an ITextStruct whose shape is not shown. I need the exact copy key or table (for example LONG_COPY.PickerCancel / PickerDone, or the BUTTON_TEXT field names) so I do not hardcode English or invent a key.\",\"Import path for the native wheel spec: the ticket says '../../specs/WheelPickerViewNativeComponent', but the grounded file is at 'specs/WheelPickerViewNativeComponent.ts' (repo root) and the target is 'src/components/WheelPickerSheet.tsx'. From src/components, '../../specs/WheelPickerViewNativeComponent' does resolve to the repo root specs/, so the path looks consistent, but please confirm this and that the default export is the intended component.\",\"LanguagePickerHandle import location: the LANGUAGE_API skeleton lists `export interface LanguagePickerHandle { focus?: () => void; togglePicker?: (open?: boolean) => void; }` in '../utils/language'. The ticket describes togglePicker(show?) with a required focus(). Please confirm whether I should implement the grounded shape (optional members, parameter named open) and import the type from '../utils/language'.\",\"Sheet button font and size: getButtonStyleForLanguage is available, but please confirm that the Cancel/Done toolbar labels should use the button font rather than a different style helper.\",\"Language index source: please confirm it comes from LanguageContext ('../context/language/LanguageContext') as in the exemplars, since the ticket does not list a language prop.\"],\"source_references\":[{\"claim\":\"LONG_COPY_keys contains no Cancel/Done or picker-toolbar key; BUTTON_TEXT shape is unknown\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguagePickerHandle has optional focus and togglePicker(open?) members\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Native wheel spec exists at specs/WheelPickerViewNativeComponent.ts with items, selectedIndex, itemTextSize, visibleItemCount, curtain, indicator, and onItemSelected props\",\"source\":\"TICKET\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 9209
+}

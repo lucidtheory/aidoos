@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 4623,
+  "usage": {
+    "billed_in": 4,
+    "out": 877,
+    "cached": 0,
+    "cache_write": 24832
+  },
+  "cost_usd": 0.0035429000000000003,
+  "provider_response_id": "msg_011CiCXRxLH6HEmsbJW4xEip",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill component is not present in the grounding blocks: its module path, props interface (message/language/visible/onClose/enterDelay shape), and export form are unknown, so it cannot be reused or imported without guessing.\",\"composeSnapplifyHintMessage is listed only as a signature comment in LANGUAGE_API (export const composeSnapplifyHintMessage = (language: number): string) and its body is not shown; the ticket also names it differently from the grounded export name composeSnapplifyHintMessage is consistent, but the store-name templating behaviour is unverified.\",\"LONG_COPY.SnapplifyHint presence cannot be confirmed: LONG_COPY_keys does include 'SnapplifyHint', but the table's per-language contents and the DEFAULT_LANGUAGE fallback logic for it were not provided; the ticket asks to check presence first.\",\"LanguageContext module path and shape are implied by exemplars ('../context/language/LanguageContext' exposing { language }), but the component path for a file in src/components must be confirmed; the exemplars use the same relative path, so this is only a minor confirmation item.\",\"The ticket does not state whether DEFAULT_LANGUAGE fallback should be applied before or after composeSnapplifyHintMessage, and the required HintPill language prop name is not specified in the grounding.\",\"Ticket references enterDelay?: number and visible/onClose props, but HintPill's own prop contract (whether it accepts enterDelay, visible, onClose) is not grounded, so pass-through behaviour cannot be verified.\"],\"source_references\":[{\"claim\":\"LONG_COPY_keys includes 'SnapplifyHint' and DEFAULT_LANGUAGE = 31 is exported from language API\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"composeSnapplifyHintMessage(language: number): string is exported from the language module\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Text wrapper must be used for rendered text from '../ui/Text'\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext is read via useContext(LanguageContext) returning { language }\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Ticket requires HintPill reuse with props visible, onClose, enterDelay, but HintPill is not in grounding\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/SnapplifyHintPill.tsx\"}",
+  "wall_time_ms": 4623
+}

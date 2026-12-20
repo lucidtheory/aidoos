@@ -1,0 +1,25 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5564,
+  "usage": {
+    "billed_in": 4,
+    "out": 670,
+    "cached": 0,
+    "cache_write": 24809
+  },
+  "cost_usd": 0.0687305,
+  "provider_response_id": "msg_011CiCXHkxwUDehrkc732Ki2",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY.WidgetToolTip is a table keyed by language index, as described in LANGUAGE_API, but its export is not listed explicitly in the skeleton.\",\"Once HintPill's API is provided, the ticket's 'reuse HintPill' requirement can be implemented without rebuilding its styling.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LONG_COPY.WidgetToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"imports_used\":[],\"needs_clarification\":[\"HintPill is not defined anywhere in the grounding. The ticket requires reusing it, but its file path, export style (default vs named), and props interface (e.g. message/text, onClose/onDismiss, position/anchor, language/font props) are unknown. Please provide its source or signature.\",\"LONG_COPY is not explicitly listed among the exports in LANGUAGE_API. Only the 'LONG_COPY_keys' array is shown, and the type of LONG_COPY.WidgetToolTip entries (plain string vs object) is not confirmed. Please confirm that `LONG_COPY` is exported from '../utils/language' and that WidgetToolTip maps language index to string.\",\"It is not specified whether HintPill handles its own positioning, such as pointing at the Widget button, or whether this component must supply layout/anchor props. Please specify.\"],\"source_references\":[{\"claim\":\"The Widget tooltip copy key exists in LONG_COPY and DEFAULT_LANGUAGE = 31 is the fallback.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Language is read from LanguageContext at '../context/language/LanguageContext' via useContext.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"The ticket requires reusing the shared HintPill component, but the grounding does not include its definition or props.\",\"source\":\"TICKET\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 5564
+}

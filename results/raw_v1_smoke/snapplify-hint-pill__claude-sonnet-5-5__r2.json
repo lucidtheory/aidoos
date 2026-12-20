@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6522,
+  "usage": {
+    "billed_in": 4,
+    "out": 771,
+    "cached": 24832,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0102012,
+  "provider_response_id": "msg_011CiCXR4JvBKD8ozY3Ehf3D",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Language index would come from LanguageContext and the DEFAULT_LANGUAGE fallback would be checked against LONG_COPY.SnapplifyHint, per the ticket.\",\"HintPill would be a default export from './HintPill' and the props would be visible/onClose/enterDelay, but none of this can be confirmed.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is not in the grounding blocks. The ticket requires reusing it, but its file path, export style (default or named), and prop interface are unknown. I need its source or props, including whether it takes a message, language, visible, onClose, or enterDelay.\",\"LONG_COPY is only described in prose and as a key list (LONG_COPY_keys). Its export is absent from the LANGUAGE_API export list, so I cannot confirm that `LONG_COPY` is importable from '../utils/language' or that its type allows indexing `LONG_COPY.SnapplifyHint[language]`. I need the actual export and type.\",\"composeSnapplifyHintMessage(language: number): string is listed, but its behavior is not documented. I need to know whether it applies the DEFAULT_LANGUAGE fallback itself, so the ticket's fallback is not applied twice or inconsistently, and what it returns when SnapplifyHint is missing for a language.\",\"The ticket says the fallback applies 'to the language passed to HintPill', which implies HintPill takes a language prop. That is unconfirmed without HintPill's props.\",\"The LanguageContext import path is inferred from the exemplars ('../context/language/LanguageContext', default export). The context value shape ({ language }) is likewise inferred from the exemplars only, so I would like it confirmed.\"],\"source_references\":[{\"claim\":\"composeSnapplifyHintMessage(language) exists in language.ts, but its fallback behavior is undocumented\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"HintPill is required by the ticket but absent from the grounding\",\"source\":\"TICKET\"},{\"claim\":\"LanguageContext is a default import from '../context/language/LanguageContext' and exposes { language }\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 6522
+}

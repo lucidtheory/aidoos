@@ -1,0 +1,25 @@
+{
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6368,
+  "usage": {
+    "billed_in": 4,
+    "out": 730,
+    "cached": 0,
+    "cache_write": 24837
+  },
+  "cost_usd": 0.0694005,
+  "provider_response_id": "msg_011CiCXEPgvsgTNrCbpTieXp",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket treats HintPill as an existing shared component, but nothing in the grounding blocks provides it, so no code is written.\",\"LONG_COPY.NavArrowsHint appears in the LONG_COPY key list, but the grounding does not show how LONG_COPY is exported or typed.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is absent from the grounding. The ticket requires composing on top of it and forbids rebuilding the pill styling, but I have no import path, props interface (e.g. whether it accepts visible, onClose, message/children, enterDelay), or default or named export. Please provide the HintPill source or its prop signature.\",\"Unknown whether HintPill already handles entrance animation and enterDelay, visibility gating, and the close button. If it does not, I need to know whether to implement those in NavArrowsHintPill, and which animation library is allowed, since none is shown in the exemplars.\",\"LONG_COPY is listed only by its keys. I need confirmation of its export name and shape (Record<number, string> per key) so I can type LONG_COPY.NavArrowsHint[language] and the DEFAULT_LANGUAGE fallback without guessing.\",\"The LanguageContext import path is inferred from the exemplars ('../context/language/LanguageContext', default export, providing { language }). Please confirm it for this file in src/components.\"],\"source_references\":[{\"claim\":\"The ticket requires composing on top of the shared HintPill component and forbids rebuilding its styling.\",\"source\":\"TICKET\"},{\"claim\":\"No HintPill component, import path, or props interface exists in any grounding block.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY keys include NavArrowsHint, and DEFAULT_LANGUAGE is exported as 31, but the LONG_COPY export shape is not shown.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is a default import from '../context/language/LanguageContext' exposing { language }.\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 6368
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 15017,
+  "usage": {
+    "billed_in": 4,
+    "out": 2282,
+    "cached": 25285,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0253565,
+  "provider_response_id": "msg_011CiCYCcebrnBqML7Cw7uDZ",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"HintPill is named in the conventions only as an example and is not in the grounding, so I built the pill styling locally instead of importing it.\",\"LONG_COPY.ArrowToolTip is assumed to be indexable by language number and to return a string, like the other LONG_COPY tables.\",\"LONG_COPY is assumed to be a named export of '../utils/language', as the system prompt implies.\",\"The 💡 is prepended in the component as a glyph, since the ticket says 'the 💡 tip copy' and the copy table's contents are not shown.\",\"If the copy already contains the emoji, the prefix should be removed.\",\"The pill is pinned at top: 12 within its parent, which is assumed to be the verse image container. I did not use safe-area insets, so the parent must already be below the status bar.\",\"Colors are a semi-transparent dark background with white text, chosen to fit the white-on-dark look of the exemplars.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  /** When false the component renders nothing. */\\n  visible: boolean;\\n}\\n\\nconst LINE_HEIGHT_MULTIPLIER = 1.4;\\n\\n/**\\n * Small non-interactive tip pill anchored top-center over the verse image,\\n * telling users the offset arrows support hold-to-repeat.\\n */\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const textStyle = useMemo(() => {\\n    const { fontFamily, fontSize } = getDayStampStyleForLanguage(language);\\n    return {\\n      fontFamily,\\n      fontSize,\\n      lineHeight: Math.round(fontSize * LINE_HEIGHT_MULTIPLIER),\\n    };\\n  }, [language]);\\n\\n  const copy = useMemo(() => {\\n    const table = LONG_COPY.ArrowToolTip;\\n    const key = table[language] != null ? language : DEFAULT_LANGUAGE;\\n    return table[key];\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.container}>\\n      <View style={styles.pill}>\\n        <Text style={[styles.text, textStyle]}>{`💡 ${copy}`}</Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    position: 'absolute',\\n    top: 12,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n  },\\n  pill: {\\n    maxWidth: '90%',\\n    backgroundColor: 'rgba(0, 0, 0, 0.75)',\\n    borderRadius: 9999,\\n    paddingHorizontal: 14,\\n    paddingVertical: 6,\\n  },\\n  text: {\\n    color: 'white',\\n    textAlign: 'center',\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getDayStampStyleForLanguage\",\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\",\"Text\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"getDayStampStyleForLanguage returns { fontFamily, fontSize }\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"ArrowToolTip is an available LONG_COPY table and DEFAULT_LANGUAGE is exported\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"All text uses the ui/Text wrapper, which disables font scaling\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext is imported from ../context/language/LanguageContext and read via useContext for { language }\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"pointerEvents none, absolute top-center, 1.4x line height, null when not visible\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\"}",
+  "wall_time_ms": 15017
+}

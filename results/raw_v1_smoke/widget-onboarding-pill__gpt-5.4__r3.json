@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "response_id": "resp_0e8f80d8d19a2103006b2778cf7e0c87d1b2f6f77f16314a21",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:42:23.609Z",
+  "ok": true,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The required copy key LONG_COPY.WidgetToolTip exists and should use DEFAULT_LANGUAGE fallback.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Components in src/components read the current language from ../context/language/LanguageContext.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"The ticket requires reusing an existing shared HintPill component.\",\"source\":\"TICKET\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"Missing grounding for the shared HintPill component. I need its real module path and its prop interface/API so I can reuse it without inventing an import or props.\"]}",
+  "usage": {
+    "billed_in": 2079,
+    "out": 550,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "note": "recovered after stop"
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5096,
+  "usage": {
+    "billed_in": 4,
+    "out": 576,
+    "cached": 0,
+    "cache_write": 24832
+  },
+  "cost_usd": 0.067848,
+  "provider_response_id": "msg_011CiCXQgjdsS361aC9AN8qW",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket requires reusing HintPill, but no HintPill source, props interface, or import path appears in any grounding block, so any usage would be invented.\",\"Whether HintPill takes visible/onClose/enterDelay/message/language props, or handles its own visibility, is unknown.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill component is not in the grounding. Need its file path (e.g. './HintPill'), whether it is a default or named export, and its props interface (message prop name, language prop name, visible/onClose/enterDelay handling).\",\"LanguageContext import path is inferred only from exemplars ('../context/language/LanguageContext'), which is fine, but how HintPill expects the language (a prop vs. its own context read) is unspecified.\",\"composeSnapplifyHintMessage(language: number): string is available in the language API, but LONG_COPY is listed only as a key list and its runtime export shape (e.g. LONG_COPY.SnapplifyHint[language]) is not shown explicitly; please confirm LONG_COPY is exported from '../utils/language' and indexed by language number.\",\"Please confirm whether SnapplifyHintPill should call composeSnapplifyHintMessage with the fallback-resolved language or the raw context language.\"],\"source_references\":[{\"claim\":\"The ticket requires reusing HintPill, which is absent from the grounding blocks\",\"source\":\"TICKET\"},{\"claim\":\"composeSnapplifyHintMessage(language) exists, and the LONG_COPY keys include SnapplifyHint\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 5096
+}

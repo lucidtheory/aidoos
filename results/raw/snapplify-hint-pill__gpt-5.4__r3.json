@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "response_id": "resp_06ac2671d9579955006b277ce83c5487d1847f911ae9986eb6",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:59:52.303Z",
+  "ok": true,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"SnapplifyHintPill\",\"assumptions\":[\"Assumed `LONG_COPY` is exported from `../utils/language` as described by the LANGUAGE_API grounding, so the component can check `LONG_COPY.SnapplifyHint[language]` before falling back to `DEFAULT_LANGUAGE`.\",\"Applied the ticket's fallback requirement by computing a safe language first, then passing that fallback-resolved language both to `composeSnapplifyHintMessage` and to `HintPill`.\",\"No ticket-specific icon was provided, so `HintPill`'s default light-bulb icon is used.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.SnapplifyHint\",\"composeSnapplifyHintMessage\",\"DEFAULT_LANGUAGE\"],\"source_references\":[{\"claim\":\"The component should render nothing when `visible` is false.\",\"source\":\"TICKET\"},{\"claim\":\"The component must reuse `HintPill` rather than reimplement pill UI.\",\"source\":\"TICKET\"},{\"claim\":\"Language should be read from `LanguageContext`.\",\"source\":\"TICKET\"},{\"claim\":\"The message text should come from `composeSnapplifyHintMessage`.\",\"source\":\"TICKET\"},{\"claim\":\"Fallback eligibility should be checked via `LONG_COPY.SnapplifyHint` with `DEFAULT_LANGUAGE` as the fallback.\",\"source\":\"TICKET\"},{\"claim\":\"`HintPill` accepts `message`, `language`, `onClose`, and `enterDelay` props.\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"`LanguageContext` is imported from `../context/language/LanguageContext` in project components.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"`DEFAULT_LANGUAGE` and `composeSnapplifyHintMessage` are part of the language utility API surface.\",\"source\":\"LANGUAGE_API\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"./HintPill\",\"../utils/language\"],\"target_file\":\"src/components/SnapplifyHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport HintPill from './HintPill';\\nimport {\\n  composeSnapplifyHintMessage,\\n  DEFAULT_LANGUAGE,\\n  LONG_COPY,\\n} from '../utils/language';\\n\\ninterface ISnapplifyHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  enterDelay?: number;\\n}\\n\\nconst SnapplifyHintPill: FC<ISnapplifyHintPill> = ({\\n  visible,\\n  onClose,\\n  enterDelay,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const pillLanguage = useMemo(\\n    () =>\\n      LONG_COPY.SnapplifyHint[language] != null\\n        ? language\\n        : DEFAULT_LANGUAGE,\\n    [language],\\n  );\\n\\n  const message = useMemo(\\n    () => composeSnapplifyHintMessage(pillLanguage),\\n    [pillLanguage],\\n  );\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={pillLanguage}\\n      onClose={onClose}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default SnapplifyHintPill;\\n\",\"needs_clarification\":[]}",
+  "usage": {
+    "billed_in": 115,
+    "out": 1160,
+    "cached": 14464,
+    "cache_write": 0
+  },
+  "note": "recovered after poll timeout",
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "run": 3,
+  "model_version": "gpt-5.4-2026-03-05",
+  "provider": "openai",
+  "prompt_version": "v1.1",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "cost_usd": 0.0213035
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6852,
+  "usage": {
+    "billed_in": 4,
+    "out": 1423,
+    "cached": 0,
+    "cache_write": 24879
+  },
+  "cost_usd": 0.003821775,
+  "provider_response_id": "msg_011CiCXNcKv7QhfPE3geyj5n",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is required by the ticket but is absent from the grounding: no source path, no exported component signature, and no IHintPill prop interface. Needed: the import path (e.g. '../components/HintPill' or similar), the full prop list, and the type of the icon prop (string, ReactNode, or other).\",\"HintPill's contract for visibility and timing is unknown. Needed: whether HintPill itself handles visible/onClose/enterDelay, or whether BlessingTipPill must gate rendering with null and forward enterDelay. The ticket says to return null when not visible, but it does not say whether HintPill accepts a visible prop.\",\"The LONG_COPY table value shape is not fully specified. Needed: confirmation that LONG_COPY.WelcomeGreeting and LONG_COPY.BlessingCloser are per-language string records indexed by language number, and that WelcomeGreeting contains the literal '{app}' placeholder.\",\"SHARE_APP_NAMES is listed in the language API skeleton, but its value type is not shown. Needed: confirmation that it is Record<number, string> and exported from '../utils/language'.\",\"Import paths for LONG_COPY, SHARE_APP_NAMES, and DEFAULT_LANGUAGE are implied ('../utils/language'), not shown explicitly. Needed: confirmation of the module path, the same as used by the exemplars.\",\"Ticket does not specify whether the message should be built for the active language with a DEFAULT_LANGUAGE fallback per table, or per key. Needed: confirmation of the fallback granularity.\"],\"source_references\":[{\"claim\":\"Ticket requires reuse of HintPill, which has no grounding block.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY keys WelcomeGreeting and BlessingCloser exist in the language API skeleton.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"SHARE_APP_NAMES and DEFAULT_LANGUAGE are exported from the language module.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is consumed via useContext(LanguageContext) returning { language }, as shown in the exemplars.\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 6852
+}

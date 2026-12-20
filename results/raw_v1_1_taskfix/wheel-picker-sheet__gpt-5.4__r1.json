@@ -1,0 +1,26 @@
+{
+  "task_id": "wheel-picker-sheet",
+  "difficulty": "hard",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 58309,
+  "usage": {
+    "billed_in": 95,
+    "out": 1701,
+    "cached": 13568,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0291445,
+  "provider_response_id": "resp_00ac73fcbffd1a2a006b277e67a9a087d19a7f87c2ffac55d1",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[\"The ticket requires localized toolbar labels for “Cancel” and “Done”, but the provided LANGUAGE_API grounding does not expose any LONG_COPY keys for those strings, and the ticket does not name a LONG_COPY table to use despite constraint 4 requiring one.\"],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"Toolbar labels must come from a LONG_COPY table with DEFAULT_LANGUAGE fallback, but no matching LONG_COPY key for “Cancel” or “Done” is present in the provided language API surface.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"The sheet UI requires Cancel / Done controls in the toolbar.\",\"source\":\"TICKET\"},{\"claim\":\"If something required by the ticket is absent from grounding, implementation must stop and request clarification rather than inventing it.\",\"source\":\"TICKET\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"Please provide the localized copy source for the toolbar labels “Cancel” and “Done”. The provided LANGUAGE_API grounding lists LONG_COPY keys, but none correspond to these labels.\",\"Constraint 4 says localized copy must use the LONG_COPY table named in the ticket with DEFAULT_LANGUAGE fallback, but the ticket does not name any LONG_COPY table. Please specify which LONG_COPY entry (or other existing localized source in this codebase) should be used for the toolbar text.\"]}",
+  "wall_time_ms": 58310
+}

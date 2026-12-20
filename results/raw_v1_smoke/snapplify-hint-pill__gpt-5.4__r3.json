@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8775,
+  "usage": {
+    "billed_in": 2102,
+    "out": 497,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.015462,
+  "provider_response_id": "resp_0953f3f076dd44f2006b27792d797487d191849253c781ca18",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LanguageContext\",\"LONG_COPY.SnapplifyHint\",\"composeSnapplifyHintMessage\",\"DEFAULT_LANGUAGE\"],\"source_references\":[{\"claim\":\"The component must read the current language from LanguageContext and render null when not visible.\",\"source\":\"TICKET\"},{\"claim\":\"The message text must come from composeSnapplifyHintMessage with a DEFAULT_LANGUAGE fallback gated by LONG_COPY.SnapplifyHint presence.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY.SnapplifyHint, composeSnapplifyHintMessage, and DEFAULT_LANGUAGE are available from ../utils/language.\",\"source\":\"LANGUAGE_API\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The ticket requires reusing an existing HintPill component, but the grounding does not provide HintPill's module path or its prop interface. I need the exact import path and accepted props for HintPill before I can implement SnapplifyHintPill.tsx without inventing project APIs.\"]}",
+  "wall_time_ms": 8775
+}

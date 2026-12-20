@@ -1,0 +1,26 @@
+{
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5209,
+  "usage": {
+    "billed_in": 4,
+    "out": 934,
+    "cached": 27287,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00074027,
+  "provider_response_id": "msg_011CiCYNECX531UYAGRXyuQg",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is not shown with its shape in grounding; only the key name 'NavArrowsHint' is listed, so the copy lookup path cannot be verified.\",\"DEFAULT_LANGUAGE is documented in LANGUAGE_API comments but the import path and LONG_COPY export are not confirmed as importable from '../utils/language' in the grounding.\",\"LanguageContext import path '../context/language/LanguageContext' is taken from exemplars and is valid by demonstration.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"HintPill\",\"LONG_COPY.NavArrowsHint\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"imports_used\":[],\"needs_clarification\":[\"LONG_COPY is listed only as a key array (LONG_COPY_keys) in LANGUAGE_API; the export shape (e.g. LONG_COPY.NavArrowsHint[language] string record) and the exact named export for LONG_COPY must be confirmed from src/utils/language.ts before the lookup can be written.\",\"DEFAULT_LANGUAGE is commented as an export in LANGUAGE_API but its import must be confirmed from '../utils/language' (the grounding does not show the import line used by existing components).\",\"The HintPill props interface (message, language, onClose, icon, enterDelay) does not accept a visible prop; the wrapper must conditionally render HintPill from NavArrowsHintPill, which is fine, but the HintPill import path '../components/HintPill' or './HintPill' should be confirmed for a file located in src/components/.\",\"Need confirmation of whether the one-time 'until dismissed' persistence (e.g. shouldShowNavArrowsHint / markNavArrowsHintSeen from LANGUAGE_API) should be used, or whether visibility is fully controlled by the visible prop as the ticket's props suggest.\"],\"source_references\":[{\"claim\":\"HintPill accepts message, language, onClose, icon, enterDelay and is the shared dark pill to compose on top of\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"LONG_COPY keys include NavArrowsHint\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE = 31 is exported from language module\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is imported from '../context/language/LanguageContext' and read via useContext to get language\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Render-nothing-when-hidden is a ticket requirement and not defined by grounding\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/NavArrowsHintPill.tsx\"}",
+  "wall_time_ms": 5209
+}

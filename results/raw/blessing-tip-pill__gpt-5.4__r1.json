@@ -1,0 +1,26 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 16991,
+  "usage": {
+    "billed_in": 1538,
+    "out": 1258,
+    "cached": 13056,
+    "cache_write": 0
+  },
+  "cost_usd": 0.025979,
+  "provider_response_id": "resp_0e5376df1ad76d9d006b277c7909e087d1a8fd1a998fd1639f",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"BlessingTipPill\",\"assumptions\":[\"Applied the DEFAULT_LANGUAGE fallback to the entire composed message whenever any required localized piece (WelcomeGreeting, BlessingCloser, or SHARE_APP_NAMES entry) is missing, to keep the greeting and closer in the same language as required.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.WelcomeGreeting\",\"LONG_COPY.BlessingCloser\",\"SHARE_APP_NAMES\",\"DEFAULT_LANGUAGE\"],\"source_references\":[{\"claim\":\"The component should reuse HintPill, pass a custom icon, and return null when not visible.\",\"source\":\"TICKET\"},{\"claim\":\"Language is read from LanguageContext when not passed as a prop.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Localized copy comes from LONG_COPY tables with a DEFAULT_LANGUAGE fallback.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"SHARE_APP_NAMES is an exported per-language table used to inject the app name into copy.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"HintPill accepts message, language, onClose, icon, and enterDelay props.\",\"source\":\"EXTRA_CONTEXT path=\\\"src/components/HintPill.tsx\\\"\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"target_file\":\"src/components/BlessingTipPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY, SHARE_APP_NAMES } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\nconst WAVE_ICON = '👋';\\n\\ninterface IBlessingTipPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  enterDelay?: number;\\n}\\n\\nconst BlessingTipPill: FC<IBlessingTipPill> = ({\\n  visible,\\n  onClose,\\n  enterDelay = 0,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const resolvedLanguage = useMemo(() => {\\n    const hasWelcomeGreeting = LONG_COPY.WelcomeGreeting[language] != null;\\n    const hasBlessingCloser = LONG_COPY.BlessingCloser[language] != null;\\n    const hasShareAppName = SHARE_APP_NAMES[language] != null;\\n\\n    return hasWelcomeGreeting && hasBlessingCloser && hasShareAppName\\n      ? language\\n      : DEFAULT_LANGUAGE;\\n  }, [language]);\\n\\n  const message = useMemo(() => {\\n    const greetingTemplate = LONG_COPY.WelcomeGreeting[resolvedLanguage];\\n    const appName = SHARE_APP_NAMES[resolvedLanguage];\\n    const blessingCloser = LONG_COPY.BlessingCloser[resolvedLanguage];\\n\\n    const greeting = greetingTemplate.replace('{app}', appName);\\n\\n    return `${greeting} ${blessingCloser}`;\\n  }, [resolvedLanguage]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={resolvedLanguage}\\n      onClose={onClose}\\n      icon={WAVE_ICON}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default BlessingTipPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 16991
+}

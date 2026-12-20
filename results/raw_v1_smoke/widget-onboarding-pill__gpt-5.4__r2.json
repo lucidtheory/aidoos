@@ -1,0 +1,25 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8802,
+  "usage": {
+    "billed_in": 2079,
+    "out": 580,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0166495,
+  "provider_response_id": "resp_0e8617084a836f7f006b2778cf7c0c87d1baf6efc71f4595e8",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LONG_COPY.WidgetToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"source_references\":[{\"claim\":\"The hint copy must come from LONG_COPY.WidgetToolTip with a DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"The active language should come from LanguageContext.\",\"source\":\"TICKET\"},{\"claim\":\"The component should render nothing when visible is false.\",\"source\":\"TICKET\"},{\"claim\":\"LanguageContext is imported from '../context/language/LanguageContext' elsewhere in the codebase.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"LONG_COPY tables and DEFAULT_LANGUAGE are exported from '../utils/language'.\",\"source\":\"LANGUAGE_API\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The ticket requires reusing the shared HintPill component, but the grounding does not provide HintPill's module path or its prop interface. Please provide the import path and the props needed to render the widget onboarding hint.\",\"The ticket says this tip should point at the Widget button, but without the HintPill API/usage example it is unclear how arrow direction/placement/anchoring is expressed. Please provide the existing HintPill usage pattern or its props for positioning.\"]}",
+  "wall_time_ms": 8802
+}

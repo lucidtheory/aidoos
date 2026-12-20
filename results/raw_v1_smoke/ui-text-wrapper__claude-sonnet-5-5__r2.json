@@ -1,0 +1,25 @@
+{
+  "task_id": "ui-text-wrapper",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6038,
+  "usage": {
+    "billed_in": 4,
+    "out": 748,
+    "cached": 24806,
+    "cache_write": 0
+  },
+  "cost_usd": 0.009968600000000001,
+  "provider_response_id": "msg_011CiCXU6qJjCRqXu6jg72qb",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket asks for the wrapper that UI_TEXT already shows, so the file reproduces that implementation. This is the one file that must import RNText directly from 'react-native', since it is the wrapper itself.\",\"TextInstance is imported as a type from 'react-native' exactly as in the grounding, so the installed React Native version is assumed to export it.\",\"props are spread before the forced props, so callers cannot override allowFontScaling or maxFontSizeMultiplier.\",\"No language, copy, font, or haptic logic is needed, so those project conventions do not apply to this file.\",\"No I-prefixed props interface is added because the ticket specifies the prop shape as RN TextProps.\"],\"code\":\"import * as React from 'react';\\nimport {\\n  Text as RNText,\\n  type TextInstance,\\n  type TextProps,\\n} from 'react-native';\\n\\n/**\\n * RN Text ignores defaultProps for font scaling on modern React. Use this component\\n * app-wide so system larger-text settings do not blow up fixed verse card layouts.\\n */\\nexport const Text = React.forwardRef<TextInstance, TextProps>(function Text(\\n  props,\\n  ref,\\n) {\\n  return (\\n    <RNText\\n      ref={ref}\\n      {...props}\\n      allowFontScaling={false}\\n      maxFontSizeMultiplier={1}\\n    />\\n  );\\n});\\n\",\"code_language\":\"tsx\",\"component_name\":\"Text\",\"confidence\":\"high\",\"helpers_and_tokens_used\":[],\"imports_used\":[\"react\",\"react-native\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Text wraps RN Text, forwards refs, and forces allowFontScaling={false} and maxFontSizeMultiplier={1} after spreading props\",\"source\":\"UI_TEXT\"},{\"claim\":\"Props type is TextProps and ref type is TextInstance, both imported from react-native\",\"source\":\"UI_TEXT\"},{\"claim\":\"The component must be a drop-in RN Text replacement that passes through TextProps, forwards refs, and forces the font-scaling props, with output at src/ui/Text.tsx\",\"source\":\"TICKET\"}],\"target_file\":\"src/ui/Text.tsx\"}",
+  "wall_time_ms": 6038
+}

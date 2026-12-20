@@ -1,0 +1,25 @@
+{
+  "task_id": "widget-onboarding-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 4974,
+  "usage": {
+    "billed_in": 4,
+    "out": 940,
+    "cached": 24809,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00071849,
+  "provider_response_id": "msg_011CiCXKS6vyF9E9px72zbhy",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill component is required by the ticket ('Reuse the shared HintPill component') but no HintPill source, module path, or props contract is present in the grounding blocks. Need the file path (e.g. '../ui/HintPill' or './HintPill'), its exported name, and its props interface (e.g. message/text, onClose/dismiss, visible handling, pointer/arrow positioning) before implementation.\",\"LONG_COPY is referenced by the ticket ('Copy from LONG_COPY.WidgetToolTip'), and the grounding lists 'WidgetToolTip' among LONG_COPY_keys, but the LONG_COPY table shape itself is not shown (only the key list). Need the exact export name and import path for LONG_COPY (expected '../utils/language') and confirmation that LONG_COPY.WidgetToolTip is a Record<number, string> indexed by language, so the DEFAULT_LANGUAGE fallback can be applied as LONG_COPY.WidgetToolTip[language] != null ? language : DEFAULT_LANGUAGE.\",\"Ticket does not specify how the HintPill is positioned relative to the Widget button (anchor coordinates, placement, arrow direction, or layout container). Need a spec or an existing usage example of HintPill to match, since the pill is described as 'pointing at the Widget button'.\",\"Ticket does not state whether HintPill should receive the copy as a text prop, children, or another prop name, nor whether onClose should be wired to a close affordance inside HintPill or to an external control. Need HintPill's props contract to wire these correctly.\",\"DEFAULT_LANGUAGE is listed in the language API comments (= 31) but its import path and export form are only shown as a comment; confirm it is exported from '../utils/language' alongside LONG_COPY.\"],\"source_references\":[{\"claim\":\"Ticket requires reuse of the shared HintPill component, which is not present in any grounding block\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY.WidgetToolTip key exists in LONG_COPY_keys list\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is exported as 31 from the language module\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is consumed via useContext(LanguageContext) with a .language field, as in exemplars\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Text must be imported from '../ui/Text' wrapper\",\"source\":\"UI_TEXT\"}],\"target_file\":\"src/components/WidgetOnboardingHintPill.tsx\"}",
+  "wall_time_ms": 4974
+}

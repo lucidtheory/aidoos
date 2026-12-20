@@ -1,0 +1,75 @@
+{
+  "routing_rule": {
+    "workflow": "rn_component_generation",
+    "version": "1.0",
+    "rules": [
+      {
+        "order": 1,
+        "name": "data_classification_gate",
+        "if": "payload.contains_classification > internal",
+        "then": "REJECT \u2014 route to a human; this workflow is approved for internal-class source only",
+        "note": "Fail closed. If classification cannot be determined, treat as above internal."
+      },
+      {
+        "order": 2,
+        "name": "primary_model",
+        "if": "task == rn_component_generation",
+        "then": {
+          "model": "claude-sonnet-5-5",
+          "pinned_version": "claude-sonnet-5-5",
+          "provider": "anthropic",
+          "timeout_ms": 300000,
+          "retry_cap": 0,
+          "retry_policy": "never re-fire a timed-out paid call; recover the stored response id (OpenAI) or mark the unit failed for human retry (see failure log rule)",
+          "output_contract": "schema/output_schema.json, provider-strict enforcement",
+          "escalation": {
+            "condition": "schema repair loop exhausts 2 attempts OR tsc/eslint check fails on the returned code",
+            "to": "gpt-5.4-2026-03-05 (openai)",
+            "once": true,
+            "note": "escalate the same grounded prompt; do not alter grounding on escalation"
+          },
+          "note": "selected on eval evidence: 92% pass, 0 split-run variance, p95 26s inside the 90s envelope, $0.044/component"
+        }
+      },
+      {
+        "order": 3,
+        "name": "provider_fallback",
+        "if": "primary provider returns 429/5xx twice OR circuit breaker open",
+        "then": {
+          "model": "gpt-5.4",
+          "pinned_version": "gpt-5.4-2026-03-05",
+          "provider": "openai",
+          "note": "fallback is a DIFFERENT provider at the same capability tier; the schema and prompt are provider-agnostic by construction (validated against both during the eval)"
+        }
+      },
+      {
+        "order": 4,
+        "name": "graceful_degradation",
+        "if": "no model available",
+        "then": "post 'automated generation unavailable' notice on the ticket; never silently succeed or ship unreviewed code"
+      },
+      {
+        "order": 5,
+        "name": "failure_log",
+        "if": "any call fails, repairs exceed cap, or validation rejects output",
+        "then": "append to the workflow failure log (task, model, version, checks failed); feeds the golden set \u2014 every novel production failure becomes a new case"
+      }
+    ]
+  },
+  "telemetry": {
+    "emitted_per_call": [
+      "model label + pinned version",
+      "prompt_version",
+      "task_id + difficulty segment",
+      "provider + provider_response_id (recovery hook)",
+      "tokens: billed_in / cached / cache_write / out",
+      "latency_ms total (and wall_time_ms incl. repair loop)",
+      "cost_usd (computed at call time from the price table)",
+      "repairs attempted + repair_succeeded",
+      "schema_errors list",
+      "per-check results: schema_valid, compiles, eslint_ok, export_ok, imports_exist, helpers_ok, no_forbidden",
+      "workflow name + correlation id to the originating ticket"
+    ],
+    "answers_the_question": "repair rate is a first-class field (repairs, repair_succeeded) joined to prompt_version \u2014 'did prompt v1.1 change the repair rate' = SELECT model, prompt_version, avg(repairs), sum(repair_succeeded) GROUP BY both. Same join answers it for model version changes."
+  }
+}

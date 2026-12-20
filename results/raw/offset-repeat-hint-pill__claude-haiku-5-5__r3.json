@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 15522,
+  "usage": {
+    "billed_in": 4,
+    "out": 3846,
+    "cached": 25285,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00217625,
+  "provider_response_id": "msg_011CiCYGRkP2mdNQ7RvNinf1",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' and LONG_COPY.ArrowToolTip is indexable by language number. The skeleton lists the key but does not show the LONG_COPY export line, so the exact value shape is assumed to be Record<number, string>.\",\"The 💡 emoji is assumed to be part of the ArrowToolTip copy string, so the component does not prepend it.\",\"Pill background, padding, radius, text color, and top offset were not specified by the ticket or grounding. They are chosen here as plain values and should be confirmed against design.\",\"The component uses position absolute with top-center alignment. The parent is expected to be the verse image container that establishes the positioning context.\",\"Line height is computed inline as Math.round(fontSize * 1.4) because it depends on the language-specific fontSize; static values are kept in StyleSheet.create.\",\"pointerEvents is set to 'none' on the outer View so all touches pass through, including long-presses.\",\"The day-stamp font helper is used as the ticket requires, although it is semantically a day-stamp style rather than a hint style; this is what the ticket specifies.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  visible: boolean;\\n}\\n\\n/**\\n * Non-blocking tip pill shown top-center over the verse image to teach\\n * the hold-to-repeat behaviour of the offset arrows. All touches pass through.\\n */\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n  const copyLanguage = LONG_COPY.ArrowToolTip[language] != null ? language : DEFAULT_LANGUAGE;\\n  const copy = LONG_COPY.ArrowToolTip[copyLanguage];\\n  const { fontFamily, fontSize } = useMemo(\\n    () => getDayStampStyleForLanguage(language),\\n    [language],\\n  );\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents={'none'} style={styles.container}>\\n      <View style={styles.pill}>\\n        <Text\\n          style={[\\n            styles.text,\\n            {\\n              fontFamily,\\n              fontSize,\\n              lineHeight: Math.round(fontSize * 1.4),\\n            },\\n          ]}\\n        >\\n          {copy}\\n        </Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    position: 'absolute',\\n    top: 12,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n    zIndex: 1,\\n  },\\n  pill: {\\n    backgroundColor: 'rgba(0,0,0,0.6)',\\n    borderRadius: 9999,\\n    paddingHorizontal: 12,\\n    paddingVertical: 6,\\n  },\\n  text: {\\n    color: 'white',\\n    textAlign: 'center',\\n    includeFontPadding: false,\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"getDayStampStyleForLanguage\",\"Text (ui/Text wrapper)\",\"LanguageContext\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Text wrapper from ../ui/Text is used for all rendered copy\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext default import from ../context/language/LanguageContext, matching the exemplars\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"ArrowToolTip is an available LONG_COPY key\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is exported as 31 and used as the copy fallback\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"getDayStampStyleForLanguage returns fontFamily and fontSize, used for the pill font\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Line height is set to roughly 1.4x the font size per ticket requirement\",\"source\":\"TICKET\"},{\"claim\":\"pointerEvents none on the root View and absolute positioning with top-center alignment, per ticket\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\"}",
+  "wall_time_ms": 15523
+}

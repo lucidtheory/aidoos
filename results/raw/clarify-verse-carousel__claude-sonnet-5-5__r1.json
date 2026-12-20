@@ -1,0 +1,26 @@
+{
+  "task_id": "clarify-verse-carousel",
+  "difficulty": "clarification",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8441,
+  "usage": {
+    "billed_in": 4,
+    "out": 1022,
+    "cached": 0,
+    "cache_write": 25169
+  },
+  "cost_usd": 0.0731505,
+  "provider_response_id": "msg_011CiCZBciQuJRMLSTLzpgRh",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"No code was written because the ticket depends on primitives that are absent from the grounding blocks.\",\"The ticket names a design-system 'Carousel' component and a 'colors.accent' token. Neither appears in STYLE_CONSTANTS, STYLE_HELPERS, LANGUAGE_API, UI_TEXT or either exemplar, so I did not invent them.\",\"I did not substitute react-native FlatList or ScrollView for the missing Carousel, because the ticket explicitly requires building on the design system's Carousel.\",\"I did not substitute a hardcoded hex color for colors.accent, because the ticket requires the token. The exemplars use hardcoded colors such as '#3B7DD8', but that is not a token.\",\"The ticket says 'localized day labels via the display style helper'. getDisplayStyleForLanguage exists and returns only fontFamily and fontSize. It does not produce label text, so the label strings must come from another source.\",\"If a fallback is acceptable, I can use FlatList with snapToInterval and the Text wrapper, and take day-label text from DAY_STAMP_MAP. That needs explicit confirmation.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"Carousel: the design-system Carousel component is not in the grounding. I need its import path, its props (data, renderItem, snap or paging behavior, initial index, on-change callback), and whether it is a default or named export. Alternatively, confirm that react-native FlatList with snapToInterval may be used instead.\",\"colors.accent: no colors module or accent token is in the grounding. I need its import path and shape, or confirmation that a hardcoded color is acceptable.\",\"VerseCardData: this type is not defined in the grounding. I need its import path and fields, such as date, verse text, reference and day offset.\",\"Verse card rendering: the ticket says to page through verse cards, but no verse card component (e.g. VerseImage, mentioned only in a comment) is in the grounding. I need the component to render per day, or confirmation that the carousel should render only day labels.\",\"Day label source: getDisplayStyleForLanguage gives only fontFamily and fontSize. I need to know where the label text comes from. DAY_STAMP_MAP and getDateForLanguage exist, but I need to know which one is intended, and whether any LONG_COPY key applies. No LONG_COPY key matches day labels.\",\"Highlight semantics: I need to know what colors.accent highlights, for example the active day label, a pagination indicator, or the selected card border.\"],\"source_references\":[{\"claim\":\"getDisplayStyleForLanguage returns only fontFamily and fontSize, not label text\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"No Carousel, colors module or accent token, or VerseCardData type, appears in any grounding block\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY keys contain no day-label or carousel table\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 8441
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 4710,
+  "usage": {
+    "billed_in": 4,
+    "out": 982,
+    "cached": 25388,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00074528,
+  "provider_response_id": "msg_011CiCZfpYqY2aQ9gJuSm8uk",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Ticket asks for literal English copy and says not to invent LONG_COPY keys, which conflicts with the system constraint that localized copy must come from LONG_COPY; the ticket's explicit instruction is followed here and recorded as a conflict.\",\"Title uses getHeaderStyleForLanguage and body uses getDisplayStyleForLanguage as the ticket specifies, with both memoized on language from LanguageContext.\",\"Dismiss button is built on the shared Button component from '../components/Button' or './Button' path, which is not shown in grounding; the exemplar Button lives in the same components folder as the target, so './Button' is assumed.\",\"The Button component's label prop is a plain string and Button applies its own font helper, so the dismiss label is passed as literal English 'Got it'.\",\"Modal and transparent/fade props are standard React Native Modal APIs, not drawn from grounding.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\",\"Button\",\"LanguageContext\"],\"imports_used\":[],\"needs_clarification\":[\"Ticket requires hardcoded English copy, but the system constraints require localized copy to come from a LONG_COPY table with DEFAULT_LANGUAGE fallback. Confirm whether to add a LONG_COPY key (e.g. NewLanguagesModal) or accept hardcoded English as a documented exception.\",\"The shared Button component's import path is not in the grounding; the exemplar is shown only as a file body with no path. Confirm the path (e.g. './Button' from src/components) and that its props match { label, onPress }.\",\"Confirm the exact export shape of getHeaderStyleForLanguage and getDisplayStyleForLanguage for use as title/body styles: the header helper returns fontFamily and fontSize, and the display helper returns fontFamily and fontSize, which is sufficient for styling but the title and body should be confirmed against the design.\"],\"source_references\":[{\"claim\":\"getHeaderStyleForLanguage returns fontFamily and fontSize for the title\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"getDisplayStyleForLanguage returns fontFamily and fontSize for the body\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Text wrapper from ui/Text must be used for rendered text\",\"source\":\"UI_TEXT\"},{\"claim\":\"Button exemplar accepts label and onPress props and handles haptics internally\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"LanguageContext is read via useContext(LanguageContext) to obtain language\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Ticket requires literal English copy with no LONG_COPY keys\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/NewLanguagesModal.tsx\"}",
+  "wall_time_ms": 4710
+}

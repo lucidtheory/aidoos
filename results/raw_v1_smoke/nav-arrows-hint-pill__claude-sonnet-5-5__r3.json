@@ -1,0 +1,25 @@
+{
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 9474,
+  "usage": {
+    "billed_in": 4,
+    "out": 634,
+    "cached": 24837,
+    "cache_write": 0
+  },
+  "cost_usd": 0.008831700000000001,
+  "provider_response_id": "msg_011CiCXFQMtVNnPYxDxfd3cZ",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY.NavArrowsHint exists in the LONG_COPY_keys list, but its value shape (language index -> string) is only described in a comment\",\"LanguageContext lives at '../context/language/LanguageContext' as in the exemplars\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is required by the ticket ('compose on top of the shared HintPill component'), but it does not appear in any grounding block. Its file path, default vs named export, and prop interface (e.g. message/text, visible, onClose, enterDelay, positioning, font props) are unknown, so I cannot import or call it without inventing them.\",\"The ticket says enterDelay is an entrance stagger, but it is unknown whether HintPill already supports an enterDelay prop or whether this wrapper is expected to implement the animation. No animation primitive is shown in the grounding (e.g. Animated usage or reanimated), so how to implement the delay is undecided.\",\"The LONG_COPY export is listed only by key names in a skeleton comment. Its exact import (named export LONG_COPY from '../utils/language') and its value type are not confirmed, though DEFAULT_LANGUAGE is confirmed as a named export.\",\"Please provide HintPill's source or its interface (path, export style, props), and confirm whether enterDelay is handled by HintPill or must be implemented in this wrapper.\"],\"source_references\":[{\"claim\":\"Ticket requires composing on the shared HintPill component, which is not present in any grounding block\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY keys include NavArrowsHint and DEFAULT_LANGUAGE is 31, but the LONG_COPY value shape is only described in comments\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 9474
+}

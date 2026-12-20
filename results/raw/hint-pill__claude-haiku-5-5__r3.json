@@ -1,0 +1,26 @@
+{
+  "task_id": "hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 19986,
+  "usage": {
+    "billed_in": 4,
+    "out": 5013,
+    "cached": 25297,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0027598699999999998,
+  "provider_response_id": "msg_011CiCY7ZJYhEJ8XnJtXBtFe",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Emoji glyphs (light bulb and close X) are rendered with react-native Text rather than the ui/Text wrapper, following the bare-glyph exception in project conventions.\",\"The message font comes from getActionSheetStylesForLanguage(language, message).copy, scaled to 80% with a minimum font size of 12 and minimum line height of 16. The exact minimums are my choice since the ticket only says 'sensible minimum'.\",\"Touch pass-through uses pointerEvents box-none on the root and none on the content wrapper, so only the optional close button receives touches.\",\"Close button hitSlop is 12pt on all sides. The ticket asks for 'generous' without a number.\",\"No accessibilityLabel is set on the close button because adding one would hard-code English copy outside the LONG_COPY tables, and no suitable key exists in the grounding.\",\"Language is taken from the language prop as the ticket specifies, so LanguageContext is not used.\",\"No haptics are added because the ticket does not ask for any.\"],\"code\":\"import { FC, useMemo } from 'react';\\nimport { StyleSheet, TouchableOpacity, View, Text as RNText } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { getActionSheetStylesForLanguage } from '../utils/style';\\n\\ninterface IHintPill {\\n  message: string;\\n  language: number;\\n  onClose?: () => void;\\n}\\n\\nconst TEXT_SCALE = 0.8;\\nconst MIN_FONT_SIZE = 12;\\nconst MIN_LINE_HEIGHT = 16;\\nconst closeHitSlop = { top: 12, bottom: 12, left: 12, right: 12 };\\n\\n/** One-time overlay tip pill. Touches pass through except for the optional close button. */\\nconst HintPill: FC<IHintPill> = ({ message, language, onClose }) => {\\n  const copy = useMemo(\\n    () => getActionSheetStylesForLanguage(language, message).copy,\\n    [language, message],\\n  );\\n  const fontSize = Math.max(MIN_FONT_SIZE, Math.round(copy.fontSize * TEXT_SCALE));\\n  const lineHeight = Math.max(MIN_LINE_HEIGHT, Math.round(copy.lineHeight * TEXT_SCALE));\\n\\n  return (\\n    <View style={styles.pill} pointerEvents='box-none'>\\n      <View style={styles.content} pointerEvents='none'>\\n        <RNText style={styles.icon}>💡</RNText>\\n        <Text\\n          style={[\\n            styles.message,\\n            {\\n              fontFamily: copy.fontFamily,\\n              fontSize,\\n              lineHeight,\\n            },\\n          ]}\\n        >\\n          {message}\\n        </Text>\\n      </View>\\n      {onClose ? (\\n        <TouchableOpacity\\n          style={styles.closeButton}\\n          onPress={onClose}\\n          hitSlop={closeHitSlop}\\n        >\\n          <RNText style={styles.closeText}>✕</RNText>\\n        </TouchableOpacity>\\n      ) : null}\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  pill: {\\n    flexDirection: 'row',\\n    alignItems: 'center',\\n    alignSelf: 'flex-start',\\n    backgroundColor: 'rgba(0,0,0,0.72)',\\n    borderRadius: 9999,\\n    paddingHorizontal: 14,\\n    paddingVertical: 8,\\n  },\\n  content: {\\n    flexDirection: 'row',\\n    alignItems: 'center',\\n    flexShrink: 1,\\n  },\\n  icon: {\\n    fontSize: 16,\\n    marginRight: 8,\\n  },\\n  message: {\\n    color: 'white',\\n    flexShrink: 1,\\n  },\\n  closeButton: {\\n    marginLeft: 10,\\n    paddingLeft: 2,\\n  },\\n  closeText: {\\n    color: 'white',\\n    fontSize: 14,\\n  },\\n});\\n\\nexport default HintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"HintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getActionSheetStylesForLanguage\",\"Text\",\"Text (ui wrapper)\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"getActionSheetStylesForLanguage(language, text) returns header and copy objects with fontFamily, fontSize, and lineHeight\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Copy font for the pill message is the action-sheet copy font for the language\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Shared Text wrapper from ui/Text disables font scaling and is used for the message\",\"source\":\"UI_TEXT\"},{\"claim\":\"Relative import paths from src/components follow EXEMPLAR_A_Button (../ui/Text, ../utils/style)\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Bare glyph icons may use react-native Text per project conventions\",\"source\":\"TICKET\"},{\"claim\":\"Pill is dark translucent rgba(0,0,0,0.72) with fully rounded corners, light-bulb icon, optional close button with generous hitSlop, and box-none pass-through\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/HintPill.tsx\"}",
+  "wall_time_ms": 19986
+}

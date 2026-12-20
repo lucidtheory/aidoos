@@ -1,0 +1,25 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5824,
+  "usage": {
+    "billed_in": 4,
+    "out": 1385,
+    "cached": 24879,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00094169,
+  "provider_response_id": "msg_011CiCXPbW5z4fc2vzXS4Ro7",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Language is read from LanguageContext per the ticket, with DEFAULT_LANGUAGE as the fallback when a copy entry is missing.\",\"The '{app}' placeholder in LONG_COPY.WelcomeGreeting is replaced via String.replace with SHARE_APP_NAMES[language].\",\"The message is composed as greeting + ' ' + BlessingCloser in the same language index.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LONG_COPY.WelcomeGreeting\",\"LONG_COPY.BlessingCloser\",\"SHARE_APP_NAMES\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"imports_used\":[],\"needs_clarification\":[\"HintPill is not present in the grounding blocks. The ticket requires reusing it, but its file path, export shape, and props (visible, onClose, enterDelay, icon) are unknown. Provide the HintPill source or its props interface so the composition can be written against the real API.\",\"The ticket states HintPill accepts an icon prop, but this is unverified because HintPill is absent. Confirm the prop name and expected type (for example a string or a ReactNode) for the 👋 icon.\",\"LONG_COPY is listed in LANGUAGE_API only as LONG_COPY_keys. Confirm that LONG_COPY is exported from '../utils/language' and that its entries are typed as Record<number, string> so the lookup and DEFAULT_LANGUAGE fallback type-check under strict mode.\",\"SHARE_APP_NAMES is listed as exported, but its value type is not shown. Confirm it is Record<number, string> so it can be used for the '{app}' substitution.\",\"The ticket's enterDelay prop semantics are unspecified (for example milliseconds before the pill appears, or an animation delay). Confirm the intended behavior and whether it should be forwarded to HintPill or handled locally.\"],\"source_references\":[{\"claim\":\"Ticket requires reusing HintPill, which is not present in any grounding block, so no import path or props can be verified.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY_keys includes WelcomeGreeting and BlessingCloser.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is exported from the language module as 31.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"SHARE_APP_NAMES is exported from the language module.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Text must come from the shared wrapper, but no text is rendered directly here until HintPill is confirmed.\",\"source\":\"UI_TEXT\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 5824
+}

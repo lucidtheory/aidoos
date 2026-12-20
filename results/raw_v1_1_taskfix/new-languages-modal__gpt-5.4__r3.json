@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8942,
+  "usage": {
+    "billed_in": 142,
+    "out": 554,
+    "cached": 13184,
+    "cache_write": 0
+  },
+  "cost_usd": 0.011961,
+  "provider_response_id": "resp_0bedad050bd3c412006b277e293e6887d1b5505e3a531d24c7",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LanguageContext\",\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\",\"Button\",\"Text\"],\"source_references\":[{\"claim\":\"The modal title should use the header font helper and the body should use the display font helper, both driven by language from LanguageContext.\",\"source\":\"TICKET\"},{\"claim\":\"Localized copy must come from LONG_COPY tables with DEFAULT_LANGUAGE fallback.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"A shared Button component exists in the project conventions and exemplars.\",\"source\":\"EXEMPLAR_A_Button\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The ticket requires localized title and body copy for the new-languages modal, but no matching LONG_COPY key(s) are present in the provided LANGUAGE_API surface. Please provide the exact LONG_COPY table name(s) to use for the modal title and body (or add them to src/utils/language.ts).\",\"The ticket says the body copy should list what's new for Bible languages 36-43, but the exact localized string content is not provided in grounding. Please provide the approved copy for each language via LONG_COPY so the component can render it with DEFAULT_LANGUAGE fallback.\"]}",
+  "wall_time_ms": 8942
+}

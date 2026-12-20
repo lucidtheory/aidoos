@@ -1,0 +1,24 @@
+{
+  "task_id": "hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 19811,
+  "usage": {
+    "in": 4,
+    "out": 5106,
+    "cached": 24912
+  },
+  "cost_usd": 0.0003113199999999997,
+  "provider_response_id": "msg_011CiCX1JeDCkHtTRAXhwoyT",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Placement and positioning (absolute overlay, margins) are left to the parent, since the ticket specifies only the pill itself.\",\"The 💡 emoji is rendered through the shared Text wrapper, which the bare-glyph exception would also permit.\",\"The ~80% scale is applied to both font size and line height, with MIN_FONT_SIZE 12 and MIN_LINE_HEIGHT 16 chosen by me as 'sensible minimums'; the ticket did not specify these values.\",\"The ✕ close glyph uses the shared Text wrapper rather than react-native Text, which is permitted but not required.\",\"Touch pass-through is implemented with pointerEvents: 'none' on the content row and 'box-none' on the pill when onClose is present, so only the ✕ button captures touches.\",\"The pill uses the action-sheet copy font family from getActionSheetStylesForLanguage(...).copy, so its font is not the header font.\"],\"code\":\"import { FC, useMemo } from 'react';\\nimport { StyleSheet, TouchableOpacity, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { getActionSheetStylesForLanguage } from '../utils/style';\\n\\ninterface IHintPill {\\n  message: string;\\n  language: number;\\n  onClose?: () => void;\\n}\\n\\nconst SCALE = 0.8;\\nconst MIN_FONT_SIZE = 12;\\nconst MIN_LINE_HEIGHT = 16;\\nconst closeHitSlop = { top: 12, bottom: 12, left: 12, right: 12 };\\n\\nconst HintPill: FC<IHintPill> = ({ message, language, onClose }) => {\\n  const copy = useMemo(\\n    () => getActionSheetStylesForLanguage(language, message).copy,\\n    [language, message],\\n  );\\n  const fontSize = Math.max(MIN_FONT_SIZE, Math.round(copy.fontSize * SCALE));\\n  const lineHeight = Math.max(MIN_LINE_HEIGHT, Math.round(copy.lineHeight * SCALE));\\n\\n  return (\\n    <View style={styles.pill} pointerEvents={onClose ? 'box-none' : 'none'}>\\n      <View style={styles.content} pointerEvents=\\\"none\\\">\\n        <Text style={[styles.icon, { fontSize }]}>💡</Text>\\n        <Text style={[styles.message, { fontFamily: copy.fontFamily, fontSize, lineHeight }]}>\\n          {message}\\n        </Text>\\n      </View>\\n      {onClose ? (\\n        <TouchableOpacity onPress={onClose} hitSlop={closeHitSlop} style={styles.close}>\\n          <Text style={[styles.closeText, { fontSize }]}>✕</Text>\\n        </TouchableOpacity>\\n      ) : null}\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  pill: {\\n    flexDirection: 'row',\\n    alignItems: 'center',\\n    alignSelf: 'flex-start',\\n    maxWidth: '100%',\\n    backgroundColor: 'rgba(0,0,0,0.72)',\\n    borderRadius: 999,\\n    paddingHorizontal: 14,\\n    paddingVertical: 8,\\n  },\\n  content: {\\n    flexDirection: 'row',\\n    alignItems: 'center',\\n    flexShrink: 1,\\n  },\\n  icon: {\\n    marginRight: 8,\\n  },\\n  message: {\\n    color: 'white',\\n    flexShrink: 1,\\n  },\\n  close: {\\n    marginLeft: 8,\\n  },\\n  closeText: {\\n    color: 'white',\\n  },\\n});\\n\\nexport default HintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"HintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getActionSheetStylesForLanguage\",\"Text (src/ui/Text wrapper)\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Message font family and base size come from getActionSheetStylesForLanguage(language, text).copy, which returns fontFamily, fontSize, and lineHeight.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Text wrapper is imported from '../ui/Text' and applies allowFontScaling=false and maxFontSizeMultiplier=1.\",\"source\":\"UI_TEXT\"},{\"claim\":\"Copy font sizes for each language come from ACTION_SHEET_COPY_FONT_SIZES and line heights from ACTION_SHEET_COPY_LINE_HEIGHTS via the copy helper.\",\"source\":\"STYLE_CONSTANTS\"},{\"claim\":\"Component is a FC with an I-prefixed props interface and StyleSheet.create styles, matching project conventions.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Pill is pass-through via pointerEvents on the container and content row; only the optional close TouchableOpacity captures touches, with generous hitSlop.\",\"source\":\"TICKET\"},{\"claim\":\"Scale factor 0.8 and minimum sizes are applied to the copy font size and line height.\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/HintPill.tsx\"}",
+  "wall_time_ms": 19811
+}

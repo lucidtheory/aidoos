@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 4502,
+  "usage": {
+    "billed_in": 4,
+    "out": 991,
+    "cached": 25388,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00074978,
+  "provider_response_id": "msg_011CiCZgAnW27UBfeyix2fa8",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Ticket asks for the 'shared Button component' but the grounding exposes only the Button exemplar at a non-confirmed path; importing it would be an unverified path, so it is treated as a clarification item.\",\"Ticket says to use the header style helper for the title, but getHeaderStyleForLanguage returns a font and size only with no line height; fine for this use.\",\"Ticket says strings are literal English and to not invent LONG_COPY keys; this is consistent with the grounding and no conflict was found there.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\",\"LanguageContext\"],\"imports_used\":[],\"needs_clarification\":[\"Shared Button component: the ticket requires a dismiss button built on the shared Button component, and the Button exemplar (EXEMPLAR_A_Button) is shown only as a few-shot reference. Confirm its exact module path and default export (the exemplar lives in a file importing from '../ui/Text' and '../utils/style', so the path is likely './Button' or '../components/Button' but this is not confirmed by grounding) before implementation.\",\"LanguageContext module path: the exemplars import LanguageContext from '../context/language/LanguageContext' relative to their own directory; from src/components/ this resolves to src/context/language/LanguageContext, which is consistent with the exemplars but should be confirmed as the default export.\",\"Header style helper: the ticket names a header style helper for the title, and getHeaderStyleForLanguage exists in STYLE_HELPERS, but its source file path (presumably src/utils/style) should be confirmed relative to src/components/ before import.\",\"Title and body copy strings: the ticket specifies the title 'New languages now available' and a short body listing what is new, but does not provide the body text contents (which languages 36-43 are, names, etc.). Supply the exact body copy to avoid inventing it.\"],\"source_references\":[{\"claim\":\"getHeaderStyleForLanguage returns fontFamily and fontSize based on HEADER_TEXT_MAP and TITLE_FONTS\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"getDisplayStyleForLanguage returns fontFamily and fontSize\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Text wrapper from '../ui/Text' disables font scaling and must be used for rendered text\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext is read via useContext in exemplars\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Button exemplar requires label, onPress, and optional badge props\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Ticket requires LONG_COPY not used; hardcoded English strings per ticket\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/NewLanguagesModal.tsx\"}",
+  "wall_time_ms": 4503
+}

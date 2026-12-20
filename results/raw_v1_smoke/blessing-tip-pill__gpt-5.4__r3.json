@@ -1,0 +1,25 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 9018,
+  "usage": {
+    "billed_in": 2117,
+    "out": 525,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0159195,
+  "provider_response_id": "resp_05c5def2030f8920006b2778fbd7ec87d1be6db278d50b2c7b",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The ticket requires reusing an existing HintPill component and states it accepts an icon prop.\",\"source\":\"TICKET\"},{\"claim\":\"Localized copy should come from LONG_COPY tables in ../utils/language with DEFAULT_LANGUAGE fallback, and language should come from LanguageContext unless passed as a prop.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Existing exemplars import LanguageContext from ../context/language/LanguageContext.\",\"source\":\"EXEMPLAR_A_Button\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The grounding does not include the HintPill component or its module path. Please provide the real import path for HintPill.\",\"The grounding does not include HintPill's prop interface/signature. Please provide the exact prop names/types needed to pass the message, icon, onClose, visible state, and optional enterDelay.\"]}",
+  "wall_time_ms": 9018
+}

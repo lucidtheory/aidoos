@@ -1,0 +1,25 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 49722,
+  "usage": {
+    "billed_in": 2117,
+    "out": 691,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0184095,
+  "provider_response_id": "resp_0b36df9d848aa956006b2778fbbde487d1be281e3c04a802da",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The new component must reuse an existing HintPill and provide a wave emoji via its icon prop.\",\"source\":\"TICKET\"},{\"claim\":\"Localized message text should come from LONG_COPY.WelcomeGreeting and LONG_COPY.BlessingCloser with DEFAULT_LANGUAGE fallback, and SHARE_APP_NAMES provides the app placeholder value.\",\"source\":\"LANGUAGE_API\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"HintPill is required by the ticket, but its real module path and exported shape are not present in the grounding. Please provide the correct import path and whether it is a default or named export.\",\"HintPill's prop interface is not grounded. I need the exact prop names/types it expects for the message/content text, onClose callback, enterDelay, and icon (and whether it renders children instead of taking a text prop) before I can wire this component correctly.\"]}",
+  "wall_time_ms": 49722
+}

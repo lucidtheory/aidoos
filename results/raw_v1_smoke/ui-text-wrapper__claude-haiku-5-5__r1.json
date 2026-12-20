@@ -1,0 +1,25 @@
+{
+  "task_id": "ui-text-wrapper",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 2991,
+  "usage": {
+    "billed_in": 4,
+    "out": 592,
+    "cached": 0,
+    "cache_write": 24806
+  },
+  "cost_usd": 0.0033971500000000003,
+  "provider_response_id": "msg_011CiCXUypuPbwyCnbPigB5B",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket asks for src/ui/Text.tsx, which already exists in the grounding as UI_TEXT; the grounding file content matches the ticket requirements exactly, so the implementation is reproduced as-is.\",\"TextInstance type is used as the ref type, consistent with the grounding and the react-native typings for forwardRef on Text.\"],\"code\":\"import * as React from 'react';\\nimport {\\n  Text as RNText,\\n  type TextInstance,\\n  type TextProps,\\n} from 'react-native';\\n\\n/**\\n * RN Text ignores defaultProps for font scaling on modern React. Use this component\\n * app-wide so system larger-text settings do not blow up fixed verse card layouts.\\n */\\nexport const Text = React.forwardRef<TextInstance, TextProps>(function Text(\\n  props,\\n  ref,\\n) {\\n  return (\\n    <RNText\\n      ref={ref}\\n      {...props}\\n      allowFontScaling={false}\\n      maxFontSizeMultiplier={1}\\n    />\\n  );\\n});\\n\",\"code_language\":\"tsx\",\"component_name\":\"Text\",\"confidence\":\"high\",\"helpers_and_tokens_used\":[],\"imports_used\":[\"react\",\"react-native\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Text wrapper forwards refs with React.forwardRef<TextInstance, TextProps> and forces allowFontScaling={false} and maxFontSizeMultiplier={1}\",\"source\":\"UI_TEXT\"},{\"claim\":\"Ticket requires TextProps pass-through, forced font-scaling props, and ref forwarding at src/ui/Text.tsx\",\"source\":\"TICKET\"}],\"target_file\":\"src/ui/Text.tsx\"}",
+  "wall_time_ms": 2991
+}

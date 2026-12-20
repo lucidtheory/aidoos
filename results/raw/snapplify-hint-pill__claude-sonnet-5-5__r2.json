@@ -1,0 +1,26 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 15390,
+  "usage": {
+    "billed_in": 4,
+    "out": 1810,
+    "cached": 27282,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0208362,
+  "provider_response_id": "msg_011CiCYeNsMPw4RQccSGS2Ae",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is not listed in the LANGUAGE_API export list, but the keys list, the system prompt and the ticket all name it as a '../utils/language' export. I assume it is exported and that LONG_COPY.SnapplifyHint is indexable by a numeric language.\",\"The ticket does not say which language composeSnapplifyHintMessage receives. I pass the fallback-resolved language, so the message text and the HintPill font always match.\",\"The DEFAULT_LANGUAGE fallback applies when LONG_COPY.SnapplifyHint[language] is null or undefined.\",\"LanguageContext is imported from '../context/language/LanguageContext' as a default import, matching the exemplars, and exposes { language }.\",\"HintPill is a default export from './HintPill', per the EXTRA_CONTEXT file.\",\"The component renders nothing when visible is false, and onClose is passed straight to HintPill, which fades out before calling it.\",\"No haptics or extra text are added, since HintPill already encapsulates the pill and its styling.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport {\\n  DEFAULT_LANGUAGE,\\n  LONG_COPY,\\n  composeSnapplifyHintMessage,\\n} from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface ISnapplifyHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  /** Stagger (ms) before the entrance slide, forwarded to HintPill. */\\n  enterDelay?: number;\\n}\\n\\n/**\\n * Tip announcing Snapplify as an ebook store option. Wraps HintPill with the\\n * localized Snapplify message; renders nothing while not visible.\\n */\\nconst SnapplifyHintPill: FC<ISnapplifyHintPill> = ({ visible, onClose, enterDelay }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const effectiveLanguage = LONG_COPY.SnapplifyHint[language] != null\\n    ? language\\n    : DEFAULT_LANGUAGE;\\n\\n  const message = useMemo(\\n    () => composeSnapplifyHintMessage(effectiveLanguage),\\n    [effectiveLanguage],\\n  );\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={effectiveLanguage}\\n      onClose={onClose}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default SnapplifyHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"SnapplifyHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LONG_COPY.SnapplifyHint\",\"DEFAULT_LANGUAGE\",\"composeSnapplifyHintMessage\",\"LanguageContext\"],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"HintPill accepts message, language, onClose, enterDelay and is a default export\",\"source\":\"TICKET\"},{\"claim\":\"composeSnapplifyHintMessage(language) returns the message string with store-name templating\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is exported from the language utils (value 31)\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"SnapplifyHint is an available LONG_COPY table keyed by language index\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is imported from ../context/language/LanguageContext and provides language\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Props use an I-prefixed interface and FC typing\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"src/components/SnapplifyHintPill.tsx\"}",
+  "wall_time_ms": 15390
+}

@@ -1,0 +1,26 @@
+{
+  "task_id": "share-toast",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5513,
+  "usage": {
+    "billed_in": 4,
+    "out": 479,
+    "cached": 0,
+    "cache_write": 25372
+  },
+  "cost_usd": 0.068228,
+  "provider_response_id": "msg_011CiCYptbJrvFkCJaZfdseE",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"LANGUAGE_API only lists the LONG_COPY key names (including 'ShareToast'). It does not show the exported LONG_COPY symbol or its per-key value type. I need to confirm that `LONG_COPY` is a named export of '../utils/language' and that LONG_COPY.ShareToast is a Record<number, string> indexed by language number. I would otherwise be guessing the import and type.\",\"The ticket says to anchor the toast below the safe-area inset. The only dependency the grounding confirms for this is react-native-safe-area-context, listed in the constraints as installed. Neither exemplar uses it, so I cannot see whether the project uses the useSafeAreaInsets hook or a provider. Please confirm that useSafeAreaInsets is usable here, i.e. that SafeAreaProvider wraps the app. Otherwise tell me the project's preferred way to read the top inset.\",\"The ticket's props are `visible: boolean, language: number`. The project convention prefixes props interfaces with `I`, which fits. Please confirm that passing `language` as a prop (rather than reading it from LanguageContext) is intended. The system prompt allows this when the ticket specifies it, so this is low risk.\"],\"source_references\":[],\"target_file\":\"\"}",
+  "wall_time_ms": 5513
+}

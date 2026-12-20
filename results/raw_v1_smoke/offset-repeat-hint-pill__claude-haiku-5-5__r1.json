@@ -1,0 +1,25 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 15052,
+  "usage": {
+    "billed_in": 4,
+    "out": 3943,
+    "cached": 0,
+    "cache_write": 24900
+  },
+  "cost_usd": 0.005084399999999999,
+  "provider_response_id": "msg_011CiCXAMLBcexRS42ALxWnH",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' as a table keyed by copy name (ArrowToolTip is listed in LONG_COPY_keys), and LONG_COPY.ArrowToolTip[language] returns a string or undefined, per the grounding fallback rule.\",\"The ArrowToolTip copy already includes the 💡 glyph, so the component does not prepend it.\",\"Top-center anchoring is done with an absolutely positioned full-width wrapper using alignItems center, relative to the nearest positioned parent. The caller is responsible for placing it over the verse image.\",\"Line height is computed as Math.round(fontSize * 1.4) from the day-stamp helper's fontSize, applied inline because it depends on the language.\",\"The component returns null when visible is false, and all hooks are called before the early return.\",\"Colors and padding are illustrative styling choices, since the ticket does not specify them.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  visible: boolean;\\n}\\n\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n  const copyLanguage = LONG_COPY.ArrowToolTip[language] != null ? language : DEFAULT_LANGUAGE;\\n  const copy = LONG_COPY.ArrowToolTip[copyLanguage] ?? '';\\n  const { fontFamily, fontSize } = useMemo(() => getDayStampStyleForLanguage(language), [language]);\\n  const lineHeight = Math.round(fontSize * 1.4);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.wrap}>\\n      <View style={styles.pill}>\\n        <Text\\n          style={[\\n            styles.text,\\n            {\\n              fontFamily,\\n              fontSize,\\n              lineHeight,\\n            },\\n          ]}\\n        >\\n          {copy}\\n        </Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  wrap: {\\n    position: 'absolute',\\n    top: 8,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n    zIndex: 1,\\n  },\\n  pill: {\\n    backgroundColor: 'rgba(0,0,0,0.6)',\\n    borderRadius: 999,\\n    paddingHorizontal: 12,\\n    paddingVertical: 6,\\n  },\\n  text: {\\n    color: 'white',\\n    textAlign: 'center',\\n    includeFontPadding: false,\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"getDayStampStyleForLanguage\",\"Text (ui wrapper)\",\"LanguageContext\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Copy is read from LONG_COPY.ArrowToolTip with a DEFAULT_LANGUAGE fallback when the current language has no entry.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Font family and size come from getDayStampStyleForLanguage, which returns fontFamily and fontSize.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Text is rendered through the shared '../ui/Text' wrapper, which disables font scaling.\",\"source\":\"UI_TEXT\"},{\"claim\":\"Language is read from LanguageContext via useContext, as in the exemplars.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Non-blocking behaviour is achieved with pointerEvents none on the wrapper View, and the component renders null when not visible.\",\"source\":\"TICKET\"},{\"claim\":\"Line height is roughly 1.4x the day-stamp font size.\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\"}",
+  "wall_time_ms": 15052
+}

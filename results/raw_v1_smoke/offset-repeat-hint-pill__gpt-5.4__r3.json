@@ -1,0 +1,25 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 17182,
+  "usage": {
+    "billed_in": 2133,
+    "out": 1456,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0299245,
+  "provider_response_id": "resp_0b325d0bb5aa5046006b27783700c087d182a9e0c62d394b0e",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"assumptions\":[\"Used a neutral semi-transparent dark pill with white text because the ticket specifies layout/behavior/copy/font sourcing but not visual colors.\",\"Prefixed the localized tooltip copy with a literal \\\"💡\\\" glyph because the ticket says the pill should show the 💡 tip copy.\",\"Positioned the pill near the top with `top: 12`; the exact offset was not specified beyond 'near the top'.\",\"Centered horizontally by stretching an absolute container left-to-right and aligning its child to center.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"Text\",\"LanguageContext\",\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"getDayStampStyleForLanguage\"],\"source_references\":[{\"claim\":\"The component reads the current language from LanguageContext.\",\"source\":\"TICKET\"},{\"claim\":\"Tooltip copy comes from LONG_COPY.ArrowToolTip with DEFAULT_LANGUAGE fallback when the current language has no entry.\",\"source\":\"TICKET\"},{\"claim\":\"All rendered text should use the shared Text wrapper from '../ui/Text'.\",\"source\":\"UI_TEXT\"},{\"claim\":\"The font should come from the day-stamp style helper.\",\"source\":\"TICKET\"},{\"claim\":\"The day-stamp helper returns a fontFamily and fontSize pair for the active language.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"The component should render nothing when `visible` is false.\",\"source\":\"TICKET\"},{\"claim\":\"The overlay must be fully non-blocking, so the root view uses `pointerEvents=\\\"none\\\"`.\",\"source\":\"TICKET\"},{\"claim\":\"The pill is absolutely positioned and centered horizontally near the top.\",\"source\":\"TICKET\"}],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  visible: boolean;\\n}\\n\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const copy = useMemo(() => {\\n    const languageToUse = LONG_COPY.ArrowToolTip[language] != null\\n      ? language\\n      : DEFAULT_LANGUAGE;\\n\\n    return LONG_COPY.ArrowToolTip[languageToUse];\\n  }, [language]);\\n\\n  const { fontFamily, fontSize } = useMemo(\\n    () => getDayStampStyleForLanguage(language),\\n    [language],\\n  );\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.container}>\\n      <View style={styles.pill}>\\n        <Text\\n          style={[\\n            styles.text,\\n            {\\n              fontFamily,\\n              fontSize,\\n              lineHeight: Math.round(fontSize * 1.4),\\n            },\\n          ]}\\n        >\\n          💡 {copy}\\n        </Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    position: 'absolute',\\n    top: 12,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n    zIndex: 1,\\n  },\\n  pill: {\\n    backgroundColor: 'rgba(0, 0, 0, 0.68)',\\n    borderRadius: 9999,\\n    paddingHorizontal: 12,\\n    paddingVertical: 6,\\n    maxWidth: '88%',\\n  },\\n  text: {\\n    color: 'white',\\n    textAlign: 'center',\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 17182
+}

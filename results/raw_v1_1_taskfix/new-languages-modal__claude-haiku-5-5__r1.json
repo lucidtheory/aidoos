@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8804,
+  "usage": {
+    "billed_in": 4,
+    "out": 1574,
+    "cached": 0,
+    "cache_write": 25207
+  },
+  "cost_usd": 0.003938275,
+  "provider_response_id": "msg_011CiCZ4cvcZXaXPSiFX6e8N",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Ticket says 'one-time' display; the component itself is a controlled modal, so persistence of the seen flag is assumed to live in the caller, not in this file.\",\"Button is assumed to live at src/components/Button (inferred from its '../ui/Text' and '../utils/style' imports). Its path is not stated in the grounding, so it must be confirmed before use.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\",\"LanguageContext\",\"Button\",\"Text\"],\"imports_used\":[],\"needs_clarification\":[\"No LONG_COPY key exists for the new-languages modal. LONG_COPY_keys has no title or body entry listing languages 36-43. Provide a key (e.g. 'NewLanguagesTitle' and 'NewLanguagesBody') with per-language strings, or confirm which existing key to use.\",\"The ticket asks for a dismiss button but names no label. Provide a localized dismiss label (a LONG_COPY key, or confirm BUTTON_TEXT usage and its shape).\",\"The Button component's file path is not in the grounding. Confirm the module path (assumed src/components/Button with default export and props { label, onPress, badge? }) so the import can be written without guessing.\",\"The ticket asks for 'localized body copy listing what's new', but the copy source for the list of new language names is not specified. Confirm whether to use LANGUAGE_NAME_MAP for entries 36-43 inside a localized template string, or supply the full copy.\"],\"source_references\":[{\"claim\":\"getHeaderStyleForLanguage and getDisplayStyleForLanguage exist and return fontFamily and fontSize, matching the ticket's title and body font requirement.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"LONG_COPY_keys contains no key for new-language announcement copy.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Button is defined in an exemplar with props label, onPress, and optional badge, and its file path is not given.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Text wrapper from '../ui/Text' must be used for all rendered text.\",\"source\":\"UI_TEXT\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 8804
+}

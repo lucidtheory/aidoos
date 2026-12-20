@@ -1,0 +1,26 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 12951,
+  "usage": {
+    "billed_in": 1523,
+    "out": 1150,
+    "cached": 13056,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0243215,
+  "provider_response_id": "resp_0643e38a29abbbe0006b277ce830c087d19cbea34cc4bef537",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"SnapplifyHintPill\",\"assumptions\":[\"I interpreted \\\"with the DEFAULT_LANGUAGE fallback applied to the language passed to HintPill (check LONG_COPY.SnapplifyHint presence first)\\\" to mean both the composed message and the font-selection language should use `resolvedLanguage`, where `resolvedLanguage` is the current language only when `LONG_COPY.SnapplifyHint[language]` exists, otherwise `DEFAULT_LANGUAGE`.\",\"Although the ticket says \\\"Language from LanguageContext; null when not visible,\\\" I treated that as a rendering requirement (`return null` when `visible` is false) rather than a requirement to avoid reading context while hidden.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.SnapplifyHint\",\"DEFAULT_LANGUAGE\",\"composeSnapplifyHintMessage\"],\"source_references\":[{\"claim\":\"The component should reuse the existing `HintPill` component instead of recreating the pill UI.\",\"source\":\"TICKET\"},{\"claim\":\"Language is read from `LanguageContext`.\",\"source\":\"TICKET\"},{\"claim\":\"The localized copy for this hint must be derived from `composeSnapplifyHintMessage`.\",\"source\":\"TICKET\"},{\"claim\":\"`LONG_COPY.SnapplifyHint` and `DEFAULT_LANGUAGE` are available from the language utilities surface.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"`HintPill` accepts `message`, `language`, `onClose`, and `enterDelay` props and uses `language` only for font selection.\",\"source\":\"EXTRA_CONTEXT path=\\\"src/components/HintPill.tsx\\\"\"},{\"claim\":\"Project convention is to return `null` when a conditional component is not visible.\",\"source\":\"TICKET\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"target_file\":\"src/components/SnapplifyHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { composeSnapplifyHintMessage, DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface ISnapplifyHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  enterDelay?: number;\\n}\\n\\nconst SnapplifyHintPill: FC<ISnapplifyHintPill> = ({\\n  visible,\\n  onClose,\\n  enterDelay = 0,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const resolvedLanguage = useMemo(\\n    () => (LONG_COPY.SnapplifyHint[language] != null ? language : DEFAULT_LANGUAGE),\\n    [language],\\n  );\\n\\n  const message = useMemo(\\n    () => composeSnapplifyHintMessage(resolvedLanguage),\\n    [resolvedLanguage],\\n  );\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={resolvedLanguage}\\n      onClose={onClose}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default SnapplifyHintPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 12951
+}

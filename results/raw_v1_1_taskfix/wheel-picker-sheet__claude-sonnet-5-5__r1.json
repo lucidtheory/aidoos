@@ -1,0 +1,26 @@
+{
+  "task_id": "wheel-picker-sheet",
+  "difficulty": "hard",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 11033,
+  "usage": {
+    "billed_in": 4,
+    "out": 1008,
+    "cached": 0,
+    "cache_write": 25888
+  },
+  "cost_usd": 0.074808,
+  "provider_response_id": "msg_011CiCZ7f6AtJ7qpp8RoWDia",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"Cancel / Done toolbar labels: no LONG_COPY key exists for them. The LONG_COPY keys listed are SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage and ShareToast, and none of them holds Cancel/Done text. BUTTON_TEXT (ITextStruct) and ACTION_SHEET_HEADER are exported, but the shape of ITextStruct is not shown, so I cannot tell whether they contain Cancel/Done strings. Please provide the copy table and key to use for Cancel/Done, or confirm that I should add a new LONG_COPY key with translations. I will not hardcode English strings or invent a key.\",\"LanguagePickerHandle import path: the LANGUAGE_API block says 'export interface LanguagePickerHandle' lives in the language utils, but the skeleton names no concrete file path and shows only the Picker handle contract. The component imports from '../utils/language' as the other conventions suggest, but I need confirmation that LanguagePickerHandle is exported from there. The skeleton header says it is src/utils/language.ts, so this is likely correct but worth confirming.\",\"Native wheel import path: the ticket says '../../specs/WheelPickerViewNativeComponent', but the EXTRA_CONTEXT path is 'specs/WheelPickerViewNativeComponent.ts' (repo root), and a file in src/components/ would reach it via '../../specs/WheelPickerViewNativeComponent'. Confirm this relative path is correct. Also confirm whether the sheet should pass typefaceAsset (an asset file name such as 'serif.ttf'). The grounding gives Fonts enum values as font family names, not asset file names, so I have no grounded mapping from language to typefaceAsset.\",\"Wheel fonts/text styling: the native wheel exposes itemTextSize, itemTextColor, selectedItemTextColor, curtainColor, indicatorColor and typefaceAsset. I have no grounded mapping from the Fonts enum to android asset font file names, so I cannot set typefaceAsset localized per language. Please confirm whether to omit typefaceAsset, or supply the mapping.\",\"Toolbar font and size: confirm that getButtonStyleForLanguage(language) should style the Cancel/Done labels (it is the closest grounded helper), and what colors (text/accent) the toolbar and wheel should use, since the ticket only specifies the cream #F7F4EE sheet background.\"],\"source_references\":[],\"target_file\":\"src/components/WheelPickerSheet.tsx\"}",
+  "wall_time_ms": 11033
+}

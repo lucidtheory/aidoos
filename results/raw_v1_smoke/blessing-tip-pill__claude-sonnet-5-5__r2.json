@@ -1,0 +1,25 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 7775,
+  "usage": {
+    "billed_in": 4,
+    "out": 906,
+    "cached": 24879,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0115559,
+  "provider_response_id": "msg_011CiCXMWE2tNCM4ugfCZZ2S",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Language index would come from LanguageContext as the ticket states.\",\"The component would be a default export, like the exemplars, if it were implemented.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is not in the grounding. The ticket and system prompt say to reuse it and that it accepts an icon prop, but no source, file path, or props interface was provided. I need its import path, its default or named export, and the exact props: icon type (string or ReactNode), message/text prop name, visible/onClose/enterDelay handling, and whether it already renders null when hidden.\",\"The shape of LONG_COPY is only described in prose. LANGUAGE_API says each key maps a language index to a string, but LONG_COPY is not listed in the exports. I need to confirm that LONG_COPY is exported from '../utils/language' and that LONG_COPY.WelcomeGreeting and LONG_COPY.BlessingCloser are Record<number, string> tables.\",\"The LONG_COPY_keys list includes 'WelcomeGreeting' and 'BlessingCloser'. The exact '{app}' placeholder token is not shown in any example string. I need to confirm that WelcomeGreeting strings actually contain '{app}' and that a plain string replace of that token is correct.\",\"SHARE_APP_NAMES is exported as Record<number, string>, but it is not stated whether every language has an entry. I need to know whether the DEFAULT_LANGUAGE fallback applies per table, and which language to use if SHARE_APP_NAMES lacks an entry. The ticket requires the same language throughout, so I need to know how to combine the per-table fallbacks.\",\"The import path and default or named export of LanguageContext appear only in the exemplars ('../context/language/LanguageContext', default export). That is sufficient for LanguageContext, but I need to confirm that its value shape is { language: number }.\"],\"source_references\":[{\"claim\":\"HintPill is referenced by the ticket and system prompt, but no source or props interface exists in the grounding\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY keys include WelcomeGreeting and BlessingCloser, but the LONG_COPY export itself is not in the exports list\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"SHARE_APP_NAMES and DEFAULT_LANGUAGE (31) are exported from the language module\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is a default export at '../context/language/LanguageContext' and exposes { language }\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 7775
+}

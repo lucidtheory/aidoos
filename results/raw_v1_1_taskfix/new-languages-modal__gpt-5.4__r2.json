@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 62658,
+  "usage": {
+    "billed_in": 2318,
+    "out": 789,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.020382,
+  "provider_response_id": "resp_0fd1be397cac6cad006b277e293ed487d1888e61d95b94da74",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The available LONG_COPY tables are limited to SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage, and ShareToast.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"The ticket requires localized modal title/body copy and says localized copy must use a LONG_COPY table named in the ticket with DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"A shared Button component exists in the codebase conventions and exemplars, so the dismiss action should be built on that component once copy is available.\",\"source\":\"EXEMPLAR_A_Button\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The ticket requires localized title and body copy for the new-languages announcement, but no corresponding LONG_COPY table is present in the grounding and the ticket does not name one. Please provide the exact LONG_COPY key(s) to use for the modal title and body, or add them to ../utils/language.\",\"The dismiss button label is also not specified by an available LONG_COPY key in the grounding. Please provide the localized copy source for the button text (for example, a LONG_COPY key or a grounded BUTTON_TEXT entry/field to use).\",\"The body must 'list what's new' for languages 36-43, but no grounded localized strings enumerate that content. Please provide the exact localized message(s) to render for the body copy.\"]}",
+  "wall_time_ms": 62658
+}

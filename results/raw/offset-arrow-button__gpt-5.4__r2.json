@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-arrow-button",
+  "difficulty": "moderate",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 17482,
+  "usage": {
+    "billed_in": 3232,
+    "out": 1361,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.031247,
+  "provider_response_id": "resp_022f40a78e5a9997006b277de6b28487d1aead58042e1ac60b",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"OffsetArrowButton\",\"assumptions\":[\"Used the shared ui/Text wrapper for the arrow glyph instead of react-native Text, since it is the project-wide default for rendered text and still satisfies the bare-glyph use case.\",\"Typed `children` as `ReactNode` so the button can render the current arrow-string usage shown in the exemplar while remaining compatible with other simple glyph content.\",\"Applied the mirror using a text transform style (`scaleX: -1`) directly on the glyph, which satisfies the ticket's requirement to wrap the arrow glyph in a flip transform when `flip` is set.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"usePressRepeat\",\"Text\"],\"source_references\":[{\"claim\":\"Press behavior should come from the existing `usePressRepeat` hook rather than custom timer logic.\",\"source\":\"TICKET\"},{\"claim\":\"`usePressRepeat` returns `onPress`, `onPressIn`, and `onPressOut` handlers suitable for wiring into a pressable component.\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"The component needs props `disabled`, `onTrigger`, `onShortTap?`, `flip?`, `textStyle`, `children`, and `containerStyle?`.\",\"source\":\"TICKET\"},{\"claim\":\"The offset navigation row consumes `OffsetArrowButton` as a default export and passes `disabled`, `onTrigger`, `onShortTap`, `flip`, `textStyle`, and children glyphs.\",\"source\":\"EXEMPLAR_B_OffsetButtons\"},{\"claim\":\"Rendered text should use the shared `Text` wrapper component.\",\"source\":\"UI_TEXT\"}],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../hooks/usePressRepeat\"],\"target_file\":\"src/components/OffsetArrowButton.tsx\",\"code\":\"import { FC, ReactNode, useMemo } from 'react';\\nimport {\\n  Pressable,\\n  StyleProp,\\n  StyleSheet,\\n  TextStyle,\\n  ViewStyle,\\n} from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { usePressRepeat } from '../hooks/usePressRepeat';\\n\\ninterface IOffsetArrowButton {\\n  disabled: boolean;\\n  onTrigger: () => void;\\n  /** Fires only for a completed short tap, not after hold-repeat. */\\n  onShortTap?: () => void;\\n  /** Mirrors the arrow glyph horizontally. */\\n  flip?: boolean;\\n  textStyle: StyleProp<TextStyle>;\\n  children: ReactNode;\\n  containerStyle?: StyleProp<ViewStyle>;\\n}\\n\\nconst hitSlop = { top: 30, bottom: 30, left: 30, right: 30 };\\n\\nconst OffsetArrowButton: FC<IOffsetArrowButton> = ({\\n  disabled,\\n  onTrigger,\\n  onShortTap,\\n  flip = false,\\n  textStyle,\\n  children,\\n  containerStyle,\\n}) => {\\n  const pressHandlers = usePressRepeat({\\n    onTrigger,\\n    disabled,\\n    onShortTap,\\n  });\\n\\n  const glyphStyle = useMemo(\\n    () => [textStyle, flip ? styles.flipped : null],\\n    [flip, textStyle],\\n  );\\n\\n  return (\\n    <Pressable\\n      disabled={disabled}\\n      hitSlop={hitSlop}\\n      style={containerStyle}\\n      {...pressHandlers}\\n    >\\n      <Text style={glyphStyle}>{children}</Text>\\n    </Pressable>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  flipped: {\\n    transform: [{ scaleX: -1 }],\\n  },\\n});\\n\\nexport default OffsetArrowButton;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 17482
+}

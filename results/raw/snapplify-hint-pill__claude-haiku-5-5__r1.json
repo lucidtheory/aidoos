@@ -1,0 +1,26 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5782,
+  "usage": {
+    "billed_in": 4,
+    "out": 1126,
+    "cached": 0,
+    "cache_write": 27282
+  },
+  "cost_usd": 0.0039736500000000004,
+  "provider_response_id": "msg_011CiCYgRtjJSfDofCdercb5",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY.SnapplifyHint presence cannot be verified from the grounding: LONG_COPY_keys lists 'SnapplifyHint' but no table body is shown, so the DEFAULT_LANGUAGE fallback cannot be checked against the actual table contents.\",\"composeSnapplifyHintMessage is listed in the LANGUAGE_API skeleton as an export with signature (language: number): string, so it is treated as existing and its internal fallback handling is assumed rather than verified.\",\"The ticket asks for DEFAULT_LANGUAGE fallback applied to the language passed to HintPill, but the language passed to HintPill is used only for font selection; the copy language fallback is assumed to be handled inside composeSnapplifyHintMessage.\",\"Language is read from LanguageContext via useContext(LanguageContext) following EXEMPLAR_A_Button, with the default import path '../context/language/LanguageContext'.\",\"HintPill is imported from './HintPill' since the component is in the same src/components directory.\",\"Visibility gating returns null when visible is false, before any message computation.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"HintPill\",\"composeSnapplifyHintMessage\",\"LanguageContext\",\"DEFAULT_LANGUAGE\"],\"imports_used\":[],\"needs_clarification\":[\"Confirm LONG_COPY.SnapplifyHint table exists with entries keyed by language index; the LANGUAGE_API skeleton lists the key but does not show its contents, so the DEFAULT_LANGUAGE fallback cannot be verified.\",\"Confirm the exact signature and export of composeSnapplifyHintMessage from '../utils/language' (skeleton lists it as (language: number): string) and whether it already applies the DEFAULT_LANGUAGE fallback internally, since the ticket asks the component to apply it.\",\"Confirm the default export path of LanguageContext ('../context/language/LanguageContext') is valid from src/components/; it is used by exemplars in the same directory so it is likely correct, but needs explicit confirmation for the new file.\",\"Confirm whether the HintPill is expected to receive the language index directly from LanguageContext or from a fallback-resolved value, since the ticket explicitly requires DEFAULT_LANGUAGE fallback applied to the HintPill language prop.\"],\"source_references\":[{\"claim\":\"HintPill accepts message, language, onClose, icon, enterDelay props\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"composeSnapplifyHintMessage exported from language API with signature (language: number): string\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext is read via useContext(LanguageContext) returning { language }\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"DEFAULT_LANGUAGE = 31 exported from language module\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LONG_COPY_keys includes SnapplifyHint\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Ticket requires Snapplify tip message from composeSnapplifyHintMessage and visible/onClose/enterDelay props\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/SnapplifyHintPill.tsx\"}",
+  "wall_time_ms": 5782
+}

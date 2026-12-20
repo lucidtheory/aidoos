@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-arrow-button",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 10220,
+  "usage": {
+    "billed_in": 4,
+    "out": 1407,
+    "cached": 0,
+    "cache_write": 26851
+  },
+  "cost_usd": 0.0812055,
+  "provider_response_id": "msg_011CiCYxTpWaPShiCr71aKDv",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Props interface named IOffsetArrowButton per the I-prefix convention.\",\"textStyle typed as StyleProp<TextStyle> and containerStyle as StyleProp<ViewStyle>; the exemplar passes an array for textStyle, which StyleProp accepts.\",\"Import path '../hooks/usePressRepeat' derived from EXTRA_CONTEXT path src/hooks/usePressRepeat.ts relative to src/components.\",\"Used Pressable since the hook returns PressableProps handlers (onPress, onPressIn, onPressOut).\",\"Flip is implemented as scaleX: -1 on the glyph Text wrapper via a static StyleSheet entry.\",\"The component renders only glyph text passed as children and no localized copy, so no LONG_COPY or get*StyleForLanguage is used.\",\"Haptics are left to the caller via onShortTap, as in OffsetButtons, so none are triggered here.\",\"Disabled state is passed to Pressable and to the hook; visual disabled styling is supplied by the parent through textStyle.\",\"The Text wrapper accepts string children; ReactNode children are passed through.\"],\"code\":\"import { FC, ReactNode } from 'react';\\nimport { Pressable, StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { usePressRepeat } from '../hooks/usePressRepeat';\\n\\ninterface IOffsetArrowButton {\\n  disabled: boolean;\\n  /** Fires on a short tap and repeatedly while the button is held. */\\n  onTrigger: () => void;\\n  /** Fires only for a completed short tap (not after a hold-repeat session). */\\n  onShortTap?: () => void;\\n  /** Mirrors the arrow glyph horizontally. */\\n  flip?: boolean;\\n  textStyle?: StyleProp<TextStyle>;\\n  children: ReactNode;\\n  containerStyle?: StyleProp<ViewStyle>;\\n}\\n\\nconst hitSlop = { top: 30, bottom: 30, left: 30, right: 30 };\\n\\nconst OffsetArrowButton: FC<IOffsetArrowButton> = ({\\n  disabled,\\n  onTrigger,\\n  onShortTap,\\n  flip,\\n  textStyle,\\n  children,\\n  containerStyle,\\n}) => {\\n  const handlers = usePressRepeat({ onTrigger, disabled, onShortTap });\\n\\n  return (\\n    <Pressable\\n      {...handlers}\\n      disabled={disabled}\\n      hitSlop={hitSlop}\\n      style={containerStyle}\\n    >\\n      <Text style={[textStyle, flip ? styles.flip : null]}>{children}</Text>\\n    </Pressable>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  flip: {\\n    transform: [{ scaleX: -1 }],\\n  },\\n});\\n\\nexport default OffsetArrowButton;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetArrowButton\",\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"usePressRepeat\",\"Text\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../hooks/usePressRepeat\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"usePressRepeat returns onPress/onPressIn/onPressOut handlers taking onTrigger, disabled, onShortTap\",\"source\":\"TICKET\"},{\"claim\":\"Text wrapper from ../ui/Text is used for rendered text and disables font scaling\",\"source\":\"UI_TEXT\"},{\"claim\":\"Default export, FC with I-prefixed props, StyleSheet.create convention\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"OffsetButtons passes disabled, onTrigger, onShortTap, flip, textStyle, children to OffsetArrowButton\",\"source\":\"EXEMPLAR_B_OffsetButtons\"}],\"target_file\":\"src/components/OffsetArrowButton.tsx\"}",
+  "wall_time_ms": 10220
+}

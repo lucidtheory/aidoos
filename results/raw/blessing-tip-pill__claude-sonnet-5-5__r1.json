@@ -1,0 +1,26 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 13257,
+  "usage": {
+    "billed_in": 4,
+    "out": 2082,
+    "cached": 0,
+    "cache_write": 27329
+  },
+  "cost_usd": 0.0891505,
+  "provider_response_id": "msg_011CiCYVUEKRq9PLmTPvmhXU",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' as the system prompt states, although the LANGUAGE_API export list omits it; its keys WelcomeGreeting and BlessingCloser are listed in LONG_COPY_keys.\",\"LONG_COPY entries are Record<number, string>, so indexing by language is type-safe.\",\"'same language throughout' is implemented by using the user's language only if both tables have it, otherwise DEFAULT_LANGUAGE for both strings, the app name and the HintPill font.\",\"All '{app}' occurrences are replaced, with a SHARE_APP_NAMES fallback to DEFAULT_LANGUAGE's name if the language has no entry.\",\"LanguageContext default import path is taken from the exemplars: '../context/language/LanguageContext'.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport {\\n  DEFAULT_LANGUAGE,\\n  LONG_COPY,\\n  SHARE_APP_NAMES,\\n} from '../utils/language';\\nimport HintPill from './HintPill';\\n\\nconst WAVE_ICON = '👋';\\n\\ninterface IBlessingTipPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  /** Stagger (ms) before the entrance slide, forwarded to HintPill. */\\n  enterDelay?: number;\\n}\\n\\n/**\\n * Welcome pill for existing installs that skip the first-run welcome:\\n * greeting (with the app name filled in) followed by the blessing closer,\\n * all in one language. Renders nothing when not visible.\\n */\\nconst BlessingTipPill: FC<IBlessingTipPill> = ({ visible, onClose, enterDelay }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const { message, copyLanguage } = useMemo(() => {\\n    const hasBoth =\\n      LONG_COPY.WelcomeGreeting[language] != null &&\\n      LONG_COPY.BlessingCloser[language] != null;\\n    const lang = hasBoth ? language : DEFAULT_LANGUAGE;\\n    const appName = SHARE_APP_NAMES[lang] ?? SHARE_APP_NAMES[DEFAULT_LANGUAGE];\\n    const greeting = LONG_COPY.WelcomeGreeting[lang].replace(/\\\\{app\\\\}/g, appName);\\n    return {\\n      message: `${greeting} ${LONG_COPY.BlessingCloser[lang]}`,\\n      copyLanguage: lang,\\n    };\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={copyLanguage}\\n      onClose={onClose}\\n      icon={WAVE_ICON}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default BlessingTipPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"BlessingTipPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.WelcomeGreeting\",\"LONG_COPY.BlessingCloser\",\"SHARE_APP_NAMES\",\"DEFAULT_LANGUAGE\"],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"HintPill accepts message, language, onClose, icon, enterDelay props and is a default export\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY has WelcomeGreeting and BlessingCloser tables; DEFAULT_LANGUAGE and SHARE_APP_NAMES are exported from language utils\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LanguageContext default import path and { language } usage\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"HintPill handles fonts internally via getActionSheetStylesForLanguage, so no direct style helper is needed\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/BlessingTipPill.tsx\"}",
+  "wall_time_ms": 13257
+}

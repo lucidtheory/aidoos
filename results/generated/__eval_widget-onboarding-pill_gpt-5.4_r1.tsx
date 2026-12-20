@@ -1,0 +1,38 @@
+import { FC, useContext, useMemo } from 'react';
+import LanguageContext from '../context/language/LanguageContext';
+import { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';
+import HintPill from './HintPill';
+
+interface IWidgetOnboardingHintPill {
+  visible: boolean;
+  onClose: () => void;
+}
+
+const WidgetOnboardingHintPill: FC<IWidgetOnboardingHintPill> = ({
+  visible,
+  onClose,
+}) => {
+  const { language } = useContext(LanguageContext);
+
+  const message = useMemo(
+    () =>
+      LONG_COPY.WidgetToolTip[language] != null
+        ? LONG_COPY.WidgetToolTip[language]
+        : LONG_COPY.WidgetToolTip[DEFAULT_LANGUAGE],
+    [language],
+  );
+
+  if (!visible) {
+    return null;
+  }
+
+  return (
+    <HintPill
+      message={message}
+      language={language}
+      onClose={onClose}
+    />
+  );
+};
+
+export default WidgetOnboardingHintPill;

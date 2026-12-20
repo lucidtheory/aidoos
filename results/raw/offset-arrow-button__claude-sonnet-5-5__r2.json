@@ -1,0 +1,26 @@
+{
+  "task_id": "offset-arrow-button",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 12226,
+  "usage": {
+    "billed_in": 4,
+    "out": 1640,
+    "cached": 26851,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0190931,
+  "provider_response_id": "msg_011CiCYyDY4LZE7jcXUaRyYE",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Props interface is named IOffsetArrowButton per the I-prefix convention; the component is the default export, matching the Button and OffsetButtons exemplars.\",\"textStyle is typed StyleProp<TextStyle> and containerStyle StyleProp<ViewStyle>. The exemplar passes an array containing style objects, which fits StyleProp<TextStyle>.\",\"The hook is imported from '../hooks/usePressRepeat' based on the EXTRA_CONTEXT path src/hooks/usePressRepeat.ts, and is called with only onTrigger, disabled and onShortTap so the hook defaults apply.\",\"Pressable is used because the hook returns PressableProps handlers (onPress, onPressIn, onPressOut).\",\"The ticket asks for no localized copy or fonts, so LONG_COPY and get*StyleForLanguage are not used; the arrow glyph styling comes from the textStyle prop supplied by the caller.\",\"Haptics are not triggered here because the parent OffsetButtons fires them through onShortTap.\",\"Children are rendered through the ui/Text wrapper, since the glyphs are text children; this is stricter than the allowance for bare glyphs in react-native Text.\",\"Flip is implemented as a scaleX: -1 transform on the Text, in a static StyleSheet entry applied only when flip is set.\",\"accessibilityState.disabled is set for accessibility; no accessibility label is added because no copy table exists for it.\"],\"code\":\"import { FC, ReactNode } from 'react';\\nimport { Pressable, StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { usePressRepeat } from '../hooks/usePressRepeat';\\n\\ninterface IOffsetArrowButton {\\n  disabled: boolean;\\n  /** Fired on a short tap and repeatedly while the button is held. */\\n  onTrigger: () => void;\\n  /** Fired only for a completed short tap (not after a hold-repeat session). */\\n  onShortTap?: () => void;\\n  /** Mirrors the arrow glyph horizontally. */\\n  flip?: boolean;\\n  textStyle?: StyleProp<TextStyle>;\\n  children: ReactNode;\\n  containerStyle?: StyleProp<ViewStyle>;\\n}\\n\\nconst hitSlop = { top: 30, bottom: 30, left: 30, right: 30 };\\n\\nconst OffsetArrowButton: FC<IOffsetArrowButton> = ({\\n  disabled,\\n  onTrigger,\\n  onShortTap,\\n  flip,\\n  textStyle,\\n  children,\\n  containerStyle,\\n}) => {\\n  const pressHandlers = usePressRepeat({ onTrigger, disabled, onShortTap });\\n\\n  return (\\n    <Pressable\\n      {...pressHandlers}\\n      disabled={disabled}\\n      hitSlop={hitSlop}\\n      accessibilityRole=\\\"button\\\"\\n      accessibilityState={{ disabled }}\\n      style={containerStyle}\\n    >\\n      <Text style={[textStyle, flip ? styles.flip : null]}>{children}</Text>\\n    </Pressable>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  flip: {\\n    transform: [{ scaleX: -1 }],\\n  },\\n});\\n\\nexport default OffsetArrowButton;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetArrowButton\",\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"usePressRepeat\",\"Text\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../hooks/usePressRepeat\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"usePressRepeat accepts onTrigger, disabled, onShortTap and returns onPress/onPressIn/onPressOut Pressable handlers; it already implements the slow-then-fast hold repeat\",\"source\":\"TICKET\"},{\"claim\":\"Text wrapper is imported from '../ui/Text'\",\"source\":\"UI_TEXT\"},{\"claim\":\"Exemplar passes textStyle arrays, flip and onShortTap props to OffsetArrowButton, and the default export convention is used\",\"source\":\"EXEMPLAR_B_OffsetButtons\"},{\"claim\":\"Component uses an I-prefixed props interface, FC typing, StyleSheet.create and a hitSlop constant, like the Button exemplar\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Hit slop should be about 30 on all sides and the glyph is wrapped in a flip transform when flip is set\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/OffsetArrowButton.tsx\"}",
+  "wall_time_ms": 12226
+}

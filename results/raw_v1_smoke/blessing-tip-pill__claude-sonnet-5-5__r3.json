@@ -1,0 +1,25 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 7136,
+  "usage": {
+    "billed_in": 4,
+    "out": 776,
+    "cached": 24879,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0102559,
+  "provider_response_id": "msg_011CiCXN5gw9RefsyB5hCWDh",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket requires reusing HintPill and says it accepts an icon prop, but the grounding contains no HintPill source, so its path, props and export style are unknown.\",\"LONG_COPY is only described as a table keyed by name with a language index; its exact TypeScript type is not shown. The ticket's WelcomeGreeting and BlessingCloser keys are listed in LONG_COPY_keys.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill source or signature is absent from the grounding. I need its import path (assumed '../components/HintPill' or './HintPill'), whether it is a default or named export, and its full props interface: how the message text is passed (children vs a message/text prop), the exact name and type of the icon prop (string vs ReactNode), and the exact names of the visibility, close and enter-delay props (visible, onClose, enterDelay).\",\"Import path and export style for LanguageContext are shown only in the exemplars ('../context/language/LanguageContext', default export), which is enough for LanguageContext. However, the exemplars are in the components folder, so confirm HintPill sits in the same folder.\",\"LONG_COPY, DEFAULT_LANGUAGE and SHARE_APP_NAMES are listed in the LANGUAGE_API skeleton, but the skeleton's export list does not show the `export const LONG_COPY` line itself, only the key list. Confirm LONG_COPY is exported from '../utils/language' and what its type is, so the lookup LONG_COPY.WelcomeGreeting[language] type-checks under strict mode without `any`.\"],\"source_references\":[{\"claim\":\"The ticket requires reusing HintPill with an icon prop, but no HintPill definition appears in any grounding block\",\"source\":\"TICKET\"},{\"claim\":\"LanguageContext is a default import from '../context/language/LanguageContext' exposing { language }\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"LONG_COPY keys include WelcomeGreeting and BlessingCloser; DEFAULT_LANGUAGE is 31; SHARE_APP_NAMES is Record<number,string>\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 7136
+}

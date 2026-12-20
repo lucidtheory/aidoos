@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 2899,
+  "usage": {
+    "billed_in": 4,
+    "out": 541,
+    "cached": 24832,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00051922,
+  "provider_response_id": "msg_011CiCXSJE77HcV7DktAVnar",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill component source is not present in the grounding blocks; the ticket requires reusing HintPill, so its import path, props interface, and visible/onClose/enterDelay contract must be provided before implementation.\",\"LONG_COPY.SnapplifyHint is listed in LONG_COPY_keys, but its per-language values are not shown; confirm the table exists and contains an entry for DEFAULT_LANGUAGE (31) so the fallback is valid.\",\"composeSnapplifyHintMessage is listed as an export in the LANGUAGE_API skeleton, but its signature is shown only as '(language: number): string'; confirm it is exported from src/utils/language and returns the final message string with store-name templating applied, so no separate copy lookup is needed.\",\"LanguageContext import path and shape are implied by EXEMPLAR_A_Button ('../context/language/LanguageContext', providing { language }) but the component's location is src/components/, so confirm the relative path resolves from there (exemplars are in src/components/ and use the same path, so this is likely correct) and confirm HintPill's own location and import path from src/components/.\",\"Ticket does not state how HintPill's message prop is named or whether HintPill accepts a language prop; without its interface, the mapping from composeSnapplifyHintMessage output and the language value to HintPill props cannot be written safely.\"],\"source_references\":[],\"target_file\":\"src/components/SnapplifyHintPill.tsx\"}",
+  "wall_time_ms": 2899
+}

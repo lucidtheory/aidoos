@@ -1,0 +1,26 @@
+{
+  "task_id": "ui-text-wrapper",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6364,
+  "usage": {
+    "billed_in": 4,
+    "out": 879,
+    "cached": 0,
+    "cache_write": 25191
+  },
+  "cost_usd": 0.0717755,
+  "provider_response_id": "msg_011CiCYix3W9Jp2dZSbbyraL",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The UI_TEXT grounding block already contains the exact implementation of src/ui/Text.tsx, so the file reproduces it rather than inventing a new design.\",\"The ticket asks for a drop-in RN Text replacement. The component is the wrapper itself, so it cannot import itself, and it uses react-native's Text as RNText, which is the permitted exception.\",\"Props are spread before the forced overrides, so callers cannot re-enable font scaling or raise maxFontSizeMultiplier.\",\"No I-prefixed props interface is added because the ticket requires exactly TextProps. This follows the 'unless the ticket specifies a different prop-type shape' clause.\",\"TextInstance is imported as a type from react-native, as in the grounding. It is assumed to exist in the installed react-native version.\",\"The component is a named export (Text), matching the import style `import { Text } from '../ui/Text'` used in the exemplars.\",\"No localized copy, fonts, haptics, or styles are needed, so LONG_COPY, get*StyleForLanguage, and StyleSheet are not used.\"],\"code\":\"import * as React from 'react';\\nimport {\\n  Text as RNText,\\n  type TextInstance,\\n  type TextProps,\\n} from 'react-native';\\n\\n/**\\n * RN Text ignores defaultProps for font scaling on modern React. Use this component\\n * app-wide so system larger-text settings do not blow up fixed verse card layouts.\\n */\\nexport const Text = React.forwardRef<TextInstance, TextProps>(function Text(\\n  props,\\n  ref,\\n) {\\n  return (\\n    <RNText\\n      ref={ref}\\n      {...props}\\n      allowFontScaling={false}\\n      maxFontSizeMultiplier={1}\\n    />\\n  );\\n});\\n\",\"code_language\":\"tsx\",\"component_name\":\"Text\",\"confidence\":\"high\",\"helpers_and_tokens_used\":[],\"imports_used\":[\"react\",\"react-native\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Text wrapper forwards refs, spreads props, and forces allowFontScaling={false} and maxFontSizeMultiplier={1} on RNText\",\"source\":\"UI_TEXT\"},{\"claim\":\"The ticket requires TextProps passthrough, forced font-scaling overrides, and ref forwarding at src/ui/Text.tsx\",\"source\":\"TICKET\"},{\"claim\":\"Exemplars import the wrapper as a named export: import { Text } from '../ui/Text'\",\"source\":\"EXEMPLAR_A_Button\"}],\"target_file\":\"src/ui/Text.tsx\"}",
+  "wall_time_ms": 6364
+}

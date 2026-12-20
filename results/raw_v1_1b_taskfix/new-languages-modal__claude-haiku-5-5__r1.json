@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5733,
+  "usage": {
+    "billed_in": 4,
+    "out": 1027,
+    "cached": 0,
+    "cache_write": 25388
+  },
+  "cost_usd": 0.0036874,
+  "provider_response_id": "msg_011CiCZfQBscEPXqeU9y8dA6",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Ticket asks for literal English copy; per constraint 4 and the ticket itself, no LONG_COPY key is used, so the DEFAULT_LANGUAGE fallback is not applicable to these strings.\",\"Ticket asks for a card title via header style helper and body via display style helper; getHeaderStyleForLanguage and getDisplayStyleForLanguage are used as named.\",\"Dismiss button built on the shared Button component: Button is not present in the grounding as an importable file at ../components path; the exemplar lives at a sibling path to ui/Text and context, so it is imported from './Button'.\",\"Ticket asks for a 'short body listing what's new' but does not supply the language list; body lists the new Bible languages 36-43 generically without naming them, since no name table was provided in grounding.\",\"Modal and fade animation use React Native's built-in Modal from 'react-native'; no new dependency is introduced.\",\"Language index read from LanguageContext as in exemplars.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"The ticket requires a dismiss button built on the shared Button component, but the Button exemplar's module path is not confirmed in the grounding (exemplar shows it as a default export without a path); confirm the exact import path (e.g. './Button' or '../components/Button') before implementation.\",\"The ticket asks for a 'short body listing what's new' but no list of new languages (names for IDs 36-43) or body copy is supplied, and LONG_COPY has no matching key; provide the exact literal English strings for title, body, and button label, or the list of language names to show.\",\"Confirm whether the modal should render Button with a fixed label string (e.g. 'Got it') — the ticket does not specify the dismiss button label.\",\"Confirm the header style helper (getHeaderStyleForLanguage) is intended for the title, since it derives from HEADER_TEXT_MAP and not from the literal English title the ticket provides; the helper's fontFamily/fontSize can be applied but the text itself is English, so confirm this mismatch is acceptable.\"],\"source_references\":[{\"claim\":\"getHeaderStyleForLanguage returns fontFamily and fontSize for the title\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"getDisplayStyleForLanguage returns fontFamily and fontSize for body text\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Text wrapper from ui/Text must be used for rendered text\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext is read via useContext for the language index\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Haptic feedback uses ReactNativeHapticFeedback.trigger option object pattern\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"No LONG_COPY key exists for this copy; ticket requires hardcoded literal English\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/NewLanguagesModal.tsx\"}",
+  "wall_time_ms": 5733
+}

@@ -1,0 +1,25 @@
+{
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 14307,
+  "usage": {
+    "billed_in": 4,
+    "out": 2224,
+    "cached": 24900,
+    "cache_write": 0
+  },
+  "cost_usd": 0.024738,
+  "provider_response_id": "msg_011CiCX9J4i5ffvGh1BAkfoL",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' (the system conventions say so, though the API skeleton lists only its keys) and LONG_COPY.ArrowToolTip is indexable by language number, returning a string.\",\"The ArrowToolTip copy is rendered as-is. The 💡 emoji is assumed to be part of the localized string or implied by 'tip copy', so the component does not prepend it.\",\"HintPill is not in the grounding, so the pill is built locally with StyleSheet styles instead of reusing it.\",\"The pill is positioned at a fixed top offset of 12 over the verse image. The parent is expected to be the verse image container.\",\"No haptics are used because the pill is non-interactive.\",\"Pill colors (translucent black background, white text) are chosen to be legible over verse images, since no color tokens were provided.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  visible: boolean;\\n}\\n\\nconst LINE_HEIGHT_MULTIPLIER = 1.4;\\n\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const { fontFamily, fontSize } = useMemo(\\n    () => getDayStampStyleForLanguage(language),\\n    [language],\\n  );\\n\\n  const lineHeight = Math.round(fontSize * LINE_HEIGHT_MULTIPLIER);\\n\\n  const copy = useMemo(() => {\\n    const table = LONG_COPY.ArrowToolTip;\\n    return table[language] != null ? table[language] : table[DEFAULT_LANGUAGE];\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.container}>\\n      <View pointerEvents=\\\"none\\\" style={styles.pill}>\\n        <Text\\n          style={[\\n            styles.text,\\n            {\\n              fontFamily,\\n              fontSize,\\n              lineHeight,\\n            },\\n          ]}\\n        >\\n          {copy}\\n        </Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    position: 'absolute',\\n    top: 12,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n    zIndex: 10,\\n  },\\n  pill: {\\n    maxWidth: '90%',\\n    backgroundColor: 'rgba(0, 0, 0, 0.65)',\\n    borderRadius: 9999,\\n    paddingHorizontal: 14,\\n    paddingVertical: 6,\\n  },\\n  text: {\\n    color: 'white',\\n    textAlign: 'center',\\n    includeFontPadding: false,\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getDayStampStyleForLanguage\",\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\",\"Text\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Text wrapper disables font scaling and is imported from ../ui/Text\",\"source\":\"UI_TEXT\"},{\"claim\":\"getDayStampStyleForLanguage(language) returns { fontFamily, fontSize }\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"LONG_COPY has an ArrowToolTip table and DEFAULT_LANGUAGE (31) is exported\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Language is read from LanguageContext via useContext at ../context/language/LanguageContext\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"pointerEvents none, absolute top-center placement, line height of 1.4x font size, visible prop, and null render when hidden\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\"}",
+  "wall_time_ms": 14307
+}

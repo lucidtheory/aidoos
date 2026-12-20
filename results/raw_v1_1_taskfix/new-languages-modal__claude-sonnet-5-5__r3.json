@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 9010,
+  "usage": {
+    "billed_in": 4,
+    "out": 963,
+    "cached": 25207,
+    "cache_write": 0
+  },
+  "cost_usd": 0.012158700000000001,
+  "provider_response_id": "msg_011CiCZ3wmfW3LaEsUA7aU4V",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket's request for localized title and body copy cannot be met: the LONG_COPY_keys list has no key for a new-languages announcement, and LONG_COPY is not shown as an importable export in the exemplars, so I did not guess a key or invent a copy table.\",\"I did not reuse an existing LONG_COPY key (e.g. WelcomeHint or LanguageChangeHint) for the title or body because their content is unrelated to announcing languages 36-43.\",\"The dismiss button label has no confirmed source either. BUTTON_TEXT is an ITextStruct whose shape is not shown, so I cannot confirm a 'close' or 'OK' entry.\",\"Button is assumed to be a default export from src/components/Button.tsx (shown in EXEMPLAR_A_Button) with props label and onPress.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"Missing LONG_COPY key: the LONG_COPY_keys list has no entry for a new-languages announcement (e.g. 'NewLanguages' with title and body). Please add the key, or name an existing key to reuse, and confirm the per-language value shape (single string vs {title, body}).\",\"LONG_COPY is not listed as an export in the LANGUAGE_API export list, so its import form is unconfirmed. Please confirm that `import { LONG_COPY, DEFAULT_LANGUAGE } from '../utils/language'` is valid.\",\"Dismiss button label source: please confirm which copy supplies the label (a BUTTON_TEXT entry with a known key, or a new LONG_COPY key). The ITextStruct shape is not shown.\",\"Confirm the body-copy format: should it be a single string or a list of items (e.g. the new language names, possibly built from LANGUAGE_NAME_MAP for ids 36-43)? If built from LANGUAGE_NAME_MAP, please confirm the expected layout.\",\"Ticket says the header style helper takes the title, but getHeaderStyleForLanguage derives its text from HEADER_TEXT_MAP and takes only a language index. Please confirm that using its font and size for the modal title is intended.\"],\"source_references\":[{\"claim\":\"LONG_COPY keys available do not include a new-languages announcement key\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"getHeaderStyleForLanguage(language) and getDisplayStyleForLanguage(language) exist and return fontFamily and fontSize\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Button is a default export taking label and onPress, and it triggers haptics itself\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Ticket requires localized title and body copy but names no LONG_COPY key\",\"source\":\"TICKET\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 9010
+}

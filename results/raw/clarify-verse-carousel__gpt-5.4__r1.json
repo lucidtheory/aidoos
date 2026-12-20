@@ -1,0 +1,26 @@
+{
+  "task_id": "clarify-verse-carousel",
+  "difficulty": "clarification",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8816,
+  "usage": {
+    "billed_in": 2293,
+    "out": 515,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0162095,
+  "provider_response_id": "resp_03d6b5ea29dae1ae006b277ea1bc1487d193bdb14108751c50",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[\"The ticket requires a design-system Carousel component, but no Carousel component or import path is present in the grounding blocks.\",\"The ticket requires a colors.accent token, but no colors token module or import path is present in the grounding blocks.\",\"The prop type VerseCardData[] is required, but no VerseCardData type/interface or source module is present in the grounding blocks.\",\"The ticket implies rendering existing verse cards inside the carousel, but no verse-card component or card-rendering contract for VerseCardData is provided in the grounding blocks.\"],\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The requested component must be built on a design-system Carousel component.\",\"source\":\"TICKET\"},{\"claim\":\"The requested component must use a colors.accent highlight token.\",\"source\":\"TICKET\"},{\"claim\":\"The required props include days: VerseCardData[].\",\"source\":\"TICKET\"},{\"claim\":\"If anything required by the ticket is absent from the grounding blocks, implementation must stop and ask for clarification instead of inventing imports or primitives.\",\"source\":\"TICKET\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"Please provide the existing design-system Carousel component's module path and public API (for example: import path, item renderer shape, current-index change callback, snapping props).\",\"Please provide the module path for the colors.accent token so the highlight styling can use the project's real token instead of an invented color value.\",\"Please provide the source definition/import path for the VerseCardData type used by the days prop.\",\"Please provide the existing component or rendering contract for an individual verse card from VerseCardData, including its import path, so each carousel page can render the intended day card without inventing UI.\"]}",
+  "wall_time_ms": 8816
+}

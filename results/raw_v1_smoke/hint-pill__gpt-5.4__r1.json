@@ -1,0 +1,24 @@
+{
+  "task_id": "hint-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 140597,
+  "usage": {
+    "in": 13171,
+    "out": 4458,
+    "cached": 0
+  },
+  "cost_usd": 0.0997975,
+  "provider_response_id": "resp_05a74e8aa8844e8c006b277791f7dc87d1b872c364f8701ef5",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"HintPill\",\"assumptions\":[\"The component is only responsible for rendering the pill itself; parent screens position it as an overlay where needed.\",\"A minimum scaled message font size of 14 and matching minimum line-height floor provide the ticket's requested 'sensible minimum size'.\",\"The close button is visually attached inside the pill on the right, while the non-close portion remains touch-transparent via pointerEvents.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"Text\",\"getActionSheetStylesForLanguage\"],\"source_references\":[{\"claim\":\"The message typography is derived from the action-sheet copy style helper, which returns copy fontFamily, fontSize, and lineHeight for a given language.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"The shared Text wrapper disables user font scaling and should be used for rendered message text.\",\"source\":\"UI_TEXT\"},{\"claim\":\"The component accepts message and language props, plus an optional onClose that controls whether a close button is rendered.\",\"source\":\"TICKET\"},{\"claim\":\"The pill uses a dark translucent background, a leading light-bulb emoji, and should stay pass-through for touches except for the optional close button.\",\"source\":\"TICKET\"}],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../utils/style\"],\"target_file\":\"src/components/HintPill.tsx\",\"code\":\"import { FC, useCallback, useMemo } from 'react';\\nimport { Pressable, StyleSheet, Text as RNText, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport { getActionSheetStylesForLanguage } from '../utils/style';\\n\\ninterface IHintPill {\\n  message: string;\\n  language: number;\\n  onClose?: () => void;\\n}\\n\\nconst FONT_SCALE = 0.8;\\nconst MINIMUM_FONT_SIZE = 14;\\nconst MINIMUM_LINE_HEIGHT = 18;\\nconst CLOSE_HIT_SLOP = {\\n  top: 10,\\n  bottom: 10,\\n  left: 10,\\n  right: 10,\\n};\\n\\nconst HintPill: FC<IHintPill> = ({ message, language, onClose }) => {\\n  const messageStyle = useMemo(() => {\\n    const { copy } = getActionSheetStylesForLanguage(language, message);\\n    const fontSize = Math.max(\\n      MINIMUM_FONT_SIZE,\\n      Math.round(copy.fontSize * FONT_SCALE),\\n    );\\n    const lineHeight = Math.max(\\n      Math.round(copy.lineHeight * FONT_SCALE),\\n      Math.max(MINIMUM_LINE_HEIGHT, fontSize + 4),\\n    );\\n\\n    return {\\n      fontFamily: copy.fontFamily,\\n      fontSize,\\n      lineHeight,\\n    };\\n  }, [language, message]);\\n\\n  const handleClose = useCallback(() => {\\n    onClose?.();\\n  }, [onClose]);\\n\\n  return (\\n    <View pointerEvents=\\\"box-none\\\" style={styles.container}>\\n      <View\\n        pointerEvents=\\\"none\\\"\\n        style={[styles.pill, onClose ? styles.pillWithClose : null]}\\n      >\\n        <Text style={[styles.message, messageStyle]}>{`💡 ${message}`}</Text>\\n      </View>\\n      {onClose ? (\\n        <Pressable\\n          accessibilityRole=\\\"button\\\"\\n          hitSlop={CLOSE_HIT_SLOP}\\n          onPress={handleClose}\\n          style={styles.closeButton}\\n        >\\n          <RNText\\n            allowFontScaling={false}\\n            maxFontSizeMultiplier={1}\\n            style={styles.closeGlyph}\\n          >\\n            ✕\\n          </RNText>\\n        </Pressable>\\n      ) : null}\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    alignSelf: 'flex-start',\\n    maxWidth: '100%',\\n    position: 'relative',\\n  },\\n  pill: {\\n    backgroundColor: 'rgba(0,0,0,0.72)',\\n    borderRadius: 9999,\\n    maxWidth: '100%',\\n    paddingHorizontal: 14,\\n    paddingVertical: 10,\\n  },\\n  pillWithClose: {\\n    paddingRight: 36,\\n  },\\n  message: {\\n    color: 'white',\\n    includeFontPadding: false,\\n  },\\n  closeButton: {\\n    bottom: 0,\\n    justifyContent: 'center',\\n    position: 'absolute',\\n    right: 10,\\n    top: 0,\\n    width: 22,\\n  },\\n  closeGlyph: {\\n    color: 'white',\\n    fontSize: 14,\\n    lineHeight: 16,\\n    textAlign: 'center',\\n  },\\n});\\n\\nexport default HintPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 140597
+}

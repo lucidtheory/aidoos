@@ -1,0 +1,25 @@
+{
+  "task_id": "ui-text-wrapper",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 35568,
+  "usage": {
+    "billed_in": 2081,
+    "out": 365,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0134295,
+  "provider_response_id": "resp_07fe7d2df26f489c006b2779556c9487d1919db104ce44daf4",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"Text\",\"assumptions\":[],\"confidence\":\"high\",\"helpers_and_tokens_used\":[],\"source_references\":[{\"claim\":\"The component should be a drop-in replacement for React Native Text, accept TextProps, and pass props through while forwarding refs.\",\"source\":\"TICKET\"},{\"claim\":\"The component must force allowFontScaling={false} and maxFontSizeMultiplier={1}.\",\"source\":\"TICKET\"},{\"claim\":\"Using React.forwardRef with TextInstance and TextProps from react-native matches the existing shared Text wrapper pattern.\",\"source\":\"UI_TEXT\"}],\"imports_used\":[\"react\",\"react-native\"],\"target_file\":\"src/ui/Text.tsx\",\"code\":\"import * as React from 'react';\\nimport {\\n  Text as RNText,\\n  type TextInstance,\\n  type TextProps,\\n} from 'react-native';\\n\\n/**\\n * RN Text ignores defaultProps for font scaling on modern React. Use this component\\n * app-wide so system larger-text settings do not blow up fixed verse card layouts.\\n */\\nexport const Text = React.forwardRef<TextInstance, TextProps>(function Text(\\n  props,\\n  ref,\\n) {\\n  return (\\n    <RNText\\n      ref={ref}\\n      {...props}\\n      allowFontScaling={false}\\n      maxFontSizeMultiplier={1}\\n    />\\n  );\\n});\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 35568
+}

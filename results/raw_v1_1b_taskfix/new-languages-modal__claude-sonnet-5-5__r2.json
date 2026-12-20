@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 12484,
+  "usage": {
+    "billed_in": 4,
+    "out": 1845,
+    "cached": 25388,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0209968,
+  "provider_response_id": "msg_011CiCZdZYe2HxGUR4hNhH2G",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Ticket says hardcode English strings; constraint 4 says use LONG_COPY, but no LONG_COPY key exists for this copy, so the ticket's explicit hardcoding instruction is followed and no keys are invented.\",\"The ticket is silent on the body text, so a short generic body is written ('Bible languages 36 to 43 have been added...') without naming specific languages, since language names are not provided in the ticket.\",\"Button is imported from './Button' as a default export, following the exemplar's file name and export; the exemplar imports siblings with the same relative style (e.g. './OffsetArrowButton').\",\"The dismiss button label is hardcoded as 'Got it' since no copy is specified for it.\",\"Button already triggers haptics on press, so the modal does not add its own haptic.\",\"The one-time display logic (storage flag) is out of scope; the component is controlled by the visible prop only.\",\"Header style helper is used for the title and may shrink long titles via its own length rules; the body uses the display helper font and size with a computed lineHeight.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { Modal, StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { getDisplayStyleForLanguage, getHeaderStyleForLanguage } from '../utils/style';\\nimport Button from './Button';\\n\\ninterface INewLanguagesModal {\\n  visible: boolean;\\n  onClose: () => void;\\n}\\n\\nconst TITLE_TEXT = 'New languages now available';\\nconst BODY_TEXT = 'Bible languages 36 to 43 have been added. Open the language picker to try them out.';\\nconst DISMISS_LABEL = 'Got it';\\n\\n/**\\n * One-time modal informing existing users about newly added Bible languages.\\n */\\nconst NewLanguagesModal: FC<INewLanguagesModal> = ({ visible, onClose }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const titleStyle = useMemo(() => getHeaderStyleForLanguage(language), [language]);\\n  const bodyStyle = useMemo(() => {\\n    const { fontFamily, fontSize } = getDisplayStyleForLanguage(language);\\n    return { fontFamily, fontSize, lineHeight: Math.round(fontSize * 1.35) };\\n  }, [language]);\\n\\n  return (\\n    <Modal\\n      transparent\\n      visible={visible}\\n      animationType=\\\"fade\\\"\\n      onRequestClose={onClose}\\n    >\\n      <View style={styles.backdrop}>\\n        <View style={styles.card}>\\n          <Text style={[styles.title, titleStyle]}>{TITLE_TEXT}</Text>\\n          <Text style={[styles.body, bodyStyle]}>{BODY_TEXT}</Text>\\n          <Button label={DISMISS_LABEL} onPress={onClose} />\\n        </View>\\n      </View>\\n    </Modal>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  backdrop: {\\n    flex: 1,\\n    backgroundColor: 'rgba(0, 0, 0, 0.6)',\\n    justifyContent: 'center',\\n    alignItems: 'center',\\n    paddingHorizontal: 24,\\n  },\\n  card: {\\n    width: '100%',\\n    maxWidth: 400,\\n    backgroundColor: '#1c1c1e',\\n    borderRadius: 20,\\n    paddingHorizontal: 20,\\n    paddingTop: 24,\\n    paddingBottom: 4,\\n    borderWidth: 1,\\n    borderColor: '#3a3a3c',\\n  },\\n  title: {\\n    color: 'white',\\n    textAlign: 'center',\\n    marginBottom: 16,\\n  },\\n  body: {\\n    color: 'white',\\n    textAlign: 'center',\\n    marginBottom: 24,\\n  },\\n});\\n\\nexport default NewLanguagesModal;\\n\",\"code_language\":\"tsx\",\"component_name\":\"NewLanguagesModal\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\",\"Button\",\"Text\",\"LanguageContext\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/style\",\"./Button\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"getHeaderStyleForLanguage(language) returns fontFamily and fontSize\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"getDisplayStyleForLanguage(language) returns fontFamily and fontSize\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Button takes label and onPress props and is a default export; it handles haptics itself\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Language comes from LanguageContext via useContext\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Text wrapper disables font scaling and is imported from ../ui/Text\",\"source\":\"UI_TEXT\"},{\"claim\":\"Strings must be hardcoded English; no LONG_COPY keys exist for this copy\",\"source\":\"TICKET\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 12484
+}

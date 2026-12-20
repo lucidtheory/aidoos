@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8241,
+  "usage": {
+    "billed_in": 4,
+    "out": 936,
+    "cached": 0,
+    "cache_write": 25207
+  },
+  "cost_usd": 0.0723855,
+  "provider_response_id": "msg_011CiCZ2kp5MwvqJuG9X7WTB",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket asks for localized title and body copy from a LONG_COPY table, but the grounding lists no key for a new-languages announcement. The existing keys are SnapplifyHint, Africa, ArrowToolTip, WidgetToolTip, NavArrowsHint, WelcomeHint, BlessingCloser, WelcomeGreeting, LanguageChangeHint, PrivacyPolicy, Unavailable, Version, BookTitle, ShareMessage and ShareToast. None of these is clearly meant for this modal, so I did not reuse one or invent a key.\",\"The ticket names no LONG_COPY key, and the instructions forbid inventing copy keys, so no code was produced.\",\"The Button component's file path is not shown in the grounding; it is only shown as EXEMPLAR_A_Button. The path '../components/Button' or './Button' is therefore inferred, not verified.\",\"The ticket asks for a one-time modal, but no seen-flag storage key for it exists in the language API (for example NEW_LANGUAGES_MODAL_SEEN_KEY). Whoever controls 'visible' would need that key and its helpers.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"A LONG_COPY key for the new-languages modal title (e.g. LONG_COPY.NewLanguagesTitle) is missing from LONG_COPY_keys. Please add it or name the existing key to use.\",\"A LONG_COPY key for the body copy listing languages 36-43 (e.g. LONG_COPY.NewLanguagesBody) is missing. Please add it or name the existing key to use.\",\"A localized label for the dismiss button is missing. BUTTON_TEXT is an ITextStruct whose fields are not shown, so I cannot tell whether it has a suitable 'OK' or 'Got it' entry. Please provide the key or add one.\",\"Confirm the Button import path. The exemplar is shown only as EXEMPLAR_A_Button, with no file location.\",\"Confirm where the one-time 'seen' flag is stored and claimed, since the language API has no key or helper for this modal. Alternatively, confirm that the parent controls 'visible' and nothing is needed in this file.\"],\"source_references\":[{\"claim\":\"LONG_COPY_keys contains no key for a new-languages announcement title or body\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"The Button component takes label, onPress and an optional badge, and is the shared button primitive\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"The ticket requires localized title and body copy, a Button-based dismiss, and the header and display style helpers\",\"source\":\"TICKET\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 8241
+}

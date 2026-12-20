@@ -1,0 +1,24 @@
+{
+  "status": "completed",
+  "response_id": "resp_0371c80789449876006b277b74d11887d1885fb13c260216d6",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:53:40.909Z",
+  "ok": true,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"OffsetRepeatHintPill\",\"assumptions\":[\"Used a neutral semi-opaque dark pill with white text because the ticket specified placement and behavior but did not define visual tokens for the hint pill.\",\"Positioned the pill with an absolute full-width wrapper and centered inner content near the top (`top: 12`) as a reasonable interpretation of 'top-center over the verse image'.\",\"Applied `pointerEvents=\\\"none\\\"` to both the absolute wrapper and the pill itself so the overlay remains fully non-blocking for taps and long-presses beneath it.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"LanguageContext\",\"LONG_COPY.ArrowToolTip\",\"DEFAULT_LANGUAGE\",\"getDayStampStyleForLanguage\",\"Text\"],\"source_references\":[{\"claim\":\"Localized tip copy should come from `LONG_COPY.ArrowToolTip` with `DEFAULT_LANGUAGE` fallback when the current language entry is missing.\",\"source\":\"TICKET\"},{\"claim\":\"The current language is read from `LanguageContext`.\",\"source\":\"TICKET\"},{\"claim\":\"Day-stamp typography should come from `getDayStampStyleForLanguage(language)`, which returns `fontFamily` and `fontSize`.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"All rendered text should use the shared `Text` wrapper from `../ui/Text`.\",\"source\":\"UI_TEXT\"},{\"claim\":\"The component must render nothing when `visible` is false and must be fully non-blocking via `pointerEvents=\\\"none\\\"`.\",\"source\":\"TICKET\"},{\"claim\":\"`LanguageContext` is imported from `../context/language/LanguageContext` in existing components, establishing the project path.\",\"source\":\"EXEMPLAR_A_Button\"}],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/language\",\"../utils/style\"],\"target_file\":\"src/components/OffsetRepeatHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport { getDayStampStyleForLanguage } from '../utils/style';\\n\\ninterface IOffsetRepeatHintPill {\\n  visible: boolean;\\n}\\n\\nconst OffsetRepeatHintPill: FC<IOffsetRepeatHintPill> = ({ visible }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const { copy, fontFamily, fontSize, lineHeight } = useMemo(() => {\\n    const copyLanguage = LONG_COPY.ArrowToolTip[language] != null\\n      ? language\\n      : DEFAULT_LANGUAGE;\\n    const dayStampStyle = getDayStampStyleForLanguage(language);\\n\\n    return {\\n      copy: LONG_COPY.ArrowToolTip[copyLanguage],\\n      fontFamily: dayStampStyle.fontFamily,\\n      fontSize: dayStampStyle.fontSize,\\n      lineHeight: Math.round(dayStampStyle.fontSize * 1.4),\\n    };\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <View pointerEvents=\\\"none\\\" style={styles.container}>\\n      <View pointerEvents=\\\"none\\\" style={styles.pill}>\\n        <Text\\n          style={[\\n            styles.copy,\\n            {\\n              fontFamily,\\n              fontSize,\\n              lineHeight,\\n            },\\n          ]}\\n        >\\n          {`\ud83d\udca1 ${copy}`}\\n        </Text>\\n      </View>\\n    </View>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  container: {\\n    position: 'absolute',\\n    top: 12,\\n    left: 0,\\n    right: 0,\\n    alignItems: 'center',\\n    zIndex: 1,\\n  },\\n  pill: {\\n    backgroundColor: 'rgba(0, 0, 0, 0.72)',\\n    borderRadius: 9999,\\n    paddingHorizontal: 12,\\n    paddingVertical: 6,\\n    maxWidth: '88%',\\n  },\\n  copy: {\\n    color: 'white',\\n    textAlign: 'center',\\n    includeFontPadding: false,\\n  },\\n});\\n\\nexport default OffsetRepeatHintPill;\\n\",\"needs_clarification\":[]}",
+  "usage": {
+    "billed_in": 177,
+    "out": 1504,
+    "cached": 13184,
+    "cache_write": 0
+  },
+  "note": "recovered after poll timeout",
+  "task_id": "offset-repeat-hint-pill",
+  "difficulty": "routine",
+  "run": 3,
+  "model_version": "gpt-5.4-2026-03-05",
+  "provider": "openai",
+  "prompt_version": "v1.1",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "cost_usd": 0.0262985
+}

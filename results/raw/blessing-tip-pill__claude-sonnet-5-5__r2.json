@@ -1,0 +1,26 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 15053,
+  "usage": {
+    "billed_in": 4,
+    "out": 2210,
+    "cached": 27329,
+    "cache_write": 0
+  },
+  "cost_usd": 0.024840900000000003,
+  "provider_response_id": "msg_011CiCYWTL1wnFBwGnmEFJVE",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' as a named export, as the system prompt and LANGUAGE_API header describe, although the explicit export list does not show it.\",\"LONG_COPY.WelcomeGreeting and LONG_COPY.BlessingCloser are indexable by language number and return strings.\",\"The greeting and closer are resolved to one language so they never mix. If either table lacks the current language, both fall back to DEFAULT_LANGUAGE. SHARE_APP_NAMES is also checked, and the whole message is built in that language.\",\"The resolved language, not the raw context language, is passed to HintPill so the pill's font matches the message text.\",\"Hooks run before the early return null so hook order stays stable when visible toggles.\",\"Used split/join for the '{app}' replacement instead of replaceAll to avoid depending on the TS lib target.\",\"The pill is not wrapped in an extra View; the parent is responsible for positioning, as with other HintPill uses.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport {\\n  DEFAULT_LANGUAGE,\\n  LONG_COPY,\\n  SHARE_APP_NAMES,\\n} from '../utils/language';\\nimport HintPill from './HintPill';\\n\\nconst WAVE_ICON = '👋';\\nconst APP_PLACEHOLDER = '{app}';\\n\\ninterface IBlessingTipPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  /** Stagger (ms) before the entrance slide, forwarded to HintPill. */\\n  enterDelay?: number;\\n}\\n\\n/**\\n * Welcome greeting + blessing shown as a HintPill (👋) to existing installs that\\n * skipped the first-run welcome. Greeting and closer share one language, falling\\n * back to DEFAULT_LANGUAGE when any needed copy is missing.\\n */\\nconst BlessingTipPill: FC<IBlessingTipPill> = ({ visible, onClose, enterDelay }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const { message, messageLanguage } = useMemo(() => {\\n    const hasAllCopy =\\n      LONG_COPY.WelcomeGreeting[language] != null &&\\n      LONG_COPY.BlessingCloser[language] != null &&\\n      SHARE_APP_NAMES[language] != null;\\n    const lang = hasAllCopy ? language : DEFAULT_LANGUAGE;\\n    const greeting = LONG_COPY.WelcomeGreeting[lang]\\n      .split(APP_PLACEHOLDER)\\n      .join(SHARE_APP_NAMES[lang]);\\n    return {\\n      message: `${greeting} ${LONG_COPY.BlessingCloser[lang]}`,\\n      messageLanguage: lang,\\n    };\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={messageLanguage}\\n      onClose={onClose}\\n      icon={WAVE_ICON}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default BlessingTipPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"BlessingTipPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.WelcomeGreeting\",\"LONG_COPY.BlessingCloser\",\"SHARE_APP_NAMES\",\"DEFAULT_LANGUAGE\"],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"HintPill accepts message, language, onClose, icon, enterDelay props and is a default export\",\"source\":\"TICKET\"},{\"claim\":\"LanguageContext provides { language } at ../context/language/LanguageContext\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"LONG_COPY has WelcomeGreeting and BlessingCloser tables; DEFAULT_LANGUAGE is 31; SHARE_APP_NAMES is Record<number,string>\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Props interface uses I prefix and component is FC default export\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Ticket requires wave emoji icon, '{app}' substitution, null when not visible\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/BlessingTipPill.tsx\"}",
+  "wall_time_ms": 15053
+}

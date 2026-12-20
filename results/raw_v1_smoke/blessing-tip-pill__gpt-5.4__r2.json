@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "response_id": "resp_0964420937f501f0006b2778fbd6e087d18184938498241c49",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:43:07.907Z",
+  "ok": true,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LONG_COPY.WelcomeGreeting\",\"LONG_COPY.BlessingCloser\",\"SHARE_APP_NAMES\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"source_references\":[{\"claim\":\"The welcome message should concatenate LONG_COPY.WelcomeGreeting and LONG_COPY.BlessingCloser in the same language, with DEFAULT_LANGUAGE fallback, and replace '{app}' using SHARE_APP_NAMES[language].\",\"source\":\"TICKET\"},{\"claim\":\"Language should come from LanguageContext when not passed as a prop.\",\"source\":\"PROJECT CONVENTIONS\"},{\"claim\":\"LONG_COPY includes WelcomeGreeting and BlessingCloser, and DEFAULT_LANGUAGE plus SHARE_APP_NAMES are exported from the language utilities surface.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"The component must reuse HintPill and pass a wave emoji icon.\",\"source\":\"TICKET\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The ticket requires reusing an existing HintPill, but the grounding does not provide the real import path for HintPill. Please provide the exact module path.\",\"The grounding does not provide HintPill's full prop interface. I need the required prop names/types beyond `icon` so I can wire `visible`, `onClose`, `enterDelay`, and the composed message correctly without inventing an API.\"]}",
+  "usage": {
+    "billed_in": 197,
+    "out": 570,
+    "cached": 12928,
+    "cache_write": 0
+  },
+  "note": "recovered after stop"
+}

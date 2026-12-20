@@ -1,0 +1,26 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8069,
+  "usage": {
+    "billed_in": 4,
+    "out": 1902,
+    "cached": 27282,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00122422,
+  "provider_response_id": "msg_011CiCYgrfk7sVgH8C1x5Eu4",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Ticket asks to check LONG_COPY.SnapplifyHint presence, but the LANGUAGE_API skeleton lists 'SnapplifyHint' only in LONG_COPY_keys and does not export a LONG_COPY object, so per-language presence cannot be verified from grounding.\",\"Ticket says the DEFAULT_LANGUAGE fallback applies to the language passed to HintPill, but the grounding does not show whether composeSnapplifyHintMessage already applies that fallback internally.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"LONG_COPY is not shown as a named export of '../utils/language' (only LONG_COPY_keys is listed), so the SnapplifyHint presence check cannot be implemented. Confirm LONG_COPY is exported and its shape (Record<number,string> per key).\",\"Confirm whether LONG_COPY.SnapplifyHint has entries for every supported language index, or whether the DEFAULT_LANGUAGE (31) fallback must be applied in the component via `LONG_COPY.SnapplifyHint[language] != null ? language : DEFAULT_LANGUAGE`.\",\"Confirm whether composeSnapplifyHintMessage(language) already applies the DEFAULT_LANGUAGE fallback internally; if so, the component only needs to pass the resolved language to HintPill, and the fallback rule should be stated explicitly in the ticket.\",\"Confirm the exact return contract of composeSnapplifyHintMessage (signature shows (language: number): string) and that HintPill's language prop should receive the same resolved index used for copy.\"],\"source_references\":[{\"claim\":\"composeSnapplifyHintMessage(language: number): string is exported from utils/language\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LONG_COPY_keys includes 'SnapplifyHint'\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE = 31 is exported from utils/language\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"HintPill accepts message, language (used only for font), onClose?, icon?, enterDelay?\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"Text wrapper from ui/Text is used for rendered text in HintPill\",\"source\":\"UI_TEXT\"},{\"claim\":\"Ticket requires visible prop, onClose, enterDelay?, LanguageContext language, and null when not visible\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/SnapplifyHintPill.tsx\"}",
+  "wall_time_ms": 8069
+}

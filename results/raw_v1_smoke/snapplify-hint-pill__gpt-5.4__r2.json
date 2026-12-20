@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "response_id": "resp_0c2be7a390884793006b27792d65b487d1852259ddb76e5e59",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:43:57.583Z",
+  "ok": true,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LONG_COPY.SnapplifyHint\",\"DEFAULT_LANGUAGE\",\"composeSnapplifyHintMessage\",\"LanguageContext\"],\"source_references\":[{\"claim\":\"The localized hint copy should be gated by LONG_COPY.SnapplifyHint presence with DEFAULT_LANGUAGE as fallback.\",\"source\":\"TICKET\"},{\"claim\":\"composeSnapplifyHintMessage exists and should supply the Snapplify announcement text.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Language should come from LanguageContext and the component should render null when not visible.\",\"source\":\"TICKET\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The ticket requires reusing an existing HintPill, but the grounding does not provide the HintPill module path or its prop interface. I need the exact import path and supported props (for example: message/text prop name, language prop name, visible handling, onClose prop name, and enterDelay support) before I can implement this file without inventing APIs.\"]}",
+  "usage": {
+    "billed_in": 2102,
+    "out": 480,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "note": "recovered after stop"
+}

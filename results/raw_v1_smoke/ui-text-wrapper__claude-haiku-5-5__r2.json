@@ -1,0 +1,25 @@
+{
+  "task_id": "ui-text-wrapper",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 2850,
+  "usage": {
+    "billed_in": 4,
+    "out": 688,
+    "cached": 24806,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0005924600000000001,
+  "provider_response_id": "msg_011CiCXVCTfmRCHPPNAtjYHU",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket asks for src/ui/Text.tsx, which is already present in the grounding as UI_TEXT; the ticket requirements are fully satisfied by that implementation, so it is reproduced as the target file.\",\"Props are typed as TextProps from react-native, forwarded via spread, with allowFontScaling and maxFontSizeMultiplier forced after the spread so callers cannot override them.\",\"TextInstance type is used for the forwarded ref, matching React Native's Text ref type.\"],\"code\":\"import * as React from 'react';\\nimport {\\n  Text as RNText,\\n  type TextInstance,\\n  type TextProps,\\n} from 'react-native';\\n\\n/**\\n * RN Text ignores defaultProps for font scaling on modern React. Use this component\\n * app-wide so system larger-text settings do not blow up fixed verse card layouts.\\n */\\nexport const Text = React.forwardRef<TextInstance, TextProps>(function Text(\\n  props,\\n  ref,\\n) {\\n  return (\\n    <RNText\\n      ref={ref}\\n      {...props}\\n      allowFontScaling={false}\\n      maxFontSizeMultiplier={1}\\n    />\\n  );\\n});\\n\",\"code_language\":\"tsx\",\"component_name\":\"Text\",\"confidence\":\"high\",\"helpers_and_tokens_used\":[],\"imports_used\":[\"react\",\"react-native\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Text wrapper forces allowFontScaling={false} and maxFontSizeMultiplier={1} after spreading props, preventing user font-scaling from applying.\",\"source\":\"UI_TEXT\"},{\"claim\":\"Wrapper forwards refs typed as TextInstance with TextProps, matching RN Text usage.\",\"source\":\"UI_TEXT\"},{\"claim\":\"Ticket requires a drop-in Text with forced font-scaling overrides and ref forwarding, which the grounding implementation satisfies.\",\"source\":\"TICKET\"}],\"target_file\":\"src/ui/Text.tsx\"}",
+  "wall_time_ms": 2850
+}

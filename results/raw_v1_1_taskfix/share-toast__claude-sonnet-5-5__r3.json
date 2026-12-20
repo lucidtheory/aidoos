@@ -1,0 +1,26 @@
+{
+  "task_id": "share-toast",
+  "difficulty": "moderate",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 6268,
+  "usage": {
+    "billed_in": 4,
+    "out": 597,
+    "cached": 25372,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0085152,
+  "provider_response_id": "msg_011CiCYqnN37zPJRFtsafMau",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"LONG_COPY is not exported in the LANGUAGE_API block. The block lists LONG_COPY_keys, which includes 'ShareToast', and describes the usage pattern, but its Exports list has no `LONG_COPY` export. Please confirm that `LONG_COPY` is a named export of '../utils/language' and that LONG_COPY.ShareToast is a Record<number, string>.\",\"The ticket says 'Props: visible: boolean, language: number', but the project convention is an I-prefixed interface (IShareToast). I would use IShareToast with those two props, taking language from the prop rather than LanguageContext as the ticket allows. Please confirm.\",\"Safe-area inset: the ticket requires anchoring below the safe-area inset, and react-native-safe-area-context is listed as an allowed installed dependency. However, neither exemplar demonstrates its usage, and I cannot verify that a SafeAreaProvider is mounted. Please confirm that useSafeAreaInsets from 'react-native-safe-area-context' is available and that a provider wraps the app.\",\"The cream pill colour is not defined in STYLE_CONSTANTS and no colour tokens exist in the grounding. Please supply a cream hex value or confirm I may define a local constant (like BADGE_BG in the Button exemplar).\",\"The ticket says the toast must not live inside the ViewShot the shared image is captured from. This is a placement constraint on the parent and cannot be enforced in this file. Please confirm that the parent screen is responsible for rendering it outside the ViewShot.\"],\"source_references\":[],\"target_file\":\"\"}",
+  "wall_time_ms": 6268
+}

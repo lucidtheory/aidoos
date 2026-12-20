@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 8972,
+  "usage": {
+    "billed_in": 4,
+    "out": 1649,
+    "cached": 25207,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00107697,
+  "provider_response_id": "msg_011CiCZ626B8ykVnS9you37x",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"No LONG_COPY key exists for the new-languages modal title or body. LONG_COPY_keys contains none of NewLanguagesTitle, NewLanguagesBody, or similar. Need a key (or keys) whose per-language strings cover at least languages 36-43 and a DEFAULT_LANGUAGE (31) fallback, plus the copy listing what is new.\",\"No copy exists for the dismiss button label. The grounding names BUTTON_TEXT (ITextStruct) but does not show its shape or any dismiss key. Need the exact key to use, or confirmation that a new LONG_COPY entry should be added.\",\"The shared Button component's module path is not stated in the grounding. EXEMPLAR_A_Button is shown without a file path, and its props (label, onPress, badge?) are the only API shown. Need confirmation of the path (presumably src/components/Button) and that it is a default export with this signature.\",\"Confirm the expected card layout and dimensions. The ticket gives no sizing, max width, or padding, and none is implied by the grounding. Need values or confirmation that project defaults should be used.\",\"Confirm whether the modal should only be shown once. The ticket asks for a one-time modal, but the one-time gating lives outside this component. Confirm that the parent owns the seen-flag (the grounding lists keys such as blessingTipSeen_v1 but none for this feature) and that this component needs no persistence logic.\"],\"source_references\":[{\"claim\":\"LONG_COPY_keys does not include any new-languages copy key, so localized title/body cannot be sourced without inventing a key.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"getHeaderStyleForLanguage and getDisplayStyleForLanguage exist and take a language number, matching the ticket's style-helper requirement.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Button is shown in EXEMPLAR_A_Button with props label, onPress, badge; its module path is not given.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Text wrapper must be imported from '../ui/Text' for rendered text.\",\"source\":\"UI_TEXT\"}],\"target_file\":\"},\"}",
+  "wall_time_ms": 8972
+}

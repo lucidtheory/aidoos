@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "response_id": "resp_0533e1e27b22ebc0006b2778cf6bbc87d1937c001d7b685a2d",
+  "model": "gpt-5.4",
+  "started_at": "2026-12-20T06:42:23.654Z",
+  "ok": true,
+  "text": "{\"code_language\":\"none\",\"component_name\":\"\",\"assumptions\":[],\"confidence\":\"low\",\"helpers_and_tokens_used\":[\"LONG_COPY.WidgetToolTip\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"source_references\":[{\"claim\":\"The component must reuse a shared HintPill component rather than reimplementing pill UI.\",\"source\":\"TICKET\"},{\"claim\":\"Widget tooltip copy should come from LONG_COPY.WidgetToolTip with DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"Language should be read from LanguageContext when not passed as a prop.\",\"source\":\"TICKET\"}],\"imports_used\":[],\"target_file\":\"\",\"code\":\"\",\"needs_clarification\":[\"The required shared component `HintPill` is referenced by the ticket and project conventions, but its module path and prop interface are not present in the grounding. Please provide the import path and the props needed to render it correctly.\",\"LanguageContext is referenced in the exemplars, but its actual export path/type source is not included in the grounding as a guaranteed-resolvable module. Please confirm the correct import path for LanguageContext for this file.\"]}",
+  "usage": {
+    "billed_in": 159,
+    "out": 365,
+    "cached": 12928,
+    "cache_write": 0
+  },
+  "note": "recovered after stop"
+}

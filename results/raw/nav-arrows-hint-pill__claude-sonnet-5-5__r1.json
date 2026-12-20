@@ -1,0 +1,26 @@
+{
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 12296,
+  "usage": {
+    "billed_in": 4,
+    "out": 1811,
+    "cached": 0,
+    "cache_write": 27287
+  },
+  "cost_usd": 0.0863355,
+  "provider_response_id": "msg_011CiCYJXYSQg8TBkSRb6Fp2",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' (the system prompt names it there). LONG_COPY.NavArrowsHint is assumed to be indexable by language number and to return a string.\",\"The language passed to HintPill is the copy language actually used (the user's language, or DEFAULT_LANGUAGE if there is no entry). This keeps the font matched to the rendered text.\",\"The component does not persist the seen state. 'Shown until dismissed' is handled by the parent, which controls `visible` and can call markNavArrowsHintSeen inside `onClose`. This keeps the component presentational.\",\"HintPill's default icon (💡) is used. The ticket does not request a custom icon.\",\"HintPill is imported as a default export from './HintPill', as shown in EXTRA_CONTEXT.\",\"LanguageContext is imported from '../context/language/LanguageContext' and exposes `language`, as the exemplars do.\"],\"code\":\"import { FC, useContext } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface INavArrowsHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  /** Stagger (ms) before the entrance slide, so stacked tips arrive in file. */\\n  enterDelay?: number;\\n}\\n\\n/**\\n * One-time tip pointing first-time users at the offset arrows and the sun button.\\n * Composes the shared HintPill; renders nothing while not visible.\\n */\\nconst NavArrowsHintPill: FC<INavArrowsHintPill> = ({ visible, onClose, enterDelay }) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  const copyLanguage = LONG_COPY.NavArrowsHint[language] != null\\n    ? language\\n    : DEFAULT_LANGUAGE;\\n  const message = LONG_COPY.NavArrowsHint[copyLanguage];\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={copyLanguage}\\n      onClose={onClose}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default NavArrowsHintPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"NavArrowsHintPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LONG_COPY.NavArrowsHint\",\"DEFAULT_LANGUAGE\",\"LanguageContext\"],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"HintPill accepts message, language, onClose, and enterDelay, and is the shared pill to compose on\",\"source\":\"EXTRA_CONTEXT HintPill (see grounding)\"},{\"claim\":\"NavArrowsHint is an available LONG_COPY table, and DEFAULT_LANGUAGE is exported from the language utils\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Language is read from LanguageContext via useContext, imported from '../context/language/LanguageContext'\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Props are typed with an I-prefixed interface and the component is a default-exported FC\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Props are visible, onClose, and optional enterDelay; render nothing when not visible\",\"source\":\"TICKET\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 12296
+}

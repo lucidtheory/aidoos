@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 13317,
+  "usage": {
+    "billed_in": 4,
+    "out": 3475,
+    "cached": 0,
+    "cache_write": 25560
+  },
+  "cost_usd": 0.0049329,
+  "provider_response_id": "msg_011CiCa6qkxTwHVBikUaDJK4",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket's literal-English copy is a deliberate exception to the LONG_COPY convention, as the ticket states. Copy is hardcoded as constants, with no DEFAULT_LANGUAGE fallback and no copy keys added.\",\"Title font and size come from getHeaderStyleForLanguage and body font and size from getDisplayStyleForLanguage, both memoized on language from LanguageContext.\",\"The dismiss button is the existing Button component imported from './Button', so its haptic and styling behaviour is inherited. Its onPress is wired to onClose.\",\"Backdrop, card, and text colours and spacing are not specified by the ticket. They are chosen to match the exemplar palette (white and black) and a neutral 50% black scrim.\",\"onRequestClose is wired to onClose, as the ticket requires, which also satisfies Android back-button dismissal.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { Modal, StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { getDisplayStyleForLanguage, getHeaderStyleForLanguage } from '../utils/style';\\nimport Button from './Button';\\n\\ninterface INewLanguagesModal {\\n  visible: boolean;\\n  onClose: () => void;\\n}\\n\\n/** Literal English by design: no localized entries exist for these strings yet. */\\nconst TITLE_TEXT = 'New languages now available';\\nconst BODY_TEXT = 'Bibles in Amuzgo, Chatino, Chontal, Chuj, Lahu, Miskito, Nahual and other languages are now in the store.';\\nconst DISMISS_LABEL = 'Got it';\\n\\nconst NewLanguagesModal: FC<INewLanguagesModal> = ({ visible, onClose }) => {\\n  const { language } = useContext(LanguageContext);\\n  const headerStyle = useMemo(() => getHeaderStyleForLanguage(language), [language]);\\n  const displayStyle = useMemo(() => getDisplayStyleForLanguage(language), [language]);\\n\\n  return (\\n    <Modal\\n      visible={visible}\\n      transparent\\n      animationType='fade'\\n      onRequestClose={onClose}>\\n      <View style={styles.backdrop}>\\n        <View style={styles.card}>\\n          <Text style={[styles.title, headerStyle]}>{TITLE_TEXT}</Text>\\n          <Text style={[styles.body, displayStyle]}>{BODY_TEXT}</Text>\\n          <Button label={DISMISS_LABEL} onPress={onClose} />\\n        </View>\\n      </View>\\n    </Modal>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  backdrop: {\\n    flex: 1,\\n    justifyContent: 'center',\\n    alignItems: 'center',\\n    backgroundColor: 'rgba(0,0,0,0.5)',\\n  },\\n  card: {\\n    width: '85%',\\n    padding: 24,\\n    borderRadius: 16,\\n    backgroundColor: 'white',\\n    alignItems: 'center',\\n  },\\n  title: {\\n    color: 'black',\\n    textAlign: 'center',\\n    marginBottom: 12,\\n  },\\n  body: {\\n    color: 'black',\\n    textAlign: 'center',\\n    marginBottom: 20,\\n  },\\n});\\n\\nexport default NewLanguagesModal;\\n\",\"code_language\":\"tsx\",\"component_name\":\"NewLanguagesModal\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\",\"Text\",\"Button\",\"LanguageContext\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"../context/language/LanguageContext\",\"../utils/style\",\"./Button\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"getHeaderStyleForLanguage(language) returns fontFamily and fontSize for the title.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"getDisplayStyleForLanguage(language) returns fontFamily and fontSize for the body.\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Text wrapper from '../ui/Text' is used for all rendered text.\",\"source\":\"UI_TEXT\"},{\"claim\":\"LanguageContext is imported from '../context/language/LanguageContext' and read with useContext.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Button is imported from './Button' and takes label and onPress props.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Literal English copy is a deliberate LONG_COPY exception stated in the ticket.\",\"source\":\"TICKET\"},{\"claim\":\"Modal is transparent, fades, and wires onRequestClose to onClose as the ticket requires.\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/NewLanguagesModal.tsx\"}",
+  "wall_time_ms": 13317
+}

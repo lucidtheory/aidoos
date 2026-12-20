@@ -1,0 +1,26 @@
+{
+  "task_id": "nav-arrows-hint-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 1,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 12974,
+  "usage": {
+    "billed_in": 3563,
+    "out": 1092,
+    "cached": 11008,
+    "cache_write": 0
+  },
+  "cost_usd": 0.0280395,
+  "provider_response_id": "resp_07e9655fb63a9cb3006b277be89c7487d19c96696219f2dd33",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"NavArrowsHintPill\",\"assumptions\":[\"Assumed `LONG_COPY` is exported from `../utils/language` as described in the grounding API surface.\",\"Relied on `HintPill` to apply the language-specific font styling internally via `getActionSheetStylesForLanguage`, since this component only composes that shared pill.\",\"Assumed the `LanguageContext` value always includes a numeric `language` field, matching exemplar usage.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.NavArrowsHint\",\"DEFAULT_LANGUAGE\"],\"source_references\":[{\"claim\":\"The component should render nothing when `visible` is false.\",\"source\":\"TICKET\"},{\"claim\":\"The component must compose on top of the shared `HintPill` component rather than rebuilding pill styling.\",\"source\":\"TICKET\"},{\"claim\":\"Localized copy should come from `LONG_COPY.NavArrowsHint` with `DEFAULT_LANGUAGE` fallback.\",\"source\":\"TICKET\"},{\"claim\":\"Language should be read from `LanguageContext`.\",\"source\":\"TICKET\"},{\"claim\":\"`LanguageContext` is imported from `../context/language/LanguageContext` in project components.\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"`HintPill` accepts `message`, `language`, `onClose`, and `enterDelay` props.\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"`LONG_COPY` tables and `DEFAULT_LANGUAGE` live in `../utils/language`.\",\"source\":\"LANGUAGE_API\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"target_file\":\"src/components/NavArrowsHintPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface INavArrowsHintPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  /** Entrance stagger so stacked tips file in gently. */\\n  enterDelay?: number;\\n}\\n\\nconst NavArrowsHintPill: FC<INavArrowsHintPill> = ({\\n  visible,\\n  onClose,\\n  enterDelay,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const message = useMemo(() => {\\n    const languageToUse = LONG_COPY.NavArrowsHint[language] != null\\n      ? language\\n      : DEFAULT_LANGUAGE;\\n\\n    return LONG_COPY.NavArrowsHint[languageToUse];\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={language}\\n      onClose={onClose}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default NavArrowsHintPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 12975
+}

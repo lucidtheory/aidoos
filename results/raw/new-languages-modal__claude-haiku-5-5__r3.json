@@ -1,0 +1,26 @@
+{
+  "task_id": "new-languages-modal",
+  "difficulty": "moderate",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 14502,
+  "usage": {
+    "billed_in": 4,
+    "out": 3846,
+    "cached": 25560,
+    "cache_write": 0
+  },
+  "cost_usd": 0.002179,
+  "provider_response_id": "msg_011CiCa8VKwdT5Fth6VkRBwd",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"Hardcoded English strings for title, body, and dismiss label follow the ticket's explicit exception to the LONG_COPY convention in the system prompt; this is a recorded conflict with the project convention, resolved in favour of the ticket.\",\"The title uses getHeaderStyleForLanguage, which sizes by HEADER_TEXT_MAP text length rather than this component's title string, so the title size may not be tuned to 'New languages now available'.\",\"Body uses getDisplayStyleForLanguage per the ticket; no fallback to DEFAULT_LANGUAGE is needed because no LONG_COPY lookup is performed.\",\"The dismiss Button applies its own haptic feedback on press before calling onClose; this component adds no haptics.\",\"Language is read from LanguageContext default export, matching the exemplar import path; the ticket does not pass language as a prop.\",\"Backdrop colour, card dimensions, padding, and text colours are not specified by the ticket and were chosen as neutral defaults.\",\"Card width, colours, and spacing use StyleSheet.create with static values, consistent with the exemplars.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport { Modal, StyleSheet, View } from 'react-native';\\nimport { Text } from '../ui/Text';\\nimport Button from './Button';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { getDisplayStyleForLanguage, getHeaderStyleForLanguage } from '../utils/style';\\n\\ninterface INewLanguagesModal {\\n  visible: boolean;\\n  onClose: () => void;\\n}\\n\\n/** Literal English copy: deliberate exception to LONG_COPY until localized entries exist. */\\nconst TITLE = 'New languages now available';\\nconst BODY = 'Bibles in Amuzgo, Chatino, Chontal, Chuj, Lahu, Miskito, Nahual and other languages are now in the store.';\\nconst DISMISS_LABEL = 'Got it';\\n\\n/** One-time announcement for Bible languages 36-43. Fonts follow the language-aware style helpers. */\\nconst NewLanguagesModal: FC<INewLanguagesModal> = ({ visible, onClose }) => {\\n  const { language } = useContext(LanguageContext);\\n  const titleStyle = useMemo(() => getHeaderStyleForLanguage(language), [language]);\\n  const bodyStyle = useMemo(() => getDisplayStyleForLanguage(language), [language]);\\n\\n  return (\\n    <Modal\\n      visible={visible}\\n      transparent\\n      animationType='fade'\\n      onRequestClose={onClose}\\n    >\\n      <View style={styles.backdrop}>\\n        <View style={styles.card}>\\n          <Text style={[styles.title, titleStyle]}>{TITLE}</Text>\\n          <Text style={[styles.body, bodyStyle]}>{BODY}</Text>\\n          <Button label={DISMISS_LABEL} onPress={onClose} />\\n        </View>\\n      </View>\\n    </Modal>\\n  );\\n};\\n\\nconst styles = StyleSheet.create({\\n  backdrop: {\\n    flex: 1,\\n    justifyContent: 'center',\\n    alignItems: 'center',\\n    backgroundColor: 'rgba(0,0,0,0.6)',\\n  },\\n  card: {\\n    width: '85%',\\n    backgroundColor: 'white',\\n    borderRadius: 16,\\n    padding: 24,\\n    alignItems: 'center',\\n  },\\n  title: {\\n    color: 'black',\\n    textAlign: 'center',\\n    marginBottom: 12,\\n  },\\n  body: {\\n    color: 'black',\\n    textAlign: 'center',\\n    marginBottom: 20,\\n  },\\n});\\n\\nexport default NewLanguagesModal;\\n\",\"code_language\":\"tsx\",\"component_name\":\"NewLanguagesModal\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"getHeaderStyleForLanguage\",\"getDisplayStyleForLanguage\",\"Text (ui/Text wrapper)\",\"Button\",\"LanguageContext\"],\"imports_used\":[\"react\",\"react-native\",\"../ui/Text\",\"./Button\",\"../context/language/LanguageContext\",\"../utils/style\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"Button is a default export accepting label and onPress and applies its own haptic feedback\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"Language is read via useContext(LanguageContext) and memoized style helpers are called with language\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"getHeaderStyleForLanguage returns fontFamily and fontSize for a language index\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"getDisplayStyleForLanguage returns fontFamily and fontSize for a language index\",\"source\":\"STYLE_HELPERS\"},{\"claim\":\"Rendered text uses the ui/Text wrapper which disables font scaling\",\"source\":\"UI_TEXT\"},{\"claim\":\"Literal English copy for title, body, and dismiss label, bypassing LONG_COPY per the ticket exception\",\"source\":\"TICKET\"},{\"claim\":\"Modal is transparent with fade animation and onRequestClose wired to onClose\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/NewLanguagesModal.tsx\"}",
+  "wall_time_ms": 14502
+}

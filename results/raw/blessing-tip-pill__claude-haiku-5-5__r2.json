@@ -1,0 +1,26 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-haiku-5-5",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 17065,
+  "usage": {
+    "billed_in": 4,
+    "out": 4306,
+    "cached": 27329,
+    "cache_write": 0
+  },
+  "cost_usd": 0.00242669,
+  "provider_response_id": "msg_011CiCYZnSJNrqkSAxmix7zd",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"LONG_COPY is exported from '../utils/language' and is indexable as LONG_COPY.WelcomeGreeting[language] and LONG_COPY.BlessingCloser[language] (its key list is grounded, but its export line is not shown).\",\"The WelcomeGreeting copy contains the literal placeholder '{app}', replaced via String.replace with SHARE_APP_NAMES[resolved]; the grounding does not show the placeholder format.\",\"'Same language throughout' is implemented by resolving one language index for both copy keys and using it for the app name and the HintPill font. The fallback is used only when either copy key is missing for the user's language.\",\"HintPill is imported from './HintPill' because this file sits in src/components alongside it.\",\"The ticket's visible/onClose/enterDelay props are used as specified. No hooks run after the early return, so the component obeys the rules of hooks.\",\"Reuses HintPill and its icon prop (wave emoji) rather than rebuilding the pill styling.\",\"Confidence is medium because LONG_COPY's exact export and value types, and the placeholder convention, are not fully shown in the grounding.\"],\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY, SHARE_APP_NAMES } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface IBlessingTipPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  /** Stagger (ms) before the entrance slide; forwarded to HintPill. */\\n  enterDelay?: number;\\n}\\n\\nconst WAVE_ICON = '👋';\\n\\nconst BlessingTipPill: FC<IBlessingTipPill> = ({ visible, onClose, enterDelay }) => {\\n  const { language } = useContext(LanguageContext);\\n  const { lang, message } = useMemo(() => {\\n    const resolved =\\n      LONG_COPY.WelcomeGreeting[language] != null && LONG_COPY.BlessingCloser[language] != null\\n        ? language\\n        : DEFAULT_LANGUAGE;\\n    const appName = SHARE_APP_NAMES[resolved];\\n    const greeting = LONG_COPY.WelcomeGreeting[resolved].replace('{app}', appName);\\n    return {\\n      lang: resolved,\\n      message: `${greeting} ${LONG_COPY.BlessingCloser[resolved]}`,\\n    };\\n  }, [language]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={lang}\\n      onClose={onClose}\\n      icon={WAVE_ICON}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default BlessingTipPill;\\n\",\"code_language\":\"tsx\",\"component_name\":\"BlessingTipPill\",\"confidence\":\"medium\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.WelcomeGreeting\",\"LONG_COPY.BlessingCloser\",\"SHARE_APP_NAMES\",\"DEFAULT_LANGUAGE\"],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"needs_clarification\":[],\"source_references\":[{\"claim\":\"LanguageContext is read via useContext to obtain language\",\"source\":\"EXEMPLAR_A_Button\"},{\"claim\":\"HintPill accepts message, language, onClose, icon and enterDelay props\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"LONG_COPY.WelcomeGreeting and LONG_COPY.BlessingCloser are valid LONG_COPY keys\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"DEFAULT_LANGUAGE is exported as 31 from the language module\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"SHARE_APP_NAMES is exported as Record<number, string> from the language module\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Copy is resolved per language with a DEFAULT_LANGUAGE fallback, the convention stated in the grounding\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"Wave emoji 👋 is passed as the HintPill icon in place of the default bulb\",\"source\":\"TICKET\"}],\"target_file\":\"src/components/BlessingTipPill.tsx\"}",
+  "wall_time_ms": 17065
+}

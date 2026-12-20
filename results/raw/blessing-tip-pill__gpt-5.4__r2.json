@@ -1,0 +1,26 @@
+{
+  "task_id": "blessing-tip-pill",
+  "difficulty": "routine",
+  "model": "gpt-5.4",
+  "provider": "openai",
+  "model_version": "gpt-5.4-2026-03-05",
+  "prompt_version": "v1.1",
+  "run": 2,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 110953,
+  "usage": {
+    "billed_in": 130,
+    "out": 1468,
+    "cached": 14464,
+    "cache_write": 0
+  },
+  "cost_usd": 0.025961,
+  "provider_response_id": "resp_0b6e7dee09386d71006b277c793b9087d19a159b363f487697",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"code_language\":\"tsx\",\"component_name\":\"BlessingTipPill\",\"assumptions\":[\"I used a single fallback language decision across WelcomeGreeting, BlessingCloser, and SHARE_APP_NAMES so the greeting stays in one language throughout; if any of those entries are missing for the current language, the component falls back entirely to DEFAULT_LANGUAGE.\",\"I pass the resolved copy language to HintPill so its font selection matches the actual localized message when fallback copy is used.\"],\"confidence\":\"high\",\"helpers_and_tokens_used\":[\"HintPill\",\"LanguageContext\",\"LONG_COPY.WelcomeGreeting\",\"LONG_COPY.BlessingCloser\",\"SHARE_APP_NAMES\",\"DEFAULT_LANGUAGE\"],\"source_references\":[{\"claim\":\"The component should render nothing when visible is false.\",\"source\":\"TICKET\"},{\"claim\":\"The message is built from LONG_COPY.WelcomeGreeting with '{app}' replaced by SHARE_APP_NAMES[language], followed by a space and LONG_COPY.BlessingCloser, with DEFAULT_LANGUAGE fallback.\",\"source\":\"TICKET\"},{\"claim\":\"LONG_COPY tables are indexed by language and should use DEFAULT_LANGUAGE as the fallback when a localized value is missing.\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"The greeting pill should reuse HintPill and pass the wave emoji via its icon prop.\",\"source\":\"TICKET\"},{\"claim\":\"HintPill accepts props message, language, onClose, icon, and enterDelay.\",\"source\":\"EXTRA_CONTEXT\"},{\"claim\":\"Language should be read from LanguageContext when not passed as a prop.\",\"source\":\"STYLE_HELPERS\"}],\"imports_used\":[\"react\",\"../context/language/LanguageContext\",\"../utils/language\",\"./HintPill\"],\"target_file\":\"src/components/BlessingTipPill.tsx\",\"code\":\"import { FC, useContext, useMemo } from 'react';\\nimport LanguageContext from '../context/language/LanguageContext';\\nimport { DEFAULT_LANGUAGE, LONG_COPY, SHARE_APP_NAMES } from '../utils/language';\\nimport HintPill from './HintPill';\\n\\ninterface IBlessingTipPill {\\n  visible: boolean;\\n  onClose: () => void;\\n  enterDelay?: number;\\n}\\n\\nconst WAVE_ICON = '👋';\\n\\nconst BlessingTipPill: FC<IBlessingTipPill> = ({\\n  visible,\\n  onClose,\\n  enterDelay,\\n}) => {\\n  const { language } = useContext(LanguageContext);\\n\\n  const copyLanguage = useMemo(() => {\\n    const hasGreeting = LONG_COPY.WelcomeGreeting[language] != null;\\n    const hasCloser = LONG_COPY.BlessingCloser[language] != null;\\n    const hasAppName = SHARE_APP_NAMES[language] != null;\\n\\n    return hasGreeting && hasCloser && hasAppName\\n      ? language\\n      : DEFAULT_LANGUAGE;\\n  }, [language]);\\n\\n  const message = useMemo(() => {\\n    const greetingTemplate = LONG_COPY.WelcomeGreeting[copyLanguage];\\n    const appName = SHARE_APP_NAMES[copyLanguage];\\n    const closer = LONG_COPY.BlessingCloser[copyLanguage];\\n\\n    return `${greetingTemplate.replace('{app}', appName)} ${closer}`;\\n  }, [copyLanguage]);\\n\\n  if (!visible) {\\n    return null;\\n  }\\n\\n  return (\\n    <HintPill\\n      message={message}\\n      language={copyLanguage}\\n      onClose={onClose}\\n      icon={WAVE_ICON}\\n      enterDelay={enterDelay}\\n    />\\n  );\\n};\\n\\nexport default BlessingTipPill;\\n\",\"needs_clarification\":[]}",
+  "wall_time_ms": 110954
+}

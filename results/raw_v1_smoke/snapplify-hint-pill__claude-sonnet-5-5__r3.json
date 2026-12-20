@@ -1,0 +1,25 @@
+{
+  "task_id": "snapplify-hint-pill",
+  "difficulty": "routine",
+  "model": "claude-sonnet-5-5",
+  "provider": "anthropic",
+  "model_version": "claude-sonnet-5-5",
+  "run": 3,
+  "status": "completed",
+  "ok": true,
+  "latency_ms": 5652,
+  "usage": {
+    "billed_in": 4,
+    "out": 655,
+    "cached": 24832,
+    "cache_write": 0
+  },
+  "cost_usd": 0.009041200000000001,
+  "provider_response_id": "msg_011CiCXRYFBkBVkv7LNnnCvu",
+  "repairs": 0,
+  "repair_succeeded": false,
+  "schema_errors": [],
+  "error": null,
+  "text": "{\"assumptions\":[\"The ticket asks to reuse HintPill, but its source, path, and props interface are not in the grounding, so no implementation is attempted.\",\"composeSnapplifyHintMessage and LONG_COPY.SnapplifyHint exist in LANGUAGE_API, but how HintPill takes its message and language is unknown.\"],\"code\":\"\",\"code_language\":\"none\",\"component_name\":\"\",\"confidence\":\"low\",\"helpers_and_tokens_used\":[],\"imports_used\":[],\"needs_clarification\":[\"HintPill is not defined anywhere in the grounding. I need its file path (e.g. ./HintPill), whether it is a default or named export, and its props interface.\",\"Specifically I need to know how HintPill receives its message (string prop vs. children) and the language passed to it (prop name, type). The ticket says the DEFAULT_LANGUAGE-fallback language is passed to HintPill, and I cannot guess the prop names.\",\"I also need to know whether HintPill takes visible, onClose, and enterDelay directly or handles visibility and animation differently, so that SnapplifyHintPill can forward them correctly.\",\"The LanguageContext import path is inferred from the exemplars (../context/language/LanguageContext), which is fine, but LONG_COPY's export shape is only given as a skeleton comment. Please confirm that LONG_COPY.SnapplifyHint is indexable by language number (LONG_COPY.SnapplifyHint[language]) and is exported from ../utils/language.\"],\"source_references\":[{\"claim\":\"HintPill is referenced by the ticket, but its definition, path, and props are not present in any grounding block\",\"source\":\"TICKET\"},{\"claim\":\"composeSnapplifyHintMessage(language) and DEFAULT_LANGUAGE exist in the language utils\",\"source\":\"LANGUAGE_API\"},{\"claim\":\"LONG_COPY keys include SnapplifyHint\",\"source\":\"LANGUAGE_API\"}],\"target_file\":\"\"}",
+  "wall_time_ms": 5652
+}
